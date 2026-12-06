@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import prisma from '@/lib/prisma';
 
+const SEO_RELEASE_CUTOFF = new Date('2026-12-06T16:00:00.000Z');
+
 export async function getPageMetadata(
   pagePath: string,
   fallback: {
@@ -12,9 +14,12 @@ export async function getPageMetadata(
 ): Promise<Metadata> {
   let dbSeo: any = null;
   try {
-    dbSeo = await prisma.pageSeo.findUnique({
+    const row = await prisma.pageSeo.findUnique({
       where: { pagePath },
     });
+    if (row && row.updatedAt >= SEO_RELEASE_CUTOFF) {
+      dbSeo = row;
+    }
   } catch (err) {
     // Database offline fallback
   }

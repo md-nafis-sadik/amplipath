@@ -1,20 +1,25 @@
 import type { Metadata } from 'next';
-import { INDUSTRIES_DATA } from '@/data/industriesData';
-import IndustryPageTemplate from '@/components/IndustryPageTemplate';
+import IndustryPageWithSchema from '@/components/IndustryPageWithSchema';
 import { getPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata('/industries/restaurants', {
-    title: "Restaurant & Food Service Marketing Agency | Amplipath",
-    description: "Amplipath helps restaurants and food businesses fill tables and grow orders with local SEO, Google Business Profile, social media and online ordering websites.",
+    title: 'Restaurant Marketing for Reservations and Direct Online Orders | Amplipath',
+    description:
+      'Restaurant and food service marketing turning local searches into visits, table bookings and direct orders across single and multi-location venues.',
     canonicalUrl: '/industries/restaurants',
     ogImage: '/images/industries-og.jpg',
   });
 }
 
 export default function IndustryPage() {
-  const data = INDUSTRIES_DATA['restaurant'] || Object.values(INDUSTRIES_DATA)[0];
-  return <IndustryPageTemplate data={data} industryKey="restaurant" />;
+  return (
+    <IndustryPageWithSchema
+      industryKey="restaurant"
+      routePath="/industries/restaurants"
+      breadcrumbName="Restaurants & Food Service"
+    />
+  );
 }

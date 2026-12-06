@@ -1,13 +1,24 @@
 import React from 'react';
+import { redirect } from 'next/navigation';
 import prisma from '@/lib/prisma';
 import { CaseStudy, CASE_STUDIES } from '@/data/caseStudiesData';
 import WorkClientView from './WorkClientView';
+import JsonLd from '@/components/JsonLd';
+import { buildBreadcrumbSchema } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 
-export default async function WorkPage() {
+export default async function WorkPage({
+  searchParams,
+}: {
+  searchParams?: { case?: string };
+}) {
+  if (searchParams?.case) {
+    redirect(`/work/${encodeURIComponent(searchParams.case)}`);
+  }
+
   let casesList: CaseStudy[] = [];
 
   try {
@@ -69,5 +80,19 @@ export default async function WorkPage() {
     console.error('Failed to query case studies from database:', error);
   }
 
-  return <WorkClientView initialCases={casesList} />;
+  if (casesList.length === 0) {
+    casesList = CASE_STUDIES;
+  }
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work' },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <WorkClientView initialCases={casesList} />
+    </>
+  );
 }

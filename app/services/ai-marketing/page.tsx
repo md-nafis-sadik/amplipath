@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import { SERVICES_DATA } from '@/data/servicesData';
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServiceCategoryPageWithSchema from '@/components/ServiceCategoryPageWithSchema';
 
 export const metadata: Metadata = {
   title: 'AI Marketing & Prompt Strategy | AMPLIPATH',
@@ -16,6 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default function ServicePage() {
-  const data = SERVICES_DATA['aiprompt'] || Object.values(SERVICES_DATA)[0];
-  return <ServicePageTemplate data={data} serviceId="ai-marketing" />;
+  return (
+    <ServiceCategoryPageWithSchema
+      serviceId="ai-marketing"
+      baseServiceKey="aiprompt"
+      canonicalPath="/services/ai-marketing"
+      eye="AI Marketing Services"
+      shortTitle="AI Marketing"
+      metaDescription="AI prompt strategy, personalized marketing workflows, brand persona engineering, and AI-driven campaign management from AMPLIPATH."
+      statsOverride={[
+        { n: 'Prompts', l: 'Workflow prompt systems' },
+        { n: 'Brand Voice', l: 'Consistent guidelines' },
+        { n: 'Lifecycle', l: 'Email & CRM automation' },
+        { n: 'Review', l: 'Human editorial oversight' },
+      ]}
+    />
+  );
 }

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useModal } from '@/components/ModalContext';
 import { CaseStudy } from '@/data/caseStudiesData';
@@ -11,9 +10,7 @@ interface WorkClientViewProps {
   initialCases: CaseStudy[];
 }
 
-function WorkPageContent({ initialCases }: WorkClientViewProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+export default function WorkClientView({ initialCases }: WorkClientViewProps) {
   const { openModal } = useModal();
 
   const [activeFilter, setActiveFilter] = useState<string>('all');
@@ -23,14 +20,6 @@ function WorkPageContent({ initialCases }: WorkClientViewProps) {
   useEffect(() => {
     setCasesList(initialCases);
   }, [initialCases]);
-
-  // Check URL query on mount (e.g. /work?case=amber) and redirect to dedicated SEO page
-  useEffect(() => {
-    const caseParam = searchParams.get('case');
-    if (caseParam) {
-      router.replace(`/work/${caseParam}`);
-    }
-  }, [searchParams, router]);
 
   const handleOpenCase = (c: CaseStudy) => {
     setSelectedCase(c);
@@ -62,29 +51,27 @@ function WorkPageContent({ initialCases }: WorkClientViewProps) {
                 <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.19em] text-[#6da2ff] mb-4">
                     <span className="w-6 h-[1px] bg-currentColor" />
-                    <span>Client Results</span>
+                    <span>Amplipath client work</span>
                   </div>
                   <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.08] tracking-[-0.04em] mb-5">
-                    Connected thinking.<br />
-                    <em className="text-[#8fb4ff] not-italic">Tangible progress.</em>
+                    Digital marketing, website and app development case studies
                   </h1>
                   <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-7 max-w-xl">
-                    Every business has its own path to growth. We bring marketing, technology and AI into one joined-up approach, then build around the outcome that matters.
+                    Each case study below says what the client needed, what we built or promoted, and how it was measured.
                   </p>
                   <div className="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => openModal('rfp')}
-                      className="px-6 py-3.5 rounded-lg bg-[#1A56DB] text-white text-sm font-bold shadow-sm hover:bg-[#1243B0] transition-all cursor-pointer"
-                    >
-                      Start a Project
-                    </button>
                     <a
                       href="#wk-explore"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-white border-b border-[#8fb4ff] pb-1 hover:text-[#8fb4ff] transition-colors"
+                      className="px-6 py-3.5 rounded-lg bg-[#1A56DB] text-white text-sm font-bold shadow-sm hover:bg-[#1243B0] transition-all cursor-pointer no-underline"
                     >
-                      Explore Our Work ↗
+                      Browse the case studies
                     </a>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-white border-b border-[#8fb4ff] pb-1 hover:text-[#8fb4ff] transition-colors no-underline"
+                    >
+                      Discuss a similar project
+                    </Link>
                   </div>
                 </div>
 
@@ -304,13 +291,5 @@ function WorkPageContent({ initialCases }: WorkClientViewProps) {
         </div>
       )}
     </div>
-  );
-}
-
-export default function WorkClientView({ initialCases }: WorkClientViewProps) {
-  return (
-    <Suspense fallback={<div className="p-12 text-center text-slate-500 text-sm">Loading verified client work...</div>}>
-      <WorkPageContent initialCases={initialCases} />
-    </Suspense>
   );
 }

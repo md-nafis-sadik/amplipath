@@ -594,7 +594,7 @@ export const PARENT_CATEGORIES: Record<string, ParentCategoryData> = {
     gradient: 'linear-gradient(135deg, #0f172a, #334155)',
     h1: 'Build the high-performance digital foundation your marketing deserves.',
     sub: 'Ultra-fast websites, custom e-commerce stores, landing pages and web apps built for conversion, security and search engine visibility from day one.',
-    aliases: ['web-development', 'web-tech', 'webdev'],
+    aliases: ['web-development', 'web-tech'],
     focusAreas: [
       { name: 'Website Development', href: '/services/webdev' },
       { name: 'E-Commerce Development', href: '/services/ecomdev' },

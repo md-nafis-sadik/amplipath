@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function ContactPage() {
-
+  const [sourceService, setSourceService] = useState('');
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -15,6 +15,19 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const svc = params.get('service') || params.get('industry') || '';
+    if (svc) {
+      setSourceService(svc);
+      setFormData((prev) => ({
+        ...prev,
+        enquiryType: 'New Project',
+        subject: prev.subject || `Enquiry regarding ${svc}`,
+      }));
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,8 +45,9 @@ export default function ContactPage() {
           email: formData.email,
           subject: formData.subject,
           enquiryType: formData.enquiryType,
+          serviceCategory: sourceService || undefined,
           message: formData.message,
-          sourcePage: '/contact'
+          sourcePage: sourceService ? `/contact?service=${encodeURIComponent(sourceService)}` : '/contact'
         })
       });
       if (!res.ok) throw new Error('Submission failed. Please try again.');

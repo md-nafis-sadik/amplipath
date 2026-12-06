@@ -1,14 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useModal } from '@/components/ModalContext';
+import React, { useState, useEffect } from 'react';
 
 export default function FreeAuditPage() {
-  const router = useRouter();
-  const { openModal } = useModal();
-
+  const [sourceService, setSourceService] = useState('');
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -20,6 +15,19 @@ export default function FreeAuditPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const svc = params.get('service') || params.get('industry') || '';
+    if (svc) {
+      setSourceService(svc);
+      if (svc === 'seo' || svc === 'ecoseo' || svc === 'localseo' || svc === 'techseo') {
+        setFormData((prev) => ({ ...prev, auditFocus: 'SEO & Organic Traffic' }));
+      } else if (svc === 'geo') {
+        setFormData((prev) => ({ ...prev, auditFocus: 'AI Search (GEO/AEO)' }));
+      }
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,9 +44,9 @@ export default function FreeAuditPage() {
           name: `${formData.firstName} ${formData.lastName}`.trim(),
           email: formData.email,
           website: formData.website,
-          serviceCategory: formData.auditFocus,
+          serviceCategory: sourceService ? `${formData.auditFocus} (${sourceService})` : formData.auditFocus,
           budget: formData.monthlySpend,
-          sourcePage: '/free-audit'
+          sourcePage: sourceService ? `/free-audit?service=${encodeURIComponent(sourceService)}` : '/free-audit'
         })
       });
       if (!res.ok) throw new Error('Failed to submit audit request.');

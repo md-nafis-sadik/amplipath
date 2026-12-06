@@ -4,26 +4,49 @@ export interface IndustryDetail {
   emoji?: string;
   h1: string;
   sub: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string } | null;
+  challengeHeading?: string;
+  challengeIntro?: string;
   problems?: string[];
+  whatWeBuildHeading?: string;
   buildIntro?: string;
   buildAssets?: string[];
   serviceGrid?: Array<{ id: string; ico: string; n: string; d: string }>;
   ctaLabel?: string;
+  journeyHeading?: string;
   funnel?: string[];
   techStack?: Array<{ l: string; it: string[] }>;
   kpis?: string[];
   faqs?: Array<{ q: string; a: string }>;
   relatedServices?: string[];
   relatedIndustries?: string[];
+  relatedLinks?: Array<{ label: string; href: string }>;
+  featuredProject?: {
+    tag: string;
+    title: string;
+    summary: string;
+    linkLabel?: string;
+    linkHref?: string;
+  };
 }
 
 export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
   "law": {
     "eye": "DIGITAL MARKETING FOR LAW FIRMS",
     "emoji": "⚖️",
-    "h1": "Attract more qualified clients with proven law firm marketing.",
-    "sub": "Dominate local search in your practice area, build the authority that turns searches into consultations and outrank competing firms — without wasting budget on clicks that never convert.",
+    "h1": "Law firm marketing for qualified consultations",
+    "sub": "Law firm marketing is how a legal practice reaches people who need its services and helps them book a consultation. It can include creating practice area pages, improving visibility in local search and running Google Ads for searches such as “family law attorney near me.”\n\nAmplipath builds those pages, manages the local search and advertising behind them, and connects calls and forms to your intake process. Your team can see which enquiries turn into consultations and, where you record the outcome, retained clients. Your firm reviews all legal claims before publication.",
+    "primaryCta": { "label": "Discuss your firm’s intake", "href": "/contact?industry=law-firms" },
+    "secondaryCta": { "label": "Explore local SEO", "href": "/services/localseo" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "ILLUSTRATIVE INTAKE EXAMPLE",
+      "title": "Practice-area enquiry to consultation tracking",
+      "summary": "Illustrative example: a prospective client searching a priority practice area lands on an approved service page, submits practice type and jurisdiction on the intake form, routes to the firm’s intake queue, and records consultation and retained-matter status without placing confidential case details in marketing reports."
+    },
+    "challengeHeading": "Why a busy phone can still mean too few consultations",
+    "challengeIntro": "A call about the wrong practice area, an enquiry outside your jurisdiction and an unanswered call all look like leads in a basic report. Give intake a way to identify each one.",
     "problems": [
       "Low visibility for high-value practice area keywords",
       "Weak Google Business Profile performance",
@@ -32,10 +55,13 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Thin practice area pages that fail to build trust",
       "Reputation and review gaps compared with competing firms"
     ],
-    "buildIntro": "Marketing does not work alone for a law firm — a ranking keyword with no call tracking or a Google Ad with no CRM follow-up both leak revenue. We pair practice-area marketing with the landing pages, intake automation and reporting that turn search visibility into booked consultations.",
+    "whatWeBuildHeading": "Connect legal searches to your intake team",
+    "buildIntro": "Build a page for each priority practice and location, agree what makes an enquiry suitable, then route it to the person who can book a consultation. Your firm reviews the legal claims before publication.",
     "buildAssets": [
-      "Practice area landing pages for each legal specialty",
-      "Call tracking and form tracking across every channel",
+      "Practice-area and office pages",
+      "Call and form source tracking",
+      "Intake routing and missed-call follow-up",
+      "Consultations and retained matters report",
       "Lead intake automation with CRM pipeline",
       "Review and reputation management workflow",
       "Compliance-friendly, trust-building ad copy",
@@ -146,8 +172,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
                 "a": "Yes. Marketing performance often depends on what happens after an enquiry is received. We can improve forms, call routing, appointment scheduling, CRM workflows and follow-up automation so prospective clients receive timely responses and are directed to the appropriate practice team."
           },
           {
-                "q": "How do you track a legal enquiry from its source to a signed client?",
-                "a": "We can connect call tracking, website forms, advertising platforms, analytics and the firm’s CRM or intake system. This allows the firm to evaluate which campaigns, keywords and practice areas generate qualified enquiries, consultations and signed matters while protecting sensitive client information."
+                "q": "How will we know which campaigns bring suitable cases?",
+                "a": "Agree on intake categories with the firm and carry the enquiry source into its CRM. Compare suitable enquiries, booked consultations and retained matters by practice area. Keep confidential case details out of the marketing report."
           },
           {
                 "q": "Can a law firm appear in ChatGPT, Google AI Overviews and other AI answers?",
@@ -175,13 +201,19 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "realestate",
       "healthcare",
       "fintech"
+    ],
+    "relatedLinks": [
+      { "label": "Local SEO", "href": "/services/localseo" },
+      { "label": "CRM integration", "href": "/services/crm" }
     ]
   },
   "ecommerce": {
     "eye": "ECOMMERCE GROWTH AGENCY",
     "emoji": "🛒",
-    "h1": "Full-funnel e-commerce marketing that grows revenue, not just traffic.",
-    "sub": "Product SEO, Google Shopping, Meta ads, Amazon, email flows and CRO — we grow e-commerce revenue across Shopify, WooCommerce and Amazon, globally.",
+    "h1": "Ecommerce marketing agency — Shopify, WooCommerce and Amazon",
+    "sub": "Ecommerce marketing is the work of getting products found by people ready to buy, and turning those product views into completed orders. It covers how products appear in search and shopping results, what happens on the product page, and whether the checkout and the follow-up bring the shopper back.\n\nIf shoppers find your products but few complete an order, we look at the feed, product page and checkout together. We combine ecommerce SEO, Google Shopping and paid social with cart recovery and repeat-purchase email. We also help brands selling through Amazon measure marketplace sales alongside their own store.",
+    "primaryCta": { "label": "Request an ecommerce audit", "href": "/free-audit?industry=ecommerce" },
+    "secondaryCta": null,
     "ctaLabel": "Get Started",
     "problems": [
       "Traffic without sales",
@@ -193,7 +225,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "No email or SMS automation",
       "Poor attribution across paid and organic channels"
     ],
-    "buildIntro": "Driving traffic is only half the system — without cart recovery automation, accurate attribution and a conversion-optimized product page, that traffic leaks revenue at every step. We build the full stack: acquisition, conversion and retention working together.",
+    "whatWeBuildHeading": "Improve product discovery, checkout and repeat orders",
+    "buildIntro": "We review feed issues, strengthen product pages and test the purchase path on mobile. Once orders are coming through reliably, we can set up recovery and post-purchase email and compare first-time buyers with returning customers.",
     "buildAssets": [
       "Cart recovery and lifecycle email/SMS flows",
       "Product feed setup for Shopping & Performance Max",
@@ -288,6 +321,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ],
     "faqs": [
           {
+                "q": "Should we spend more on ads when store visits are rising but orders are flat?",
+                "a": "First check where shoppers leave. If product views rise but few add to cart, review the offer and product page. If carts rise but orders stall, review checkout, delivery and payment options before raising the budget."
+          },
+          {
                 "q": "How can an ecommerce store increase profitable sales rather than just traffic?",
                 "a": "We connect customer acquisition, conversion optimization and retention instead of treating them as separate campaigns. The strategy focuses on qualified traffic, conversion rate, acquisition cost, product margin, repeat purchases and customer lifetime value—not visits alone."
           },
@@ -340,11 +377,15 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ]
   },
   "saas": {
-    "eye": "SAAS & TECH STARTUP MARKETING",
+    "eye": "B2B SaaS and tech startups",
     "emoji": "💻",
-    "h1": "SaaS marketing that drives signups, reduces churn and grows MRR.",
-    "sub": "Product-led SEO, demand generation, GEO/AEO for AI visibility, LinkedIn Ads and conversion optimization — specialized marketing for SaaS products at every growth stage.",
+    "h1": "SaaS marketing for qualified demos and trial-to-paid growth",
+    "sub": "For sales-led software, we build campaigns and landing pages around the buyers your sales team wants to meet. For self-serve products, we connect search acquisition to onboarding and track whether trial users reach their first useful result. Your growth plan follows the way customers buy your software.",
+    "primaryCta": { "label": "Discuss your SaaS funnel", "href": "/contact?industry=saas" },
+    "secondaryCta": { "label": "Explore conversion optimisation", "href": "/services/cro" },
     "ctaLabel": "Get Started",
+    "challengeHeading": "Are you missing demos or losing users after signup?",
+    "challengeIntro": "A demo request that sales rejects is a different problem from a trial user who never finishes setup. Compare the two paths separately and find the first stage where qualified prospects disappear.",
     "problems": [
       "Unclear product positioning",
       "Low demo bookings",
@@ -355,7 +396,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Poor founder-led content distribution",
       "Weak investor and market visibility"
     ],
-    "buildIntro": "A SaaS funnel breaks down wherever marketing and product hand off — a strong landing page with no demo-booking system, or paid traffic with no onboarding automation, both cap growth. We build the acquisition, conversion and activation system as one connected pipeline.",
+    "whatWeBuildHeading": "Join acquisition, onboarding and revenue reporting",
+    "buildIntro": "For a demo-led motion, connect campaign, meeting and opportunity in the CRM. For a trial, agree on an activation event and trigger onboarding around it. Both give the team something more useful to measure than total signups.",
     "buildAssets": [
       "A demo-booking and free-trial funnel",
       "CRM integration with lead-to-demo tracking",
@@ -449,6 +491,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ],
     "faqs": [
           {
+                "q": "Should our SaaS website send visitors to a demo or a free trial?",
+                "a": "Use a demo when a buyer needs a tailored walkthrough, procurement support or a sales conversation. Use a trial when someone can experience the product’s value independently. If you offer both, label each route and measure it separately."
+          },
+          {
                 "q": "How can a SaaS company generate more qualified demos or trial sign-ups?",
                 "a": "We align search, paid acquisition, content, landing pages and retargeting with the problems experienced by the ideal customer. Campaigns are measured by qualified trials, activated users, demos, sales opportunities and paying customers rather than clicks or form submissions alone."
           },
@@ -486,7 +532,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
           },
           {
                 "q": "Do B2B and B2C SaaS products require different marketing strategies?",
-                "a": "Yes. B2B SaaS often involves longer buying cycles, multiple decision-makers, demonstrations and account-based targeting. B2C SaaS usually requires faster onboarding, scalable acquisition, strong product experience and retention. We adapt the funnel and measurement model to the actual customer journey. ________________"
+                "a": "Yes. B2B SaaS often involves longer buying cycles, multiple decision-makers, demonstrations and account-based targeting. B2C SaaS usually requires faster onboarding, scalable acquisition, strong product experience and retention. We adapt the funnel and measurement model to the actual customer journey."
           }
     ],
     "relatedServices": [
@@ -498,14 +544,27 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "fintech",
       "ecommerce",
       "game"
+    ],
+    "relatedLinks": [
+      { "label": "Conversion optimisation", "href": "/services/cro" },
+      { "label": "Email automation", "href": "/services/emailauto" }
     ]
   },
   "game": {
-    "eye": "APP & GAME MARKETING AGENCY",
+    "eye": "Mobile app and game marketing Agency",
     "emoji": "🎮",
-    "h1": "Launch your game or app to the audience it deserves.",
-    "sub": "Steam wishlist campaigns, App Store Optimization, TikTok influencer seeding and mobile user acquisition — specialist game and app marketing for indie studios, publishers and mobile-first developers.",
+    "h1": "App and game marketing for installs, downloads and player retention",
+    "sub": "Launching on Steam? We help studios build wishlists before release and plan how to turn launch interest into game downloads or sales. For iOS and Android apps, we improve store listings, test acquisition campaigns and track what users do after install. That shows which channels bring people who return.",
+    "primaryCta": { "label": "Plan an app or game campaign", "href": "/contact?industry=gaming" },
+    "secondaryCta": { "label": "Explore Steam marketing", "href": "/services/steam" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "STORE CHANNELS & PORTFOLIO BUILDS",
+      "title": "Steam wishlist campaigns and mobile app builds",
+      "summary": "Steam game campaigns and iOS/Android app marketing are planned and reported separately. Portfolio app examples such as PostPadel and Thimin represent mobile app builds unless campaign outcomes are separately documented.",
+      "linkLabel": "Mobile app marketing",
+      "linkHref": "/services/appmarketing"
+    },
     "problems": [
       "Low app store or Steam visibility",
       "Expensive user acquisition",
@@ -516,7 +575,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Poor tracking between ad click, install and in-app action",
       "No plan for ratings and reviews"
     ],
-    "buildIntro": "A great trailer with no wishlist tracking, or a paid install campaign with no retention plan, both waste budget — launches succeed when pre-launch audience building, store optimization and post-launch retention are planned as one system, not separate efforts.",
+    "whatWeBuildHeading": "Build a launch plan for the store you use",
+    "buildIntro": "Steam campaigns can pair a trailer or demo with creator outreach and a wishlist link. Mobile campaigns can test store screenshots and ad creative, then match installs to an agreed in-app event. Each needs its own report.",
     "buildAssets": [
       "A pre-launch waitlist or wishlist funnel",
       "Firebase / app event tracking setup",
@@ -611,6 +671,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ],
     "faqs": [
           {
+                "q": "Should we optimise for more installs or for users who come back?",
+                "a": "Choose the in-app action that signals value, such as finishing the first level. Compare the cost to acquire users who complete it and the share who return on day seven. Review installs alongside those measures."
+          },
+          {
                 "q": "When should marketing begin for a new app or game?",
                 "a": "Marketing should normally begin before release so positioning, audiences, store pages, tracking and creative assets can be tested. For games, this may include a Steam page, playable demo, wishlist strategy and creator outreach; for mobile apps, it may include pre-registration and beta acquisition."
           },
@@ -660,14 +724,21 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "course",
       "saas",
       "ecommerce"
+    ],
+    "relatedLinks": [
+      { "label": "Steam marketing", "href": "/services/steam" },
+      { "label": "Mobile app marketing", "href": "/services/appmarketing" }
     ]
   },
   "course": {
-    "eye": "COURSE & EDUCATION MARKETING",
+    "eye": "Marketing for course creators",
     "emoji": "🎓",
-    "h1": "Fill your courses with students — month after month, consistently.",
-    "sub": "Student acquisition systems for course creators and online educators — YouTube SEO, Udemy optimization, paid ads and automated email funnels that generate consistent monthly enrolments.",
+    "h1": "Online course marketing for Udemy, Teachable, Kajabi, Thinkific and independent educators",
+    "sub": "Course and education marketing is how educators and training providers attract students to online courses, workshops and programmes. It helps learners decide whether to enrol by showing what they’ll be able to do after the course, what it costs and how much time it takes.\n\nWe help creators attract students who are looking for the skills they teach. For Udemy courses, we work on positioning, the course listing and promotion. If you sell on your own site, we can build the course sales page, webinar or email sequence and measure the route from first visit to paid enrolment.",
+    "primaryCta": { "label": "Discuss your course launch", "href": "/contact?industry=education" },
     "ctaLabel": "Get Started",
+    "challengeHeading": "Are learners discovering the course and choosing to enrol?",
+    "challengeIntro": "If few learners reach the page, work on discovery and the course promise. If plenty visit but few buy, look at the preview, curriculum, price and checkout. Platform reporting determines how much of that journey you can see.",
     "problems": [
       "Weak course positioning",
       "Low student enrollment",
@@ -678,14 +749,16 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "No email nurture sequence",
       "Poor student review strategy"
     ],
-    "buildIntro": "Great course content with no sales funnel behind it still struggles to enroll students consistently — we build the landing page, email nurture and webinar system around your content so enrolment doesn't depend on a single launch spike.",
+    "whatWeBuildHeading": "Choose a marketplace or owned course funnel",
+    "buildIntro": "For a marketplace course, make the topic, level and learning outcome clear on the listing. For your own site, connect the landing page, lesson preview or webinar, email follow-up and payment. Track paid enrolments separately from registrations.",
     "buildAssets": [
       "A course landing page built for conversion",
       "A webinar funnel setup",
       "Email launch sequence automation",
       "LMS / payment integration",
       "A student onboarding system",
-      "An AI chatbot for common course FAQs"
+      "An AI chatbot for common course FAQs",
+      "Udemy listing and positioning"
     ],
     "serviceGrid": [
       {
@@ -773,6 +846,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ],
     "faqs": [
           {
+                "q": "Can I use the same marketing funnel on Udemy and my own course site?",
+                "a": "The checkout and learner data available to you differ. On Udemy, use the platform’s instructor promotion tools and reporting. On your own site, you can connect your landing page, email list and payment system and measure those steps directly."
+          },
+          {
                 "q": "How can a course creator attract more qualified students?",
                 "a": "We begin with the course outcome, ideal student and problem being solved. Search, YouTube, social content, partnerships, email marketing and paid campaigns can then direct suitable prospects into a structured enrolment journey instead of sending general traffic directly to checkout."
           },
@@ -822,14 +899,26 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "game",
       "saas",
       "nonprofit"
+    ],
+    "relatedLinks": [
+      { "label": "Course marketing services", "href": "/services/course" }
     ]
   },
   "realestate": {
-    "eye": "REAL ESTATE MARKETING",
+    "eye": "Marketing for agents, brokerages and developers",
     "emoji": "🏠",
-    "h1": "Generate consistent buyer and seller leads for your real estate business.",
-    "sub": "Local SEO, Google Maps domination, Google Ads lead generation and real estate website development — marketing systems that generate consistent buyer and seller leads for agents, brokerages and developers.",
+    "h1": "Real estate marketing for buyer and seller leads",
+    "sub": "We build property websites and local campaigns around the enquiry you need. Buyers can request a viewing, sellers can ask for a valuation, and developers can collect interest in a specific project. We connect those enquiries to the right agent and track which ones become appointments.",
+    "primaryCta": { "label": "Plan a real estate campaign", "href": "/contact?industry=real-estate" },
+    "secondaryCta": { "label": "See Olakunle & Partners’ website", "href": "/work/ola" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "FEATURED PROPERTY BUILD",
+      "title": "Olakunle & Partners — Real Estate Website & Lead Capture",
+      "summary": "Property website platform with structured listings, viewing request forms and WhatsApp routing. Reported enquiry figures reflect client-recorded baseline and comparison periods.",
+      "linkLabel": "See Olakunle & Partners’ website",
+      "linkHref": "/work/ola"
+    },
     "problems": [
       "Low local visibility",
       "Property listings not converting",
@@ -840,7 +929,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Poor retargeting after property views",
       "Low trust signals and reviews"
     ],
-    "buildIntro": "A property listing that ranks well but has no CRM pipeline behind it loses leads to slow follow-up — we connect local visibility, lead capture and automated follow-up so buyer and seller inquiries get a fast, consistent response every time.",
+    "whatWeBuildHeading": "Give each property enquiry a clear next step",
+    "buildIntro": "Create location and project pages with a relevant action, capture the property or neighbourhood of interest and pass it into the CRM. Track the dates of first contact and booked viewings so the team can spot missed follow-up.",
     "buildAssets": [
       "Landing pages for buyers, sellers, investors and renters",
       "CRM and lead follow-up automation",
@@ -981,14 +1071,29 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "law",
       "roofing",
       "healthcare"
+    ],
+    "relatedLinks": [
+      { "label": "Olakunle & Partners", "href": "/work/ola" },
+      { "label": "Local SEO", "href": "/services/localseo" }
     ]
   },
   "roofing": {
-    "eye": "ROOFING COMPANY MARKETING",
+    "eye": "Marketing for roofing contractors",
     "emoji": "🔧",
-    "h1": "Generate consistent roofing leads year-round — not just after storms.",
-    "sub": "Local SEO, Google Maps Pack, Google Ads and reputation management — marketing systems built specifically for roofing contractors that generate consistent residential and commercial leads in your service area.",
+    "h1": "Roofing marketing for local leads and booked estimates",
+    "sub": "We help roofing contractors reach homeowners and commercial property managers looking for repairs, replacements and inspections. We build service-area pages, manage local search and ads, and connect calls and estimate requests to your follow-up process. You can see which areas and job types are filling the schedule.",
+    "primaryCta": { "label": "Review my roofing lead flow", "href": "/free-audit?industry=home-services" },
+    "secondaryCta": { "label": "Explore local SEO services", "href": "/services/localseo" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "ILLUSTRATIVE LOCAL SERVICE EXAMPLE",
+      "title": "Lifted High Garage Doors — Local Service Visibility & Maps",
+      "summary": "Example local trade visibility project (garage door services): distinct service-area pages, Google Business Profile optimization and call-tracked estimate routing. Location pages are published only for areas a crew genuinely serves.",
+      "linkLabel": "View local service case study",
+      "linkHref": "/work/lifted-high-garage-doors"
+    },
+    "challengeHeading": "Which roofing leads are worth a trip?",
+    "challengeIntro": "A small repair outside your service area and a roof replacement near an available crew have different value. Separate job type, location and urgency before judging a campaign on cost per call.",
     "problems": [
       "Weak Google Maps ranking",
       "No dedicated service area pages",
@@ -999,13 +1104,13 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "High ad costs without conversion tracking",
       "Slow follow-up after homeowners request estimates"
     ],
-    "buildIntro": "A top map-pack ranking with no call tracking, or a quote form with no fast follow-up, both lose jobs to the next roofer the homeowner calls — we connect local visibility, lead capture and rapid follow-up into one system.",
+    "whatWeBuildHeading": "Connect local searches to estimates your crew can book",
+    "buildIntro": "Use distinct pages for the roofing services and areas you genuinely serve. Add local project evidence where available. Capture the job type on the estimate form, route missed calls and follow each qualified request through to an estimate or booked job.",
     "buildAssets": [
-      "Service area landing pages for every zip code covered",
-      "Estimate / quote request forms",
-      "Call tracking across every channel",
-      "Automated lead follow-up via CRM",
-      "Review request automation",
+      "Repair and replacement service pages",
+      "Local project photos and service areas",
+      "Estimate form and missed-call follow-up",
+      "Qualified calls, estimates and jobs report",
       "A storm-season campaign playbook"
     ],
     "serviceGrid": [
@@ -1092,7 +1197,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     ],
     "faqs": [
           {
-                "q": "What digital marketing works best for roofing companies?",
+                "q": "What is the best way to advertise a roofing company?",
                 "a": "The strongest roofing strategies combine local SEO, Google Business Profile optimization, genuine customer reviews, high-intent Search Ads and Local Services Ads where available. We select the channel mix based on your service area, job types, competition and capacity."
           },
           {
@@ -1141,14 +1246,29 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "realestate",
       "healthcare",
       "law"
+    ],
+    "relatedLinks": [
+      { "label": "Local SEO", "href": "/services/localseo" },
+      { "label": "Google Ads", "href": "/services/sem" }
     ]
   },
   "healthcare": {
-    "eye": "HEALTHCARE & WELLNESS MARKETING",
+    "eye": "Marketing for clinics and medical practices",
     "emoji": "🏥",
-    "h1": "Patient acquisition and practice growth for healthcare providers.",
-    "sub": "HIPAA-aware digital marketing for healthcare providers, medical practices and wellness brands — patient acquisition, local SEO and compliant content marketing that builds trust and drives appointments.",
+    "h1": "Healthcare marketing that helps patients find and book the right provider",
+    "sub": "We help clinics, medical practices and wellness providers connect local search with appointment booking. We build service and provider pages, review the mobile booking journey and plan measurement with your team. Clinical content and the handling of sensitive information go through your designated reviewers.",
+    "primaryCta": { "label": "Discuss practice marketing", "href": "/contact?industry=healthcare" },
+    "secondaryCta": { "label": "Explore local search services", "href": "/services/localseo" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "HEALTHCARE APP DEVELOPMENT PROJECT",
+      "title": "Fresenius Kabi — Mobile Application Development",
+      "summary": "Fresenius Kabi was delivered as a mobile app development project. Any booking demonstration uses fictional clinic details, and clinical intake remains inside approved provider systems.",
+      "linkLabel": "Fresenius Kabi app project",
+      "linkHref": "/work/fresenius"
+    },
+    "challengeHeading": "Where does a patient lose the path to an appointment?",
+    "challengeIntro": "A practice can be easy to find but hard to book. Check whether the service is offered at the chosen location, whether the right provider is listed and whether the booking link works on a phone.",
     "problems": [
       "Low clinic visibility",
       "Weak treatment or service pages",
@@ -1159,7 +1279,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "No patient follow-up system",
       "Poor provider profile pages"
     ],
-    "buildIntro": "Healthcare marketing carries a higher trust bar than most industries — a ranking treatment page with a clunky booking flow, or an ad campaign that isn't compliance-aware, both cost patients. We build E-E-A-T-grounded content and booking systems together, with privacy-aware form handling throughout.",
+    "whatWeBuildHeading": "Connect provider information to appointment requests",
+    "buildIntro": "Create accurate provider and location pages, make the booking route visible and agree which events can be measured. Keep administrative enquiries separate from clinical intake and involve your privacy lead before enabling third-party tracking.",
     "buildAssets": [
       "An online appointment booking system",
       "Patient intake forms with privacy-aware handling",
@@ -1264,8 +1385,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
                 "a": "Many providers can advertise, but restrictions depend on the treatment, product, claim, audience and target country. We review platform policies before launch and avoid prohibited targeting or unsupported medical claims."
           },
           {
-                "q": "How do you track healthcare campaigns without exposing patient information?",
-                "a": "We configure measurement so advertising platforms do not receive diagnoses, appointment details or other protected information unnecessarily. This can include safer form design, restricted data fields, consent management and carefully controlled analytics."
+                "q": "How can our clinic measure bookings while protecting patient information?",
+                "a": "Agree with your privacy lead which booking totals and marketing events can be reported. Keep sensitive intake details inside the approved clinical system and review the actual tools and data flows before adding tracking."
           },
           {
                 "q": "Can an AI chatbot answer patients’ medical questions?",
@@ -1301,14 +1422,25 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "law",
       "fintech",
       "nonprofit"
+    ],
+    "relatedLinks": [
+      { "label": "Local SEO", "href": "/services/localseo" },
+      { "label": "Fresenius Kabi app project", "href": "/work/fresenius" }
     ]
   },
   "restaurant": {
-    "eye": "RESTAURANT & FOOD SERVICE MARKETING",
+    "eye": "Restaurant and food service marketing",
     "emoji": "🍽️",
-    "h1": "Fill more tables and grow your restaurant with proven digital marketing.",
-    "sub": "Local SEO, Google Maps domination, social media management and reputation management — marketing systems that drive consistent foot traffic, reservations and online orders for restaurants, cafes, bars and food businesses.",
+    "h1": "Restaurant marketing for reservations and direct online orders",
+    "sub": "We help restaurants, cafés and food businesses turn local searches into visits, table bookings and orders. We connect your Google Business Profile to a mobile menu, booking link or ordering page. Multi-location operators can see which venue and action each campaign supports.",
+    "primaryCta": { "label": "Review my restaurant’s online presence", "href": "/free-audit?industry=restaurants" },
+    "secondaryCta": { "label": "Explore Google Business Profile services", "href": "/services/gbp" },
     "ctaLabel": "Get Started",
+    "featuredProject": {
+      "tag": "ILLUSTRATIVE MOBILE MENU DEMO",
+      "title": "Mobile menu-to-order walkthrough (demo flow)",
+      "summary": "Demo walkthrough: Google Business Profile → mobile HTML menu → location-specific booking or direct order checkout. Reporting distinguishes completed orders from outbound ordering-link clicks."
+    },
     "problems": [
       "Weak Google Maps visibility",
       "Menu not optimized for search",
@@ -1319,7 +1451,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Inconsistent social content",
       "No catering or event landing pages"
     ],
-    "buildIntro": "Beautiful food photography with no online ordering funnel behind it, or strong Maps visibility with a clunky reservation flow, both leave covers on the table — we connect discovery, ordering and loyalty into one system built around how diners actually search and order.",
+    "whatWeBuildHeading": "Give diners a direct route to book or order",
+    "buildIntro": "Build a readable menu for each location and connect it to the correct ordering or reservation system. Add a separate catering enquiry route when that is a distinct line of business. Measure completed actions wherever the provider supports it.",
     "buildAssets": [
       "An online ordering and reservation system",
       "Menu landing pages optimized for search",
@@ -1460,14 +1593,22 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "realestate",
       "nonprofit",
       "roofing"
+    ],
+    "relatedLinks": [
+      { "label": "Google Business Profile services", "href": "/services/gbp" },
+      { "label": "Local SEO", "href": "/services/localseo" }
     ]
   },
   "nonprofit": {
-    "eye": "NONPROFIT & CHARITY MARKETING",
+    "eye": "Digital fundraising and nonprofit marketing",
     "emoji": "💛",
-    "h1": "Amplify your mission — reach more donors, volunteers and supporters.",
-    "sub": "Nonprofit-specific SEO, Google Ad Grants management, social media campaigns and donation funnel optimization — helping nonprofits and charities maximize their digital presence and fundraising impact.",
+    "h1": "Nonprofit marketing for donor acquisition and recurring giving",
+    "sub": "We help nonprofits and charities reach donors, explain what a gift supports and make it easier to give online. We build donation pages and donor email journeys, manage Google Ad Grants for eligible organisations and create a separate signup path for volunteers.",
+    "primaryCta": { "label": "Discuss a fundraising campaign", "href": "/contact?industry=nonprofits" },
+    "secondaryCta": { "label": "Explore email automation", "href": "/services/emailauto" },
     "ctaLabel": "Get Started",
+    "challengeHeading": "Where do potential donors abandon a gift?",
+    "challengeIntro": "A supporter may read your story and still leave a long donation form. Check the mobile giving experience, whether the gift frequency is clear and what the donor receives after payment. Review volunteer signups separately.",
     "problems": [
       "Low donation conversion",
       "Weak storytelling",
@@ -1478,12 +1619,13 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Weak impact reporting",
       "Poor event promotion"
     ],
-    "buildIntro": "Powerful mission storytelling with no donation page optimization, or strong campaign reach with no donor retention follow-up, both leave impact on the table — we connect awareness, conversion and retention into one donor journey.",
+    "whatWeBuildHeading": "Connect the first gift to the next donor conversation",
+    "buildIntro": "Match each appeal to a dedicated giving page. Test one-time and recurring gift options, record the source in the donor CRM and plan the thank-you and impact updates. Volunteer campaigns should have their own form and goal.",
     "buildAssets": [
-      "Donation landing pages with payment integration",
-      "A donor CRM / management integration",
-      "Email donor nurture automation",
-      "Volunteer sign-up forms",
+      "Donation page and payment integration",
+      "Recurring giving and donor welcome",
+      "Google Ad Grants for eligible nonprofits",
+      "Volunteer signup and separate reporting",
       "An impact reporting dashboard",
       "An AI chatbot for donor questions"
     ],
@@ -1525,14 +1667,14 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
         "d": "A/B testing and CRO for donation pages, volunteer signup forms and event registration — increasing the percentage of visitors who take action."
       }
     ],
+    "journeyHeading": "How donors and volunteers get involved",
     "funnel": [
-      "Campaign / PR Visibility",
-      "Donation or Volunteer Landing Page",
-      "Donation Form / Signup",
-      "Donor CRM",
-      "Email Nurture",
-      "Impact Update",
-      "Recurring Donation"
+      "Donor: Appeal",
+      "Giving page",
+      "Completed gift",
+      "Thank-you & Impact update",
+      "Volunteer: Opportunity page",
+      "Signup & Coordinator follow-up"
     ],
     "techStack": [
       {
@@ -1570,6 +1712,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Cost per donor"
     ],
     "faqs": [
+          {
+                "q": "Can we measure recurring donations separately from first-time gifts?",
+                "a": "Yes. Record whether a completed gift is one-time or recurring in the donation system. Reconcile successful payments with the donor CRM and track how many first-time donors give again within a defined period."
+          },
           {
                 "q": "Which digital marketing channels help nonprofits raise more donations?",
                 "a": "Effective nonprofit marketing may combine organic search, Google Ad Grants, paid advertising, email, social media and optimized donation pages. The right combination depends on the organization’s mission, audience, location and fundraising model."
@@ -1620,14 +1766,22 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "healthcare",
       "restaurant",
       "course"
+    ],
+    "relatedLinks": [
+      { "label": "Email automation", "href": "/services/emailauto" },
+      { "label": "Landing pages", "href": "/services/landing" }
     ]
   },
   "fintech": {
-    "eye": "FINANCE & FINTECH MARKETING",
+    "eye": "Financial services and fintech marketing",
     "emoji": "💰",
-    "h1": "Compliant, high-performance digital marketing for finance and fintech brands.",
-    "sub": "YMYL-aware SEO, compliant paid advertising, GEO/AEO for AI financial queries and content marketing — driving qualified customer acquisition for banks, fintechs, investment platforms, insurance brands and financial advisors.",
+    "h1": "Fintech marketing for customer acquisition and qualified applications",
+    "sub": "We help fintech companies and financial services brands explain their products and reach the right customers. We build search content, campaigns and landing pages around applications, app signups or B2B demos. Your designated reviewers approve product claims and disclosures before launch.",
+    "primaryCta": { "label": "Discuss fintech customer acquisition", "href": "/contact?industry=fintech" },
+    "secondaryCta": { "label": "Explore landing page services", "href": "/services/landing" },
     "ctaLabel": "Get Started",
+    "challengeHeading": "Are interested visitors completing the right application?",
+    "challengeIntro": "A high signup count can hide incomplete applications or poor-fit leads. Check the sequence from product information to eligibility, form completion and the next recorded outcome. For B2B fintech, track a qualified demo separately.",
     "problems": [
       "Low trust in financial offers",
       "Compliance-sensitive messaging constraints",
@@ -1638,7 +1792,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "Weak retargeting and nurture",
       "No structured authority content"
     ],
-    "buildIntro": "Financial marketing carries strict compliance and trust requirements most generalist agencies underestimate — a high-ranking page with non-compliant claims, or a strong app install campaign with no secure landing page behind it, both create risk. We build authority content and conversion systems with regulatory-safe messaging from the start.",
+    "whatWeBuildHeading": "Connect approved product messaging to application tracking",
+    "buildIntro": "Identify who reviews rates, eligibility, comparisons and disclosures for the market in scope. Agree which events can be shared with marketing, then use those approved events to distinguish interest, completed applications and qualified outcomes.",
     "buildAssets": [
       "Secure, compliance-friendly landing pages",
       "Compliance-friendly form handling",
@@ -1735,8 +1890,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
                 "a": "Many can, but eligibility depends on the financial product, target country, licensing status and Google’s current policies. Some advertisers require verification or certification, and campaign approval can never be guaranteed."
           },
           {
-                "q": "How do you handle compliance-sensitive financial content?",
-                "a": "We use documented review workflows, reliable sources, appropriate disclosures and controlled content versions. The client’s legal or compliance team retains final approval because marketing services do not replace regulatory advice."
+                "q": "How do you market a financial product when our team must approve every claim?",
+                "a": "We identify the review owner before writing, document the source for product claims and submit the page and ads for approval together. When terms change, the same owner can flag which messages need revision."
           },
           {
                 "q": "What should a high-converting finance landing page include?",
@@ -1780,6 +1935,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       "saas",
       "law",
       "healthcare"
+    ],
+    "relatedLinks": [
+      { "label": "Landing pages", "href": "/services/landing" },
+      { "label": "Marketing analytics", "href": "/services/marketinganalytics" }
     ]
   }
 };

@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useModal } from '@/components/ModalContext';
 
 const INDUSTRIES_LIST = [
@@ -108,7 +107,6 @@ const INDUSTRIES_LIST = [
 ];
 
 export default function IndustriesClient() {
-  const router = useRouter();
   const { openModal } = useModal();
 
   return (
@@ -129,9 +127,9 @@ export default function IndustriesClient() {
           <button className="btn-fill" onClick={() => openModal('rfp')}>
             Request Custom Proposal
           </button>
-          <button className="btn-out" onClick={() => router.push('/free-audit')}>
+          <Link href="/free-audit" className="btn-out">
             Get Free Growth Audit →
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -146,10 +144,10 @@ export default function IndustriesClient() {
 
         <div className="cat-grid">
           {INDUSTRIES_LIST.map((ind) => (
-            <div
+            <Link
               key={ind.slug}
+              href={`/industries/${ind.slug}`}
               className="cat-card cursor-pointer"
-              onClick={() => router.push(`/industries/${ind.slug}`)}
             >
               <div className="cat-ico-wrap" style={{ background: ind.bg, color: ind.color }}>
                 {ind.icon}
@@ -164,9 +162,9 @@ export default function IndustriesClient() {
                 ))}
               </div>
               <div className="cat-arrow">
-                Explore {ind.name} <span>→</span>
+                {ind.slug === 'home-services' ? 'Roofing marketing services' : `Explore ${ind.name}`} <span>→</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

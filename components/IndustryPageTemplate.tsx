@@ -1,8 +1,9 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { IndustryDetail } from '@/data/industriesData';
 import { useModal } from '@/components/ModalContext';
+import { dedupeFaqs } from '@/lib/faqs';
 
 interface IndustryPageProps {
   data: IndustryDetail;
@@ -11,11 +12,12 @@ interface IndustryPageProps {
 
 export default function IndustryPageTemplate({ data, industryKey }: IndustryPageProps) {
   const { openModal } = useModal();
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   if (!data) {
     return <div className="p-20 text-center text-slate-600">Industry information not found.</div>;
   }
+
+  const dedupedFaqs = dedupeFaqs(data.faqs || []);
 
   return (
     <div>
@@ -27,23 +29,63 @@ export default function IndustryPageTemplate({ data, industryKey }: IndustryPage
           {data.emoji ? `${data.emoji} ` : ''}{data.eye}
         </div>
         <h1 className="h-h1" style={{ fontSize: '38px' }}>{data.h1}</h1>
-        <p className="h-sub">{data.sub}</p>
+        <p className="h-sub" style={{ whiteSpace: 'pre-line' }}>{data.sub}</p>
         <div className="h-btns">
-          <button className="btn-fill" onClick={() => openModal('rfp', industryKey)}>
-            Get Started with {data.eye}
-          </button>
-          <button className="btn-out" onClick={() => openModal('lead', industryKey)}>
-            Discuss Strategy
-          </button>
+          {data.primaryCta ? (
+            <Link href={data.primaryCta.href} className="btn-fill">
+              {data.primaryCta.label}
+            </Link>
+          ) : (
+            <button className="btn-fill" onClick={() => openModal('rfp', industryKey)}>
+              Get Started with {data.eye}
+            </button>
+          )}
+          {data.secondaryCta === null ? null : data.secondaryCta ? (
+            <Link href={data.secondaryCta.href} className="btn-out">
+              {data.secondaryCta.label}
+            </Link>
+          ) : (
+            <button className="btn-out" onClick={() => openModal('lead', industryKey)}>
+              Discuss Strategy
+            </button>
+          )}
         </div>
       </div>
+
+      {/* ══ FEATURED PROJECT / ILLUSTRATIVE EXAMPLE (WHEN PRESENT) ══ */}
+      {data.featuredProject && (
+        <div className="s-gray" style={{ paddingTop: '36px', paddingBottom: '36px', borderBottom: '1px solid var(--border)' }}>
+          <div className="max-w-4xl bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#1A56DB] mb-1">
+                {data.featuredProject.tag}
+              </div>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">{data.featuredProject.title}</h2>
+              <p className="text-sm text-slate-600 leading-relaxed m-0">{data.featuredProject.summary}</p>
+            </div>
+            {data.featuredProject.linkHref && data.featuredProject.linkLabel && (
+              <Link
+                href={data.featuredProject.linkHref}
+                className="btn-out whitespace-nowrap shrink-0 text-xs font-bold"
+              >
+                {data.featuredProject.linkLabel} →
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ══ THE CHALLENGE ══ */}
       {data.problems && data.problems.length > 0 && (
         <div className="s-white">
           <div className="sec-tag">THE CHALLENGE</div>
-          <h2 className="sec-h2">Where Most Industry Marketing Fails</h2>
+          <h2 className="sec-h2">{data.challengeHeading || 'Where Most Industry Marketing Fails'}</h2>
           <div className="aln"></div>
+          {data.challengeIntro && (
+            <p style={{ fontSize: '14.5px', color: '#475569', lineHeight: 1.75, maxWidth: '760px', marginBottom: '20px' }}>
+              {data.challengeIntro}
+            </p>
+          )}
           <div className="problem-grid flex flex-col gap-3 max-w-3xl">
             {data.problems.map((p, idx) => (
               <div key={idx} className="problem-item flex items-start gap-3 p-3 bg-red-50/50 border border-red-100 rounded-lg text-slate-700 text-sm">
@@ -59,7 +101,7 @@ export default function IndustryPageTemplate({ data, industryKey }: IndustryPage
       {data.buildAssets && data.buildAssets.length > 0 && (
         <div className="s-gray">
           <div className="sec-tag">WHAT WE BUILD</div>
-          <h2 className="sec-h2">Marketing and Technology, Built Together.</h2>
+          <h2 className="sec-h2">{data.whatWeBuildHeading || 'Marketing and Technology, Built Together.'}</h2>
           <div className="aln"></div>
           {data.buildIntro && (
             <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.7, maxWidth: '760px', marginBottom: '16px' }}>
@@ -81,7 +123,7 @@ export default function IndustryPageTemplate({ data, industryKey }: IndustryPage
       {data.funnel && data.funnel.length > 0 && (
         <div className="s-white">
           <div className="sec-tag">BUYER JOURNEY</div>
-          <h2 className="sec-h2">How a Prospect Moves from Discovery to Conversion</h2>
+          <h2 className="sec-h2">{data.journeyHeading || 'How a Prospect Moves from Discovery to Conversion'}</h2>
           <div className="aln"></div>
           <div className="funnel-flow flex flex-wrap items-center gap-4 mt-6">
             {data.funnel.map((step, idx) => (
@@ -145,32 +187,42 @@ export default function IndustryPageTemplate({ data, industryKey }: IndustryPage
       )}
 
       {/* ══ FREQUENTLY ASKED QUESTIONS ══ */}
-      {data.faqs && data.faqs.length > 0 && (
-        <div className="s-gray">
+      {dedupedFaqs && dedupedFaqs.length > 0 && (
+        <div className="s-gray" id="faq">
           <div className="sec-tag">FREQUENTLY ASKED QUESTIONS</div>
           <h2 className="sec-h2">Common Questions About {data.eye}</h2>
           <div className="aln"></div>
           <div className="faq-wrap">
-            {data.faqs.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div key={idx} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                  <button
-                    type="button"
-                    className="faq-q"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  >
-                    <span>{faq.q}</span>
-                    <span className="faq-plus">{isOpen ? '−' : '+'}</span>
-                  </button>
-                  {isOpen && (
-                    <div className="faq-a open">
-                      <div className="faq-a-inner">{faq.a}</div>
-                    </div>
-                  )}
+            {dedupedFaqs.map((faq, idx) => (
+              <details key={idx} open={idx === 0} className="faq-item">
+                <summary className="faq-q">
+                  <span>{faq.q}</span>
+                  <span className="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div className="faq-a">
+                  <div className="faq-a-inner">{faq.a}</div>
                 </div>
-              );
-            })}
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ══ RELATED LINKS ══ */}
+      {data.relatedLinks && data.relatedLinks.length > 0 && (
+        <div className="s-white" style={{ paddingTop: '36px', paddingBottom: '36px', borderTop: '1px solid var(--border)' }}>
+          <div className="sec-tag">RELATED SERVICES &amp; WORK</div>
+          <div className="flex flex-wrap gap-3 mt-3">
+            {data.relatedLinks.map((link, idx) => (
+              <Link
+                key={idx}
+                href={link.href}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 hover:border-[#1A56DB] hover:text-[#1A56DB] transition-colors no-underline"
+              >
+                <span>{link.label}</span>
+                <span>→</span>
+              </Link>
+            ))}
           </div>
         </div>
       )}

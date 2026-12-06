@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { normalizeFaqQuestion } from '@/lib/faqs';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -31,12 +32,19 @@ export async function GET(request: Request) {
       ],
     });
 
-    const faqs = pageFaqs.map((pf) => ({
-      id: pf.faq.id,
-      q: pf.faq.question,
-      a: pf.faq.answer,
-      sortOrder: pf.sortOrder,
-    }));
+    const seen = new Set<string>();
+    const faqs: Array<{ id: number; q: string; a: string; sortOrder: number }> = [];
+    for (const pf of pageFaqs) {
+      const key = normalizeFaqQuestion(pf.faq.question);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      faqs.push({
+        id: pf.faq.id,
+        q: pf.faq.question,
+        a: pf.faq.answer,
+        sortOrder: pf.sortOrder,
+      });
+    }
 
     return NextResponse.json(
       {

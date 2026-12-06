@@ -44,24 +44,26 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "SEO Services for Sustainable Organic Growth | Amplipath",
     "metaDescription": "Improve organic visibility with SEO strategy, keyword targeting, content optimization and technical improvements aligned with measurable business goals.",
     "eye": "Search Engine Optimization Services",
-    "h1": "A future-facing SEO strategy that drives sustainable organic growth.",
-    "sub": "Custom SEO strategies engineered to future-proof your brand's discoverability, capture first-page rankings and build lasting organic traffic across Google, Bing and AI search engines — for businesses of every size and sector.",
+    "h1": "SEO services for businesses that want more leads and sales from search",
+    "sub": "We find the searches your customers use, match them to the right pages and fix obstacles that limit organic traffic. Each month we show which pages gained visibility, what brought visitors to the site and which enquiries or sales your tracking can attribute to organic search.",
+    "primaryCta": { "label": "Request a website SEO review", "href": "/free-audit" },
+    "secondaryCta": { "label": "See the Savajay SEO project", "href": "/work/savajay" },
+    "whatWeDoH2": "What should you work on first to grow organic traffic?",
+    "whatWeDoIntro": "We check whether your important pages can be indexed, which queries already earn impressions and where visitors become customers. That tells us whether to fix a technical issue, improve an existing page or create one for a buying question your site has yet to answer.",
+    "featuredWorkCtaLabel": "Discuss a similar SEO project",
+    "featuredWorkCtaHref": "/contact",
     "stats": [
       {
-        "n": "+300mm",
-        "l": "Keywords tracked monthly"
+        "n": "Intent",
+        "l": "Search intent mapping"
       },
       {
-        "n": "+70%",
-        "l": "Average traffic increase year 1"
+        "n": "Pages",
+        "l": "Priority-page improvements"
       },
       {
-        "n": "+200%",
-        "l": "Average client ROI"
-      },
-      {
-        "n": "3.5bn",
-        "l": "Search data points analysed"
+        "n": "Reporting",
+        "l": "Organic lead and sales reporting"
       }
     ],
     "attrs": [
@@ -139,15 +141,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "pillars": [
       {
         "n": "Deep competitive analysis",
-        "d": "We analyse exactly how your top competitors dominate search — identifying keyword gaps, content opportunities and authority weaknesses — then build a strategy that systematically outranks them across every keyword cluster that matters to your revenue."
+        "d": "We compare the pages appearing for your highest-value searches. If a buyer wants to compare two options, we check whether your page explains those differences and supplies enough detail to make a choice."
       },
       {
         "n": "On-site and off-site optimization",
-        "d": "Precision on-site structuring, keyword targeting, content improvement and off-page authority building via link acquisition and digital PR — sending every signal Google needs to rank your site as the authoritative answer in your category."
+        "d": "We improve page structure, copy and internal links on priority pages. Where outreach fits the brief, we identify relevant publications or partners with a reason to reference your work."
       },
       {
-        "n": "E-E-A-T and AI search readiness",
-        "d": "We build content that demonstrates Experience, Expertise, Authoritativeness and Trustworthiness — the exact signals Google rewards in 2026, and the same signals that get your brand cited in ChatGPT, Gemini and Perplexity answers."
+        "n": "Show the evidence behind your advice",
+        "d": "We work with your team to add first-hand examples, describe how results were measured and identify the people behind technical or specialist claims. Buyers can then verify the information they are reading."
       }
     ],
     "phil": [
@@ -205,7 +207,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "faqs": [
           {
-                "q": "What is included in Amplipath’s full-service SEO services?",
+                "q": "What is included in Amplipath’s SEO service?",
                 "a": "A full-service SEO engagement may include website auditing, search-intent and competitor research, technical SEO, keyword mapping, on-page optimization, internal linking, content creation or improvement, structured data where appropriate, digital authority development, analytics and performance reporting. The final scope depends on your website, market, objectives and available internal resources."
           },
           {
@@ -258,24 +260,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "GEO & AEO Services for AI Search Visibility | Amplipath",
     "metaDescription": "Improve your brand’s visibility and citations across ChatGPT, Google AI Overviews, Gemini, Perplexity and AI Mode with our GEO and AEO services.",
     "eye": "GEO / AEO — AI Search Optimization",
-    "h1": "Be found in ChatGPT, Gemini and the AI engines replacing traditional search.",
-    "sub": "As AI-generated answers replace traditional blue links for millions of daily queries, Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) ensure your brand is cited, recommended and referenced by every major AI model — ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews.",
+    "h1": "AI search optimization services for brand mentions and citations",
+    "sub": "Generative engine optimization (GEO) and answer engine optimization (AEO) start with the questions buyers ask. We check how services such as ChatGPT, Perplexity and Google AI Overviews answer those questions, record which sources they cite and improve pages where your expertise can add a clearer answer.",
+    "primaryCta": { "label": "Request an AI visibility audit", "href": "/contact" },
+    "secondaryCta": { "label": "Compare our SEO services", "href": "/services/seo" },
+    "whatWeDoH2": "How can we tell if AI answers mention or cite your brand?",
+    "whatWeDoIntro": "We agree on a set of buyer questions, run them on the selected platforms and record the date, market and sources shown. A mention names your business. A citation links to a page. We report those separately from referral visits that your analytics can identify.",
     "stats": [
       {
-        "n": "+994%",
-        "l": "AI search referral traffic (top clients)"
+        "n": "Benchmark",
+        "l": "Buyer-question benchmark"
       },
       {
-        "n": "50tr+",
-        "l": "Data points analysed by AI models"
+        "n": "Citations",
+        "l": "Brand mentions and source links"
       },
       {
-        "n": "100+",
-        "l": "Countries with active AI search"
-      },
-      {
-        "n": "900mm+",
-        "l": "Monthly AI search queries monitored"
+        "n": "Analytics",
+        "l": "AI referral reporting"
       }
     ],
     "attrs": [
@@ -293,7 +295,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       {
         "l": "Optimization Methods",
         "it": [
-          "FAQ schema markup",
+          "Question-led content and source attribution",
           "Topical authority clusters",
           "E-E-A-T signal building",
           "Entity optimization",
@@ -332,9 +334,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       }
     ],
     "deliverables": [
-      "An AI search presence audit across 5 major engines",
+      "An AI visibility audit across the platforms agreed in your brief",
       "A content gap analysis vs. AI-cited competitors",
-      "FAQ schema implementation across key pages",
+      "Buyer question and answer edits on priority pages",
       "A monthly AI citation tracking report",
       "A digital PR campaign for authority signals"
     ],
@@ -346,15 +348,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "pillars": [
       {
         "n": "AI search presence audit",
-        "d": "We audit exactly how your brand currently appears — or fails to appear — in ChatGPT, Gemini, Perplexity, Claude and Google AI Overviews. We then map the precise content, authority and structure gaps preventing consistent AI citation."
+        "d": "We test a repeatable set of questions about your category, products and alternatives. You receive examples showing when your brand appeared, whether a link was included and which competitors or sources appeared alongside it."
       },
       {
-        "n": "Content optimization for AI retrieval",
-        "d": "We restructure content, implement FAQ schemas, build topic authority clusters and strengthen E-E-A-T signals — each element tuned specifically for how large language models retrieve, evaluate and cite information when generating answers."
+        "n": "Make buyer questions easier to answer",
+        "d": "We add direct answers, definitions and comparisons where a page leaves the buyer guessing. We support factual claims with original examples, named experts or primary sources and check that important information is accessible as text."
       },
       {
-        "n": "Authority and citation signal building",
-        "d": "Third-party validation through digital PR, high-authority backlinks and strategic brand mention campaigns — the exact external signals that make AI models consistently choose to cite your brand as a trusted, reliable source."
+        "n": "Find evidence other sources can reference",
+        "d": "We identify claims your team can substantiate through a case study, product documentation or original research. Where digital PR fits the brief, we pitch that material and track earned coverage separately from AI citations."
       }
     ],
     "phil": [
@@ -826,20 +828,26 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Custom Website Development Company | Amplipath",
     "metaDescription": "Build a fast, responsive and conversion-focused website with strategy, UX, design, development, integrations and launch support from Amplipath.",
     "eye": "Website Development Services",
-    "h1": "Websites built to convert, rank and scale from day one.",
-    "sub": "Business websites, e-commerce stores, landing pages and custom web applications — all engineered for conversion, built for speed, and optimized for search from the first line of code. No templates. No corners cut.",
+    "h1": "Website development services for businesses",
+    "sub": "We design and build business websites in WordPress, Webflow and Next.js. Tell us what visitors need to do and what your staff need to edit. We build those journeys, connect your forms and test the site on mobile before handing it over.",
+    "primaryCta": { "label": "Request a website proposal", "href": "/contact" },
+    "secondaryCta": { "label": "See the Zarea website build", "href": "/work/zarea-web" },
+    "whatWeDoH2": "What goes into a business website build?",
+    "whatWeDoIntro": "We map your key pages and the action each one should support. For a lead-generation site, that can mean connecting service pages to enquiry forms, routing submissions to the right person and checking that each enquiry is recorded.",
+    "categoryHubOnlyLink": true,
+    "categoryHubLinkText": "Explore all web development services",
     "stats": [
       {
-        "n": "<2s",
-        "l": "Average load time"
+        "n": "Testing",
+        "l": "Mobile site testing"
       },
       {
-        "n": "98+",
-        "l": "Avg PageSpeed score"
+        "n": "Handover",
+        "l": "CMS handover"
       },
       {
-        "n": "100%",
-        "l": "Mobile-first"
+        "n": "Tracking",
+        "l": "Form tracking"
       },
       {
         "n": "30-day",
@@ -890,7 +898,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       {
         "l": "Performance Standards",
         "it": [
-          "Core Web Vitals compliant",
+          "Core Web Vitals testing",
           "Mobile-first design",
           "SSL/security setup",
           "Fast hosting configuration"
@@ -911,12 +919,12 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Conversion-engineered design",
-        "d": "Every layout decision, CTA placement and page structure is informed by conversion data — producing websites that generate measurable leads and sales rather than just looking impressive in portfolio screenshots."
+        "n": "Design around the enquiry",
+        "d": "We plan the route from a service page to a call, quote request or booking. Before launch, we test whether visitors can complete that action and whether the enquiry reaches your team."
       },
       {
-        "n": "SEO-ready from line one",
-        "d": "Clean semantic HTML, correct heading hierarchy, structured data markup, Core Web Vitals compliance and technical SEO implementation — built in from the start, not bolted on as an afterthought after launch."
+        "n": "Search and performance checks",
+        "d": "We check page titles, headings, crawlable links and the XML sitemap. We test key templates on mobile and review real-user Core Web Vitals when the site has enough data."
       },
       {
         "n": "Scalable and handover-ready",
@@ -1012,6 +1020,10 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           {
                 "q": "Will we own the website and be able to update it ourselves?",
                 "a": "Ownership and access rights are defined clearly in the project agreement. For content-managed websites, we can provide administrator access and training so your team can update approved content without depending on a developer for routine changes."
+          },
+          {
+                "q": "What affects the cost of a business website?",
+                "a": "The main cost drivers are the number of distinct page layouts, content migration and integrations such as a booking tool or CRM. Send your current URL, a list of must-have pages and any systems the site must connect to so we can quote the build."
           }
     ]
   },
@@ -1345,24 +1357,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Google Business Profile Optimization Services | Amplipath",
     "metaDescription": "Amplipath strengthens your local presence through Google Business Profile setup, optimization, category selection, content updates and performance monitoring.",
     "eye": "Google Business Profile Optimization & Management",
-    "h1": "Dominate Google Maps and local search — where your customers are already looking.",
-    "sub": "A fully optimized Google Business Profile is the highest-ROI local marketing asset for most businesses. We set it up correctly, optimize every element and manage it ongoing — so you consistently appear at the top of Google Maps and local search results.",
+    "h1": "Google Business Profile optimization and management",
+    "sub": "We help eligible storefronts and service-area businesses manage their listings on Google Search and Maps. We check your categories, hours, services and contact information, then maintain the profile and report on actions such as website clicks and direction requests.",
+    "primaryCta": { "label": "Request a profile review", "href": "/contact" },
+    "secondaryCta": { "label": "Compare local SEO services", "href": "/services/localseo" },
+    "whatWeDoH2": "What do you check on my Google Business Profile?",
+    "whatWeDoIntro": "We start with the information a customer needs before calling or visiting. Is the business listed in the right category? Are holiday hours correct? Does the website link open the right location page? We then agree who handles reviews and how often to publish updates.",
     "stats": [
       {
-        "n": "Top 3",
-        "l": "Local pack placement goal"
+        "n": "Accuracy",
+        "l": "Listing accuracy"
       },
       {
-        "n": "40%",
-        "l": "Avg increase in profile views"
+        "n": "Reviews",
+        "l": "Review responses"
       },
       {
-        "n": "65%",
-        "l": "Searches with local intent"
-      },
-      {
-        "n": "7x",
-        "l": "More clicks than organic"
+        "n": "Insights",
+        "l": "Profile performance"
       }
     ],
     "attrs": [
@@ -1374,7 +1386,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Business description",
           "Photos & videos",
           "Products/services list",
-          "Q&A management"
+          "Contact link checks"
         ]
       },
       {
@@ -1383,7 +1395,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Weekly posts",
           "Review responses",
           "Photo updates",
-          "Q&A monitoring",
+          "Holiday-hours checks",
           "Insight reporting"
         ]
       },
@@ -1391,7 +1403,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         "l": "Optimization Signals",
         "it": [
           "Review velocity",
-          "Keyword-rich descriptions",
+          "Accurate business descriptions",
           "Category accuracy",
           "Citation consistency"
         ]
@@ -1401,7 +1413,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "A full GBP profile setup/optimization",
       "Weekly GBP posts",
       "Review monitoring & response templates",
-      "A monthly GBP insights report (views, calls, direction requests)"
+      "Monthly profile performance report covering views, call-button clicks and direction requests where available"
     ],
     "related": [
       "localseo",
@@ -1411,15 +1423,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "pillars": [
       {
         "n": "Complete profile optimization",
-        "d": "Every field, category, attribute and feature configured correctly — business name, address, hours, services, products, photos, Q&A and attributes. Most profiles leave significant ranking potential untapped."
+        "d": "We check the business name, primary category, hours, website and contact details. For a service-area business, we review the areas served and whether the address should be displayed."
       },
       {
         "n": "Review generation and management",
-        "d": "Systematic review acquisition strategy, professional response to all reviews and reputation monitoring — building the review volume and quality that Google's local algorithm rewards."
+        "d": "We set up a review link you can share with customers after a visit or completed job. We invite honest feedback and help your team respond to positive and critical reviews."
       },
       {
         "n": "Ongoing management and content",
-        "d": "Weekly Google Posts, photo updates, Q&A monitoring and profile health checks — keeping your profile active and signaling to Google that your business is engaged and worth recommending."
+        "d": "We publish agreed updates, refresh photos and check holiday hours. The monthly report shows available profile interactions, including website clicks, taps on the call button and direction requests."
       }
     ],
     "phil": [
@@ -1519,6 +1531,10 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           {
                 "q": "Can Amplipath guarantee a top-three Google Maps ranking?",
                 "a": "No. Google does not sell or guarantee better local rankings, and distance varies from one searcher to another. We focus on eligibility, accuracy, relevance, reputation and measurable actions such as calls, website visits, bookings and direction requests."
+          },
+          {
+                "q": "How much does Google Business Profile management cost?",
+                "a": "Creating a Google Business Profile is free. Our fee covers the work you want us to do. A one-time cleanup for one listing has a different scope from ongoing review responses, updates and reporting for several locations."
           }
     ]
   },
@@ -4935,24 +4951,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Mobile App Marketing & User Acquisition | Amplipath",
     "metaDescription": "Amplipath plans and runs mobile app marketing campaigns, app store optimization, paid user acquisition and retention strategy, to grow installs and usage",
     "eye": "Mobile App Marketing & ASO",
-    "h1": "App Store Optimization and user acquisition that drives installs and retention.",
-    "sub": "Installs without retention are wasted spend. We optimize App Store and Play Store listings for organic search visibility, run paid UA across Apple Search Ads and Google UAC, then build the push and lifecycle messaging that keeps users coming back after install.",
+    "h1": "App store optimization and user acquisition for iOS and Android",
+    "sub": "We improve how your app appears in the App Store and Google Play, then test which screenshots and messages turn store visits into downloads. Paid campaigns through Apple Ads and Google App campaigns can reach more users. We track what they do after installing, from signup to first purchase.",
+    "primaryCta": { "label": "Discuss my app’s growth", "href": "/contact" },
+    "secondaryCta": { "label": "See app marketing FAQs", "href": "#faq" },
+    "whatWeDoH2": "Where are you losing potential app users?",
+    "whatWeDoIntro": "A listing with few visits needs a discovery review. A listing with plenty of visits and few downloads needs a closer look at its message and creative. When downloads look healthy but people leave, we investigate the first in-app steps.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Conversion",
+        "l": "Store-page conversion"
       },
       {
-        "n": "+51%",
-        "l": "Typical year-1 growth range"
+        "n": "Activation",
+        "l": "Cost per activated user"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "30-day",
-        "l": "Post-launch support window"
+        "n": "Retention",
+        "l": "First-week retention"
       }
     ],
     "attrs": [
@@ -4969,8 +4985,8 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       {
         "l": "UA Channels",
         "it": [
-          "Apple Search Ads",
-          "Google UAC",
+          "Apple Ads",
+          "Google App campaigns",
           "Meta App Ads",
           "TikTok App Ads"
         ]
@@ -4994,16 +5010,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your aSO Elements",
-        "d": "Rather than a generic starting point, we build mobile App Marketing & ASO strategy directly from your aSO Elements needs — Keyword optimization, Title & subtitle, Screenshots/preview video, Icon A/B testing — so the foundation is right from day one."
+        "n": "Improve the store listing",
+        "d": "We review search terms and store metadata separately for iOS and Android. Then we test a change buyers can see, such as leading with a screenshot of the app’s most useful feature."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on App Store Connect, Google Play Console, AppsFlyer, Firebase Analytics, with every decision informed by real uA Channels considerations — Apple Search Ads, Google UAC, Meta App Ads, TikTok App Ads."
+        "n": "Acquire users for a defined action",
+        "d": "We agree on the event that makes an install valuable, such as a completed signup. Where tracking and campaign volume allow, we compare paid channels by the cost of that event."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for mobile App Marketing & ASO, with concrete deliverables like an ASO audit & keyword optimization kept visible throughout the engagement."
+        "n": "Measure what happens after install",
+        "d": "The report separates store conversion, cost per install and activation. We compare groups acquired in the same period to see which users return after their first week."
       }
     ],
     "strategy": [
@@ -5013,7 +5029,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       },
       {
         "h": "UA Campaign Launch",
-        "b": "Launch paid acquisition across Apple Search Ads, Google UAC and Meta with proper attribution in place."
+        "b": "Launch paid acquisition across Apple Ads, Google App campaigns and Meta with proper attribution in place."
       },
       {
         "h": "Retention Setup",
@@ -5034,7 +5050,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Google Play Console",
       "AppsFlyer",
       "Firebase Analytics",
-      "Apple Search Ads"
+      "Apple Ads"
     ],
     "faqs": [
           {
@@ -5751,26 +5767,28 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
   },
   "crowdfund": {
     "metaTitle": "Crowdfunding Marketing via Boostfunders | Amplipath",
-    "metaDescription": "Amplipath plans and runs crowdfunding marketing campaigns for Kickstarter and Indiegogo launches, audience building, outreach and promotional strategy",
+    "metaDescription": "Explore crowdfunding marketing through Boostfunders, Amplipath’s dedicated platform for pre-launch audience building, campaign promotion and backer updates.",
     "eye": "Crowdfunding Marketing",
-    "h1": "Pre-launch and live-campaign support for Kickstarter, Indiegogo and beyond.",
-    "sub": "The first 48 hours of a crowdfunding campaign often determine its trajectory — but the work doesn't stop at launch. We build your pre-launch audience and email list, then stay hands-on through the entire live campaign window, managing daily momentum, backer communication and PR push across Kickstarter, Indiegogo, GoFundMe, Wefunder and more.",
+    "h1": "Crowdfunding marketing for Kickstarter, Indiegogo and Wefunder",
+    "sub": "Boostfunders is Amplipath’s dedicated crowdfunding platform. For a rewards launch, the team builds a pre-launch list, prepares campaign emails and keeps backers informed while pledges are open. For an equity or donation campaign, the audience, messages and reporting change to fit the platform.",
+    "primaryCta": { "label": "Explore Boostfunders", "href": "https://boostfunders.com/", "external": true },
+    "secondaryCta": { "label": "Contact Amplipath", "href": "/contact" },
+    "bottomPrimaryCta": { "label": "Explore Boostfunders", "href": "https://boostfunders.com/", "external": true },
+    "bottomSecondaryCta": { "label": "Contact Amplipath", "href": "/contact" },
+    "whatWeDoH2": "How does the campaign plan change from pre-launch to launch?",
+    "whatWeDoIntro": "Before launch, Boostfunders tests which message earns signups and prepares the first backer emails. Once the campaign is live, the team reviews referral traffic, incoming pledges and backer questions to decide what to promote next.",
     "stats": [
       {
-        "n": "6+",
-        "l": "Platforms & tools mastered"
+        "n": "Pre-Launch",
+        "l": "Pre-launch email lists"
       },
       {
-        "n": "+37%",
-        "l": "Avg performance lift in 6 months"
+        "n": "Live",
+        "l": "Live campaign promotion"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "Full",
-        "l": "Pre-launch to fulfillment coverage"
+        "n": "Updates",
+        "l": "Backer updates"
       }
     ],
     "attrs": [
@@ -5791,7 +5809,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Pre-launch audience building",
           "Live campaign management & daily optimization",
           "Mid-campaign momentum tactics",
-          "Post-campaign fulfillment communication"
+          "Post-campaign backer updates"
         ]
       }
     ],
@@ -5801,20 +5819,20 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Live campaign daily monitoring & optimization",
       "A mid-campaign PR & influencer push",
       "Backer update communication templates",
-      "A direct introduction to Boostfunders for full-service campaign management"
+      "Campaign planning and management through Boostfunders"
     ],
     "pillars": [
       {
-        "n": "Built around your platforms",
-        "d": "Rather than a generic starting point, we build crowdfunding marketing strategy directly from your platform needs — Kickstarter, Indiegogo, GoFundMe, Wefunder and more — so the foundation is right from day one."
+        "n": "Plan for the type of backer",
+        "d": "For a Kickstarter or Indiegogo launch, we match the reward and launch message to likely backers. For Wefunder, we work from the approved campaign materials. A GoFundMe appeal needs a clear use of funds and donor updates."
       },
       {
         "n": "Live-campaign execution, not just launch day",
-        "d": "We stay hands-on through the entire live campaign window — daily monitoring, backer engagement and momentum tactics — structured around pre-launch audience building, live campaign management, mid-campaign momentum and post-campaign fulfillment."
+        "d": "We stay hands-on through the entire live campaign window — daily monitoring, backer engagement and momentum tactics — structured around pre-launch audience building, live campaign management, mid-campaign momentum and post-campaign backer updates."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked throughout the live campaign against the metrics that matter for crowdfunding marketing, with concrete deliverables like a pre-launch landing page & email list build kept visible from day one."
+        "n": "Report on the campaign stage",
+        "d": "Before launch, we track signups and cost per signup where ads are running. During a rewards campaign, we follow referral sources, backer count and pledge value. Equity and donation campaigns use the measures their platform reports."
       }
     ],
     "strategy": [
@@ -5831,8 +5849,8 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         "b": "Stay hands-on through the entire live campaign window — daily monitoring, backer engagement, PR push and momentum tactics — not just a single launch-day spike."
       },
       {
-        "h": "Momentum & Fulfillment",
-        "b": "Maintain backer engagement through the full campaign and into post-campaign fulfillment communication."
+        "h": "Momentum & Backer Updates",
+        "b": "Maintain backer engagement through the full campaign and into post-campaign backer and fulfilment communications."
       }
     ],
     "cs": {
@@ -6629,22 +6647,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "eye": "E-Commerce SEO Services",
     "h1": "SEO built specifically for product and category pages.",
     "sub": "Standard SEO playbooks don't account for faceted navigation, thin product pages or marketplace listings competing against your own site. We build e-commerce SEO strategies around the structure your store actually has — Shopify, WooCommerce, Magento or custom — so product and category pages rank and convert.",
+    "primaryCta": { "label": "Request an ecommerce SEO proposal", "href": "/contact" },
+    "secondaryCta": null,
+    "whatWeDoH2": "Which product and category pages should we optimize first?",
+    "whatWeDoIntro": "We match a shopper’s search to the page that can answer it. A search for a type of running shoe usually belongs on a collection. A search for a model and size needs an accurate product page. We prioritize pages with demand, available stock and a clear path to purchase.",
     "stats": [
       {
-        "n": "6+",
-        "l": "Platforms & tools mastered"
+        "n": "Catalog",
+        "l": "Product and category pages"
       },
       {
-        "n": "+38%",
-        "l": "Median improvement across clients"
+        "n": "Filters",
+        "l": "Filter and variant review"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "45-day",
-        "l": "Dedicated specialist support"
+        "n": "Revenue",
+        "l": "Organic revenue reporting"
       }
     ],
     "attrs": [
@@ -6697,16 +6715,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your platforms Supported",
-        "d": "Every e-Commerce SEO Services engagement is scoped around the exact platforms Supported that fits your business, drawing on real capability across Shopify, WooCommerce, Magento, BigCommerce."
+        "n": "Give each shopping query a home",
+        "d": "We map broad buying terms to categories and specific models or SKUs to product pages. We check titles, descriptions and links for the collections that matter most to the business."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "We execute using Shopify, WooCommerce, BigCommerce, Google Merchant Center, structured around the page Types Optimized that actually matters for e-Commerce SEO Services: Product pages, Category/collection pages, Filtered/faceted navigation, Buying guides."
+        "n": "Control which filters can be indexed",
+        "d": "A useful filter can deserve its own landing page when shoppers search for that combination. We identify those cases and review how low-value sort, size or colour combinations are crawled."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "We report transparently against agreed KPIs, with deliverables like product & category page SEO audit reviewed continuously rather than handed over once and forgotten."
+        "n": "Keep product information consistent",
+        "d": "We compare a sample of product pages, structured data and the shopping feed for price and availability. Reporting connects search clicks to landing pages and, where tracking allows, organic orders and revenue."
       }
     ],
     "strategy": [
@@ -7800,23 +7818,23 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaDescription": "Amplipath helps nearby customers find your business through local SEO, Google Business Profile optimization, location pages, business listings and review management.",
     "eye": "Local SEO Services",
     "h1": "Local SEO services that put your business on the map — literally.",
-    "sub": "For businesses that serve customers in a physical location or defined service area, ranking in the Google Maps 3-pack matters more than ranking organically. We optimize every local ranking signal — from your Google Business Profile to citation consistency to local landing pages — so you show up first when nearby customers search.",
+    "sub": "We help storefronts and service-area businesses show potential customers where they operate and how to get in touch. We review your location pages, Google Business Profile and directory listings together, then track search visibility and enquiries by location where the data allows.",
+    "primaryCta": { "label": "Discuss my local SEO needs", "href": "/contact" },
+    "secondaryCta": { "label": "Explore Business Profile management", "href": "/services/gbp" },
+    "whatWeDoH2": "Which locations and service areas deserve their own pages?",
+    "whatWeDoIntro": "A location page earns its place when it gives customers information they need for that area, such as opening hours, services offered, completed jobs or how to book. We check where your team can actually deliver before recommending new pages.",
     "stats": [
       {
-        "n": "6+",
-        "l": "Platforms & tools mastered"
+        "n": "Listings",
+        "l": "Local listing cleanup"
       },
       {
-        "n": "+34%",
-        "l": "Typical year-1 growth range"
+        "n": "Pages",
+        "l": "Location pages"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "21-day",
-        "l": "Post-launch support window"
+        "n": "Tracking",
+        "l": "Enquiries by location"
       }
     ],
     "attrs": [
@@ -7834,7 +7852,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         "l": "Local Ranking Factors",
         "it": [
           "NAP consistency",
-          "Review velocity & score",
+          "Review volume and ratings",
           "Local citations",
           "Proximity signals",
           "On-page local relevance"
@@ -7864,24 +7882,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "deliverables": [
       "Google Business Profile full optimization",
-      "Citation audit & cleanup across 50+ directories",
+      "Citation audit and cleanup across relevant directories in your market",
       "Review generation campaign setup",
-      "A dedicated local landing page for every service area",
+      "Location or service-area pages where distinct local information is available",
       "Local schema markup implementation",
       "Monthly local (map pack) ranking report"
     ],
     "pillars": [
       {
-        "n": "Built around your local Platforms",
-        "d": "Every local SEO Services engagement is scoped around the exact local Platforms that fits your business, drawing on real capability across Google Business Profile, Google Maps, Apple Maps, Bing Places."
+        "n": "Fix conflicting business listings",
+        "d": "We compare your name, address where public, phone, hours and website across the directories customers use. We prioritize incorrect entries and duplicates that could send an enquiry to the wrong place."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Google Business Profile, Google Maps, BrightLocal, Whitespark, with every decision informed by real local Ranking Factors considerations — NAP consistency, Review velocity & score, Local citations, Proximity signals."
+        "n": "Build pages with local evidence",
+        "d": "For a physical branch, we include the services and practical details specific to that location. For a service area, examples of nearby work and booking information can make the page useful."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for local SEO Services, with concrete deliverables like google Business Profile full optimization kept visible throughout the engagement."
+        "n": "Report results by location",
+        "d": "We review location-page search clicks, profile interactions and tracked enquiries. We record the search location when checking map visibility because the same term can produce different results across a city."
       }
     ],
     "strategy": [
@@ -7963,6 +7981,10 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           {
                 "q": "Is local SEO a one-time service or an ongoing engagement?",
                 "a": "Both options are possible. A one-time project may address profile setup, citation cleanup, location-page optimization or a local audit. Ongoing service is more appropriate for review development, content, listing monitoring, competitor changes and continuous performance improvement. Pricing depends on the number of locations and required work."
+          },
+          {
+                "q": "How much does local SEO cost?",
+                "a": "Our local SEO starts at $750 a month for a single location and around $2,200 for a multi-location business. What moves the price is the number of locations, how much listing cleanup is needed at the start, and whether you need location pages written as well as managed.\n\nFor context, most agencies charge between $500 and $3,000 a month, and about two-thirds sit under $1,000. Be careful at the bottom of that market: anything around $200 a month is usually automated citation submission, which builds listings nobody reads and does nothing for the three things Google actually ranks on."
           }
     ],
     "related": [
@@ -8576,24 +8598,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "SEM & Google Ads Management Services | Amplipath",
     "metaDescription": "Amplipath manages Google Ads and search engine marketing campaigns, keyword targeting, bid strategy and ad copy, built to generate leads and sales efficiently.",
     "eye": "SEM & Google Ads Management",
-    "h1": "Data-driven Google Ads campaigns with transparent ROI reporting.",
+    "h1": "Google Ads management for lead generation and ecommerce sales",
     "sub": "Search, Shopping, Display, Performance Max and YouTube — all managed inside Google Ads with conversion tracking configured correctly from day one. We build campaign structures around your actual margins and sales cycle, not generic templates, and report in numbers tied directly to revenue.",
+    "primaryCta": { "label": "Request a Google Ads proposal", "href": "/contact" },
+    "secondaryCta": { "label": "See budget and tracking FAQs", "href": "#faq" },
+    "whatWeDoH2": "How will you tell which Google Ads campaigns are worth the spend?",
+    "whatWeDoIntro": "For a service business, we trace ad clicks to enquiries and, where your CRM supports it, qualified leads or closed sales. For a store, we compare ad spend with tracked order value. Those figures guide which search terms, products and campaigns get more budget.",
     "stats": [
       {
-        "n": "6+",
-        "l": "Platforms & tools mastered"
+        "n": "Audit",
+        "l": "Account audit"
       },
       {
-        "n": "+36%",
-        "l": "Avg performance lift in 6 months"
+        "n": "Tracking",
+        "l": "Conversion tracking"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "14-day",
-        "l": "Post-launch support window"
+        "n": "Quality",
+        "l": "Spend and lead quality"
       }
     ],
     "attrs": [
@@ -8605,7 +8627,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Display ads",
           "Performance Max",
           "YouTube ads (via Google Ads)",
-          "Local Service Ads"
+          "Local Services Ads, where eligible"
         ]
       },
       {
@@ -8614,8 +8636,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Target CPA",
           "Target ROAS",
           "Maximize conversions",
-          "Manual CPC",
-          "Enhanced CPC"
+          "Manual CPC"
         ]
       },
       {
@@ -8633,7 +8654,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         "it": [
           "SKAG/STAG campaign structure",
           "Negative keyword lists",
-          "Ad extensions",
+          "Ad assets",
           "Responsive search ads"
         ]
       }
@@ -8642,22 +8663,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Google Ads account audit",
       "Campaign structure build or restructure",
       "Conversion tracking implementation",
-      "Ad copy & extension setup",
+      "Ad copy and asset setup",
       "Negative keyword list build-out",
       "Monthly performance report with ROAS breakdown"
     ],
     "pillars": [
       {
-        "n": "Built around your campaign Types",
-        "d": "Every sEM & Google Ads Management engagement is scoped around the exact campaign Types that fits your business, drawing on real capability across Search ads, Shopping ads, Display ads, Performance Max."
+        "n": "Match the campaign to the sale",
+        "d": "Search campaigns can reach buyers looking for a specific service. For an online store, we also review the Merchant Center feed before recommending Shopping or Performance Max."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Google Ads, Google Tag Manager, GA4, Google Merchant Center, with every decision informed by real bidding Strategies considerations — Target CPA, Target ROAS, Maximize conversions, Manual CPC."
+        "n": "Check which conversions count",
+        "d": "We test forms, call tracking or purchases and look for duplicate events. A sales team with a CRM can send qualified-lead outcomes back to Google Ads when tracking is available."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for sEM & Google Ads Management, with concrete deliverables like google Ads account audit kept visible throughout the engagement."
+        "n": "Explain the next budget decision",
+        "d": "We review search terms, wasted spend and the cost of a qualified lead or order. For stores, the report distinguishes return on ad spend from profit, which also depends on margin and other costs."
       }
     ],
     "strategy": [
@@ -8909,24 +8930,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Social Media Management Services | Amplipath",
     "metaDescription": "Keep your social channels consistent with content planning, publishing, engagement, monitoring and reporting managed by Amplipath specialists.",
     "eye": "Social Media Management",
-    "h1": "Done-for-you daily posting, comments and reporting.",
-    "sub": "A consistent, professionally managed social presence without the daily time burden on your team. We handle scheduling, comment and DM responses, hashtag research and trend monitoring — then report monthly on exactly what moved the needle.",
+    "h1": "Social media management for posts, comments and customer messages",
+    "sub": "Social media management is the ongoing work of planning, producing and publishing content for a brand's channels, replying to the people who respond, and reporting what it produced.\n\nWe plan and schedule posts for the channels you choose, monitor comments and direct messages, and agree which enquiries your team should handle. Each month you see which posts earned responses, sent people to your website or prompted an enquiry.",
+    "primaryCta": { "label": "Request a social management proposal", "href": "/contact" },
+    "secondaryCta": { "label": "See posting and access FAQs", "href": "#faq" },
+    "whatWeDoH2": "Who plans the posts and who answers customers?",
+    "whatWeDoIntro": "We build a calendar around your campaigns and agree on publishing frequency by channel. Your team approves brand-sensitive posts and supplies product or policy updates. We handle routine replies and send account-specific issues to the person you nominate.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Calendar",
+        "l": "Content calendar"
       },
       {
-        "n": "+83%",
-        "l": "Avg client-reported improvement"
+        "n": "Inbox",
+        "l": "Comment and DM coverage"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "21-day",
-        "l": "Post-launch support window"
+        "n": "Reporting",
+        "l": "Monthly reporting"
       }
     ],
     "attrs": [
@@ -8969,16 +8990,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your daily Tasks",
-        "d": "Every social Media Management engagement is scoped around the exact daily Tasks that fits your business, drawing on real capability across Post scheduling, Comment responses, DM monitoring, Hashtag research."
+        "n": "Plan and approve the calendar",
+        "d": "We set out the channel, format, copy and publish date for each post. Your team can review a week or campaign at a time and flag product changes before anything is scheduled."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Meta Business Suite, Buffer, Hootsuite, Canva, with every decision informed by real reporting Metrics considerations — Reach, Engagement rate, Follower growth, Best-performing content."
+        "n": "Handle comments and inbox questions",
+        "d": "We use agreed replies for recurring questions, such as opening hours. Refunds, complaints and private account details go to a named contact with the conversation attached."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "We report transparently against agreed KPIs, with deliverables like a done-for-you posting schedule (platform-specific frequency) reviewed continuously rather than handed over once and forgotten."
+        "n": "Show what the audience responded to",
+        "d": "The monthly report identifies posts that drove replies, saves, clicks or enquiries, where those figures are available. It finishes with the topics or formats to test next month."
       }
     ],
     "strategy": [
@@ -9053,8 +9074,12 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         "a": "Yes — Amplipath serves clients worldwide across all markets, with particular depth in North American and African markets given our global team and Ondo office."
       },
       {
-        "q": "What tools or platforms do you rely on most for social Media Management?",
+        "q": "Which social media management tools do you use?",
         "a": "Our team works primarily with Meta Business Suite alongside other category-leading platforms named on this page, selected based on what actually fits your specific setup rather than a single default stack."
+      },
+      {
+        "q": "What affects the cost of social media management?",
+        "a": "Most of our social media management runs between $850 and $4,200 a month. Four things move it: the number of channels, how often you post, whether you supply the photography and video or we produce it, and how many hours a day you need inbox coverage. Tell us those four and we will quote publishing, community management and reporting as separate lines, so you can see what each part costs and drop anything you do not need."
       }
     ],
     "related": [
@@ -9198,26 +9223,26 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
   },
   "socialcommerce": {
     "metaTitle": "Social Commerce Services & Management | Sell on Social | Amplipath",
-    "metaDescription": "Amplipath sets up and manages shoppable social storefronts on Instagram, TikTok and Facebook, turning social engagement directly into sales.",
+    "metaDescription": "Connect your catalog to eligible social shops. Amplipath sets up product tags, creator links and order tracking for TikTok, Instagram and Facebook.",
     "eye": "Social Commerce",
-    "h1": "Turn social media into a direct sales channel.",
-    "sub": "TikTok Shop, Instagram Shopping and Facebook Shops collapse the gap between discovery and checkout to a single tap. We set up the catalog sync, shoppable content and creator/affiliate programs needed to actually convert social traffic into transactions inside the app.",
+    "h1": "Social commerce setup for TikTok Shop, Instagram and Facebook",
+    "sub": "We connect your product catalog to eligible social sales channels and set up product tags, shoppable posts and creator links. Shoppers can buy inside an eligible TikTok Shop. With Shopify’s Instagram Shopping integration, they follow the tagged product to your store to check out.",
+    "primaryCta": { "label": "Discuss my shop setup", "href": "/contact" },
+    "secondaryCta": { "label": "See the Printin3D store build", "href": "/work/print" },
+    "whatWeDoH2": "What needs to work before a shoppable post can sell?",
+    "whatWeDoIntro": "The product must be eligible in your market, the right variant must be in stock and the tag must take the shopper to the correct purchase page. We check that journey on mobile before you publish a shoppable content calendar.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Catalog",
+        "l": "Catalog sync"
       },
       {
-        "n": "+64%",
-        "l": "Avg client-reported improvement"
+        "n": "Tagging",
+        "l": "Product tagging"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "45-day",
-        "l": "Dedicated specialist support"
+        "n": "Orders",
+        "l": "Order reporting"
       }
     ],
     "attrs": [
@@ -9257,16 +9282,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your platforms",
-        "d": "Rather than a generic starting point, we build social Commerce strategy directly from your platforms needs — TikTok Shop, Instagram Shopping, Facebook Shops, Pinterest Shopping — so the foundation is right from day one."
+        "n": "Choose eligible channels",
+        "d": "We check your selling country, catalog and product category against the features offered on each channel. That determines which storefronts, tags and checkout routes you can use."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on TikTok Shop, Instagram Shopping, Facebook Shops, Shopify, with every decision informed by real setup Elements considerations — Product catalog sync, Checkout configuration, Shoppable posts/tags, Live shopping setup."
+        "n": "Match the post to the item in stock",
+        "d": "We connect the catalog and test a product with variants. The tagged item should show the correct price and availability and take the shopper to the right product."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including tikTok Shop / Instagram Shopping account setup — is tracked against clear KPIs, with reporting that ties social Commerce activity directly back to revenue, not vanity metrics."
+        "n": "Reconcile orders with the checkout",
+        "d": "For an on-platform sale, we use the shop’s order report. For a website sale, we use store orders and referral tracking. We flag where the platform and store count the same purchase."
       }
     ],
     "strategy": [
@@ -9611,24 +9636,24 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Technical SEO Services & Website Audits | Amplipath",
     "metaDescription": "Identify and fix crawlability, indexing, site architecture, performance and structured-data issues with Amplipath’s technical SEO services.",
     "eye": "Technical SEO Services",
-    "h1": "Fix the technical foundation search engines need to rank you.",
-    "sub": "No amount of content or link building overcomes a technically broken site. We run a full crawl-level audit covering Core Web Vitals, indexation, site architecture and structured data — then fix the issues directly, so search engines can actually find, render and rank what you've built.",
+    "h1": "Technical SEO audits and fixes for crawling, indexing and site speed",
+    "sub": "Technical SEO is the work of making sure a search engine can crawl, render and index a site, and that the pages load fast enough for people to stay.\n\nIf important pages are missing from search, we investigate what search engines can access, render and index. We compare crawl data with Search Console, identify the affected templates and work through fixes with your developer or implement the agreed changes directly.",
+    "primaryCta": { "label": "Discuss a technical SEO problem", "href": "/contact" },
+    "secondaryCta": { "label": "See technical audit FAQs", "href": "#faq" },
+    "whatWeDoH2": "What happens after the technical SEO audit?",
+    "whatWeDoIntro": "You get a prioritized list of issues with example URLs, the likely cause and a way to test each fix. A blocked product template can affect a whole catalog, so it takes priority over an isolated warning on a low-traffic page.",
     "stats": [
       {
-        "n": "6+",
-        "l": "Platforms & tools mastered"
+        "n": "Audit",
+        "l": "Crawl and indexing audit"
       },
       {
-        "n": "+62%",
-        "l": "Avg client-reported improvement"
+        "n": "Fixes",
+        "l": "Template-level fixes"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "21-day",
-        "l": "Post-launch support window"
+        "n": "Verify",
+        "l": "Post-release validation"
       }
     ],
     "attrs": [
@@ -9679,25 +9704,25 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       }
     ],
     "deliverables": [
-      "200+ point technical SEO audit report",
+      "200+ point technical SEO audit report (prioritized by template and impact)",
       "Core Web Vitals remediation plan",
-      "Full schema markup implementation",
+      "Structured data for eligible page types, with validation after release",
       "XML sitemap & robots.txt setup",
       "Site architecture / internal linking redesign",
       "Post-fix validation report"
     ],
     "pillars": [
       {
-        "n": "Built around your audit Areas",
-        "d": "Every technical SEO Services engagement is scoped around the exact audit Areas that fits your business, drawing on real capability across Core Web Vitals (LCP, CLS, INP), Crawlability, XML sitemaps, Robots.txt."
+        "n": "Find the pages search engines can reach",
+        "d": "We compare sitemap URLs, crawlable internal links and Search Console examples. Redirects, conflicting canonicals or an accidental noindex directive can each require a different fix."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Screaming Frog, Google Search Console, PageSpeed Insights, Google Rich Results Test, with every decision informed by real schema Types Implemented considerations — Organization, Service, FAQPage, BreadcrumbList."
+        "n": "Test what renders and where pages slow down",
+        "d": "We check whether important content and links appear in the rendered page. For slow templates, we use lab tests to reproduce the issue and real-user Core Web Vitals where data is available."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for technical SEO Services, with concrete deliverables like 200+ point technical SEO audit report kept visible throughout the engagement."
+        "n": "Retest the fix after release",
+        "d": "We rerun the affected crawl or rendering test and record what changed on representative URLs. We use Search Console to monitor recrawling and indexing as Google processes the updates."
       }
     ],
     "strategy": [
@@ -9734,23 +9759,23 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "faqs": [
       {
         "q": "What are Core Web Vitals and why do they matter?",
-        "a": "Core Web Vitals — Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS) and Interaction to Next Paint (INP) — measure real-world loading, stability and responsiveness. Google uses them as a ranking factor and poor scores directly correlate with lower rankings and higher bounce rates."
+        "a": "Core Web Vitals are three measurements Google uses to judge how a page feels to the person using it: how quickly the main content appears, how fast the page responds when someone interacts with it, and whether the layout shifts around while it loads. Google's thresholds for a good score are 2.5 seconds or less for Largest Contentful Paint, 200 milliseconds or less for Interaction to Next Paint, and 0.1 or less for Cumulative Layout Shift, measured at the 75th percentile of real visits and reported separately for mobile and desktop."
+      },
+      {
+        "q": "How much does a technical SEO audit cost?",
+        "a": "Our technical audits start at $1,200 for a straightforward site and run to around $6,000 for a large ecommerce or multi-language build. The gap is mostly manual work: the number of page templates, whether the site renders content with JavaScript, how many URLs need crawling, and whether log file analysis is required."
       },
       {
         "q": "Can you fix technical SEO without rebuilding our site?",
         "a": "In most cases, yes. The majority of technical issues — crawlability, schema, redirects, sitemap structure, render-blocking resources — can be fixed without a full rebuild. We only recommend a rebuild when the underlying platform itself is structurally limiting."
       },
       {
-        "q": "How often should a technical SEO audit be repeated?",
-        "a": "We recommend a full audit quarterly, with continuous monitoring of Core Web Vitals and crawl errors in between. Sites that publish content frequently or run on a CMS prone to bloat benefit from more frequent checks."
+        "q": "How often should you do a technical audit?",
+        "a": "Once a year for a stable site, quarterly if it is large or changes constantly. But the calendar is the less useful half of the answer, because most technical problems arrive on a specific date rather than accumulating slowly.\n\nAudit when something happens: a site migration or redesign, a CMS or framework change, a move to a new host, a sudden drop in impressions or indexed pages, or a Google core update that hit you harder than it hit competitors. A redesign in particular should be audited twice — once on staging before launch, when fixes are cheap, and once a fortnight after, when you can see what actually shipped."
       },
       {
         "q": "Can you fix JavaScript SEO issues specifically?",
         "a": "Yes — client-side rendered content, lazy-loaded elements and JavaScript-injected metadata are common culprits behind indexation problems on modern frameworks, and we audit and resolve rendering-specific issues as a standard part of every technical SEO engagement."
-      },
-      {
-        "q": "What information do you need from us before starting?",
-        "a": "Access to relevant existing accounts and platforms (where applicable), a clear picture of your current goals and metrics, and any brand or compliance guidelines we should work within — we confirm the exact list during onboarding."
       },
       {
         "q": "Can this be combined with other Amplipath services?",
@@ -9789,22 +9814,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "eye": "TikTok Ads & Shop",
     "h1": "Short-form ad creative and TikTok Shop campaigns that convert.",
     "sub": "TikTok rewards native, trend-aligned creative — not repurposed static ads. We brief and launch in-feed and Spark Ads built specifically for the platform's format, plus TikTok Shop integration where applicable, then optimize weekly based on CTR, CPA and ROAS.",
+    "primaryCta": { "label": "Plan a TikTok ad campaign", "href": "/contact" },
+    "secondaryCta": { "label": "Explore social shop setup", "href": "/services/socialcommerce" },
+    "whatWeDoH2": "Should your TikTok ads send shoppers to your website or TikTok Shop?",
+    "whatWeDoIntro": "Use a website sales campaign when customers buy through your own checkout. For an eligible TikTok Shop, Shop Ads use GMV Max to promote products sold in the shop. We start with the purchase destination so creative, products and reporting line up.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Creative",
+        "l": "Creative testing"
       },
       {
-        "n": "+58%",
-        "l": "Median improvement across clients"
+        "n": "Spark Ads",
+        "l": "Creator-authorized Spark Ads"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
-      },
-      {
-        "n": "30-day",
-        "l": "Onboarding turnaround"
+        "n": "Sales",
+        "l": "Website or shop sales"
       }
     ],
     "attrs": [
@@ -9848,16 +9873,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your ad Formats",
-        "d": "Rather than a generic starting point, we build tikTok Ads & Shop strategy directly from your ad Formats needs — In-feed ads, TopView, Spark Ads, Shopping ads — so the foundation is right from day one."
+        "n": "Test a hook and a product demonstration",
+        "d": "We brief short videos that answer a buying question. For example, a creator can show the product in use before explaining who it suits. We test different openings against the same offer."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Execution runs through proven, named tools — TikTok Ads Manager, TikTok Pixel, TikTok Shop, Creative Center — combined with a workflow built specifically around campaign Objectives like Reach, Traffic, Conversions, App installs."
+        "n": "Launch creator posts as Spark Ads",
+        "d": "With the creator’s authorization, we can promote an existing TikTok post as a Spark Ad. We confirm which post is approved and how long the authorization lasts before launch."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "We report transparently against agreed KPIs, with deliverables like tikTok Ads Manager account setup & pixel install reviewed continuously rather than handed over once and forgotten."
+        "n": "Connect spend to the purchase destination",
+        "d": "For website campaigns, we check the purchase event and compare spend with attributed orders. For TikTok Shop, we review the shop’s campaign and order reports alongside the products and videos promoted."
       }
     ],
     "strategy": [

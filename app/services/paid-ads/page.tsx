@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import { SERVICES_DATA } from '@/data/servicesData';
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServiceCategoryPageWithSchema from '@/components/ServiceCategoryPageWithSchema';
 
 export const metadata: Metadata = {
   title: 'Social & Paid Advertising Services | AMPLIPATH',
@@ -16,11 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default function ServicePage() {
-  const baseData = SERVICES_DATA['fbads'] || Object.values(SERVICES_DATA)[0];
-  const data = {
-    ...baseData,
-    eye: 'Social & Paid Advertising Services',
-    shortTitle: 'Social & Paid Ads',
-  };
-  return <ServicePageTemplate data={data} serviceId="paid-ads" />;
+  return (
+    <ServiceCategoryPageWithSchema
+      serviceId="paid-ads"
+      baseServiceKey="fbads"
+      canonicalPath="/services/paid-ads"
+      eye="Social & Paid Advertising Services"
+      shortTitle="Social & Paid Ads"
+      metaDescription="High-converting social advertising, Google PPC, and programmatic campaigns engineered by AMPLIPATH."
+      statsOverride={[
+        { n: 'Channels', l: 'Meta, TikTok, LinkedIn & Google' },
+        { n: 'Creative', l: 'Structured ad testing' },
+        { n: 'Tracking', l: 'Pixel & conversion setup' },
+        { n: 'Reporting', l: 'Lead quality & ROAS' },
+      ]}
+    />
+  );
 }

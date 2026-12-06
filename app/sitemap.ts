@@ -7,11 +7,21 @@ import { CASE_STUDIES } from '@/data/caseStudiesData';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+const SERVICE_CATEGORY_HUBS = [
+  'search-seo',
+  'ai-marketing',
+  'paid-ads',
+  'content-strategy',
+  'niche-services',
+  'analytics-strategy',
+  'web-development',
+  'ai-development',
+];
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://amplipath.com';
-  const currentDate = new Date();
 
-  // 1. Core static marketing pages fallback
+  // 1. Core static marketing pages
   const staticRoutes: Array<{ path: string; changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly'; priority: number }> = [
     { path: '', changeFrequency: 'daily', priority: 1.0 },
     { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
@@ -55,13 +65,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.warn('Sitemap using static fallback (DB offline or error):', dbErr);
   }
 
-  // 2. Build core pages
-  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${baseUrl}${route.path}`,
-    lastModified: currentDate,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  // 2. Build core pages (only attach lastModified when DB has a recorded edit date)
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => {
+    const routePath = route.path || '/';
+    const dbPage = dbSeoPages.find((p) => p.pagePath === routePath);
+    return {
+      url: `${baseUrl}${route.path}`,
+      ...(dbPage?.updatedAt ? { lastModified: new Date(dbPage.updatedAt) } : {}),
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    };
+  });
 
   // 3. Build Industry pages
   const industries = [
@@ -74,39 +88,45 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const dbPage = dbSeoPages.find((p) => p.pagePath === `/industries/${ind}`);
     return {
       url: `${baseUrl}/industries/${ind}`,
-      lastModified: dbPage ? new Date(dbPage.updatedAt) : currentDate,
+      ...(dbPage?.updatedAt ? { lastModified: new Date(dbPage.updatedAt) } : {}),
       changeFrequency: 'weekly',
       priority: 0.8,
     };
   });
 
-  // 4. Build Service pages
-  const dynamicServiceSlugs = Object.keys(SERVICES_DATA);
-  const servicePages: MetadataRoute.Sitemap = dynamicServiceSlugs.map((slug) => {
-    // If PageSeo has an updated timestamp in DB, use it
+  // 4. Build Service Category Hubs + Individual Service pages
+  const allServiceSlugs = Array.from(
+    new Set([...SERVICE_CATEGORY_HUBS, ...Object.keys(SERVICES_DATA)])
+  );
+
+  const servicePages: MetadataRoute.Sitemap = allServiceSlugs.map((slug) => {
     const dbPage = dbSeoPages.find((p) => p.pagePath === `/services/${slug}`);
+    const isHub = SERVICE_CATEGORY_HUBS.includes(slug);
     return {
       url: `${baseUrl}/services/${slug}`,
-      lastModified: dbPage ? new Date(dbPage.updatedAt) : currentDate,
+      ...(dbPage?.updatedAt ? { lastModified: new Date(dbPage.updatedAt) } : {}),
       changeFrequency: 'weekly',
-      priority: 0.85,
+      priority: isHub ? 0.9 : 0.85,
     };
   });
 
   // 5. Build Blog pages (Live DB posts + markdown fallback)
   let blogPages: MetadataRoute.Sitemap = [];
   if (dbPosts.length > 0) {
-    blogPages = dbPosts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt || post.publishedAt || currentDate),
-      changeFrequency: 'weekly',
-      priority: 0.75,
-    }));
+    blogPages = dbPosts.map((post) => {
+      const modDate = post.updatedAt || post.publishedAt;
+      return {
+        url: `${baseUrl}/blog/${post.slug}`,
+        ...(modDate ? { lastModified: new Date(modDate) } : {}),
+        changeFrequency: 'weekly',
+        priority: 0.75,
+      };
+    });
   } else {
     const fallbackPosts = getAllPosts();
     blogPages = fallbackPosts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.date ? new Date(post.date) : currentDate,
+      ...(post.date ? { lastModified: new Date(post.date) } : {}),
       changeFrequency: 'monthly',
       priority: 0.7,
     }));
@@ -117,14 +137,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (dbCaseStudies.length > 0) {
     caseStudyPages = dbCaseStudies.map((cs) => ({
       url: `${baseUrl}/work/${cs.slug}`,
-      lastModified: new Date(cs.updatedAt),
+      ...(cs.updatedAt ? { lastModified: new Date(cs.updatedAt) } : {}),
       changeFrequency: 'weekly',
       priority: 0.8,
     }));
   } else {
     caseStudyPages = CASE_STUDIES.map((cs) => ({
       url: `${baseUrl}/work/${cs.id}`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     }));

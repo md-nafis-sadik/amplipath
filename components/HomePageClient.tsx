@@ -1,93 +1,41 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useModal } from '@/components/ModalContext';
+import { dedupeFaqs, FaqEntry } from '@/lib/faqs';
+import { HOME_SERVICE_QA, STATIC_HOMEPAGE_FAQS } from '@/data/pageFaqs';
 
-const STATIC_HOMEPAGE_FAQS = [
-  {
-    q: "What does Amplipath do, and which services does it offer?",
-    a: "Amplipath is an integrated digital marketing, technology and AI company. We help businesses attract demand, convert customers and improve operations by connecting strategy, SEO, GEO/AEO, paid advertising, content, analytics, websites, ecommerce, apps, AI agents and workflow automation. Instead of treating each channel as a separate activity, we build coordinated growth systems around clear business goals and measurable performance."
-  },
-  {
-    q: "What types of businesses and industries does Amplipath work with?",
-    a: "Amplipath works with startups, small and medium-sized businesses, established companies and growing brands. Our experience covers ecommerce, technology, professional services, real estate, education, health and beauty, and other sectors. We support both B2B and B2C growth and can work remotely with clients in Nigeria, across Africa and internationally. Every strategy is adapted to the client’s market, audience, growth stage and internal capacity."
-  },
-  {
-    q: "How much do Amplipath’s digital marketing, web development and AI services cost?",
-    a: "There is no single price that fits every business. Cost depends on the objectives, deliverables, number of channels, target markets, technical complexity, timeline and whether the engagement is a one-time project or an ongoing program. Advertising budgets and third-party software may be charged separately. After discovery, Amplipath provides a custom proposal explaining the scope, timing, fees, responsibilities and success measures."
-  },
-  {
-    q: "Is hiring a digital marketing agency worth it for a small business?",
-    a: "Yes, particularly when a business needs specialist expertise, faster execution or capabilities it cannot efficiently maintain in-house. The right agency should connect its work to outcomes such as qualified leads, sales, organic visibility, improved conversion rates, lower acquisition costs or time saved. Amplipath first evaluates the opportunity, current resources and expected value before recommending an engagement."
-  },
-  {
-    q: "How do I get started, and what happens after I contact Amplipath?",
-    a: "Start by sharing your business goal, current challenge, target audience, website or product, budget range and preferred timeline. Amplipath will assess the opportunity and recommend the most useful next step. A typical engagement moves through discovery, audit, strategy, implementation, measurement and optimization. Before work begins, the agreed proposal defines the scope, timeline, responsibilities, deliverables and performance indicators."
-  },
-  {
-    q: "How long does SEO take to produce results?",
-    a: "SEO does not have one guaranteed timeline. Search engines may reflect some technical changes relatively quickly, while meaningful improvements in rankings, qualified organic traffic and leads usually require sustained work over several months. Timing depends on competition, website health, content quality, authority, crawlability and available resources. Amplipath establishes a baseline and reports early indicators while long-term search visibility develops."
-  },
-  {
-    q: "What are SEO, AEO and GEO, and how are they different?",
-    a: "SEO improves a website’s visibility in traditional search results. Answer Engine Optimization, or AEO, helps content provide clear and useful answers for answer engines, featured results and conversational queries. Generative Engine Optimization, or GEO, improves how a brand and its information can be understood, verified, cited or summarized by generative AI systems. Strong technical SEO, original content, clear brand entities, credible evidence and consistent information support all three."
-  },
-  {
-    q: "Can Amplipath assess and improve my brand’s visibility in AI answers?",
-    a: "Yes. Amplipath can assess how a brand appears for relevant prompts and searches across Google’s AI experiences and selected platforms such as ChatGPT, Perplexity and Claude. We examine competitors, indexation, content coverage, entity signals and third-party references, then prioritize improvements."
-  },
-  {
-    q: "Can Amplipath build my website or app and also handle its SEO?",
-    a: "Yes. Amplipath can plan, design, develop or redesign business websites, ecommerce stores, landing pages and suitable application solutions. Technical SEO, analytics, website performance, conversion paths and search-friendly information architecture can be incorporated from the beginning. The technology stack, functionality, integrations, ownership terms and final deliverables are defined after the business and user requirements have been established."
-  },
-  {
-    q: "What can AI automation and AI agents do for my business?",
-    a: "AI automation can reduce repetitive work and improve processes such as lead qualification, customer-support triage, CRM updates, reporting, document processing, appointment workflows and internal knowledge retrieval. Amplipath maps the business process before recommending an AI agent or automation. Each system is designed with appropriate integrations, permissions, human review and performance measurement so it supports the team rather than creating unnecessary complexity."
-  },
-  {
-    q: "How does Amplipath measure digital marketing performance and ROI?",
-    a: "Amplipath measures the indicators connected to the client’s business objective. Depending on the engagement, these may include qualified leads, conversion rate, revenue, return on ad spend, acquisition cost, organic visibility, AI mentions or citations, pipeline value, engagement and hours saved through automation. We establish a baseline, clarify attribution limits and report against agreed KPIs instead of relying only on impressions or other vanity metrics."
-  },
-  {
-    q: "Does Amplipath guarantee Google rankings, AI citations, leads or sales?",
-    a: "No responsible agency can guarantee a particular Google position, AI citation, number of leads or revenue result. Performance is affected by competition, market demand, platform algorithms, advertising budget, offer quality and other factors outside an agency’s direct control. Amplipath instead commits to an agreed scope, transparent measurement, evidence-based decisions and continuous optimization toward clearly defined business goals."
-  },
-  {
-    q: "What support and handover do we receive after a project or engagement ends?",
-    a: "Depending on the engagement, we can provide documentation, account handover, staff training, quality assurance, technical guidance and post-launch support. Maintenance, campaign optimization or continuing growth support can also be arranged separately. The support period and everything included are defined clearly in the proposal before work begins."
-  }
-];
-
-export default function HomePageClient() {
-  const router = useRouter();
+export default function HomePageClient({ initialFaqs }: { initialFaqs?: FaqEntry[] }) {
   const { openModal } = useModal();
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [faqsList, setFaqsList] = useState(STATIC_HOMEPAGE_FAQS);
+  const [faqsList, setFaqsList] = useState<FaqEntry[]>(() =>
+    dedupeFaqs(initialFaqs && initialFaqs.length > 0 ? initialFaqs : STATIC_HOMEPAGE_FAQS)
+  );
 
   useEffect(() => {
     fetch('/api/faqs?page=%2F')
       .then((res) => res.json())
       .then((json) => {
-        if (json.faqs && json.faqs.length > 0) {
-          setFaqsList(json.faqs);
+        if (json.faqs && json.faqs.length > 0 && (!initialFaqs || initialFaqs.length === 0)) {
+          setFaqsList(dedupeFaqs(json.faqs));
         }
       })
       .catch(() => {});
-  }, []);
+  }, [initialFaqs]);
+
+  const dedupedFaqs = useMemo(() => dedupeFaqs(faqsList), [faqsList]);
 
   return (
     <div className="pg on" id="pg-home">
       {/*  HERO — High commercial intent, CRO-optimized  */}
 <div className="hero">
   <div className="hero-bar"></div>
-  <div className="h-tag"><div className="h-dot"></div>GROWTH, ENGINEERED.</div>
-  <h1 className="h-h1">The Integrated Growth Partner<br />for <em>Ambitious Businesses.</em></h1>
-  <p className="h-sub">Amplipath is a digital marketing, web development and AI agency. We combine SEO, AI search (GEO/AEO), paid advertising, websites, mobile apps and AI automation to help businesses attract customers, increase conversions and scale, all from one team.</p>
+  <div className="h-tag"><div className="h-dot"></div>Marketing, technology and AI</div>
+  <h1 className="h-h1">Digital marketing, web development and AI agency — 70+ services, one team.</h1>
+  <p className="h-sub">Amplipath helps businesses attract customers through SEO, AI search visibility and paid advertising. We also build the websites and mobile apps where those customers book, buy or enquire. When a new lead needs follow-up, we can connect the form to your CRM and route the enquiry to the right person. Our work spans ecommerce, SaaS, legal, healthcare and seven other sectors.</p>
   <div className="h-btns">
     <button className="btn-fill" onClick={() => openModal('rfp')}>Work With Us</button>
-    <button className="btn-out" onClick={() => router.push('/work')}>See Client Results →</button>
+    <Link href="/work" className="btn-out">See client case studies</Link>
   </div>
   <div className="p-logo-strip">
     <span className="p-logo-lbl">Certified Partner</span>
@@ -109,33 +57,48 @@ export default function HomePageClient() {
 <div className="explore-hub" style={{"background":"var(--acl)","borderTop":"1px solid #c7d7f9","borderBottom":"1px solid #c7d7f9","padding":"16px 40px"}}>
   <div style={{"display":"flex","alignItems":"center","gap":"12px","flexWrap":"wrap","justifyContent":"center"}}>
     <span style={{"fontSize":"11px","fontWeight":"700","color":"var(--ac)","textTransform":"uppercase","letterSpacing":".1em","whiteSpace":"nowrap"}}>Explore services:</span>
-    <button onClick={() => router.push('/services/search-seo')} style={{"fontSize":"12px","color":"var(--ac)","background":"#fff","border":"1.5px solid var(--ac)","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>🔍 Search & SEO</button>
-    <button onClick={() => router.push('/services/paid-ads')} style={{"fontSize":"12px","color":"#7C3AED","background":"#fff","border":"1.5px solid #7C3AED","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>💰 Paid Media</button>
-    <button onClick={() => router.push('/services/social-media')} style={{"fontSize":"12px","color":"#0284c7","background":"#fff","border":"1.5px solid #0284c7","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>📱 Social Media</button>
-    <button onClick={() => router.push('/services/content-strategy')} style={{"fontSize":"12px","color":"#15803d","background":"#fff","border":"1.5px solid #15803d","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>✍️ Content & PR</button>
-    <button onClick={() => router.push('/services/web-development')} style={{"fontSize":"12px","color":"#0f172a","background":"#fff","border":"1.5px solid #0f172a","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>💻 Web & Tech</button>
-    <button onClick={() => router.push('/services/niche-services')} style={{"fontSize":"12px","color":"#b91c1c","background":"#fff","border":"1.5px solid #b91c1c","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>🎮 Niche & Growth</button>
-    <button onClick={() => router.push('/services/africa-market')} style={{"fontSize":"12px","color":"#15803d","background":"#fff","border":"1.5px solid #166534","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>🌍 Africa Market</button>
-    <button onClick={() => router.push('/ai')} style={{"fontSize":"12px","color":"#d97706","background":"#fff","border":"1.5px solid #d97706","borderRadius":"20px","padding":"5px 14px","cursor":"pointer","fontWeight":"600","whiteSpace":"nowrap"}}>🤖 AI & Tech</button>
+    <Link href="/services/search-seo" style={{"fontSize":"12px","color":"var(--ac)","background":"#fff","border":"1.5px solid var(--ac)","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>🔍 Search & SEO</Link>
+    <Link href="/services/paid-ads" style={{"fontSize":"12px","color":"#7C3AED","background":"#fff","border":"1.5px solid #7C3AED","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>💰 Paid Media</Link>
+    <Link href="/services/social-media" style={{"fontSize":"12px","color":"#0284c7","background":"#fff","border":"1.5px solid #0284c7","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>📱 Social Media</Link>
+    <Link href="/services/content-strategy" style={{"fontSize":"12px","color":"#15803d","background":"#fff","border":"1.5px solid #15803d","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>✍️ Content & PR</Link>
+    <Link href="/services/web-development" style={{"fontSize":"12px","color":"#0f172a","background":"#fff","border":"1.5px solid #0f172a","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>💻 Web & Tech</Link>
+    <Link href="/services/niche-services" style={{"fontSize":"12px","color":"#b91c1c","background":"#fff","border":"1.5px solid #b91c1c","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>🎮 Niche & Growth</Link>
+    <Link href="/services/africa" style={{"fontSize":"12px","color":"#15803d","background":"#fff","border":"1.5px solid #166534","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>🌍 Africa Market</Link>
+    <Link href="/ai" style={{"fontSize":"12px","color":"#d97706","background":"#fff","border":"1.5px solid #d97706","borderRadius":"20px","padding":"5px 14px","fontWeight":"600","whiteSpace":"nowrap","textDecoration":"none"}}>🤖 AI & Tech</Link>
   </div>
 </div>
 
 {/*  SERVICES OVERVIEW — Commercial intent keywords woven in  */}
 <div className="s-white">
   <div className="sec-tag">OUR MARKETING &amp; TECHNOLOGY SERVICES</div>
-  <h2 className="sec-h2">Everything your business needs to attract, convert and scale.</h2>
+  <h2 className="sec-h2">Choose the service your business needs</h2>
   <div className="aln"></div>
-  <p className="sec-sub" style={{"marginBottom":"32px"}}>Most agencies only handle traffic. Amplipath connects the full growth journey — search visibility, paid acquisition, content, social media, websites, apps, automation, analytics and AI systems — so every campaign has the digital infrastructure needed to convert.</p>
+  <p className="sec-sub" style={{"marginBottom":"32px"}}>If customers struggle to find you, start with SEO, AI search optimisation (GEO and AEO) or paid media. If they visit and leave, start with your website or store. If enquiries stall after the first contact, we can connect your forms, CRM and follow-up. If you need the software itself built, we do that too.</p>
   <div className="sg">
-    <div className="scard" onClick={() => router.push('/services/search-seo')}><div className="sc-ico">🔍</div><div className="sc-n">SEO Services</div><div className="sc-d">Rank higher on Google and Bing. On-page, off-page and technical SEO strategies that deliver first-page rankings and sustainable organic traffic growth.</div><div className="sc-more">Learn more →</div></div>
-    <div className="scard" onClick={() => router.push('/services/ai-marketing')}><div className="sc-ico">🤖</div><div className="sc-n">GEO / AEO — AI Search</div><div className="sc-d">Get your brand cited in ChatGPT, Gemini and Google AI Overviews. The fastest-growing traffic source in 2026 — most agencies don't offer this yet.</div><div className="sc-more">Learn more →</div></div>
-    <div className="scard" onClick={() => router.push('/services/paid-ads')}><div className="sc-ico">📣</div><div className="sc-n">Paid Advertising (PPC)</div><div className="sc-d">Google Ads, Meta, TikTok, YouTube — full-funnel paid campaigns managed by certified specialists with transparent ROI reporting every month.</div><div className="sc-more">Learn more →</div></div>
-    <div className="scard" onClick={() => router.push('/services/niche-services')}><div className="sc-ico">🎮</div><div className="sc-n">Game & Course Marketing</div><div className="sc-d">Steam wishlist campaigns, mobile app growth, Udemy instructor marketing — niche expertise that specialist agencies charge 3x more for.</div><div className="sc-more">Learn more →</div></div>
-    <div className="scard" onClick={() => router.push('/services/africa-market')}><div className="sc-ico">🌍</div><div className="sc-n">Africa Market Services</div><div className="sc-d">The only global agency with dedicated African market expertise. Real local data for 15 countries. WhatsApp marketing, Jumia SEO and pan-African campaigns.</div><div className="sc-more">Learn more →</div></div>
-    <div className="scard" onClick={() => router.push('/services/web-development')}><div className="sc-ico">💻</div><div className="sc-n">Web & AI Development</div><div className="sc-d">Business websites, e-commerce stores, AI chatbots and mobile apps. Built to convert, load fast and rank well from day one.</div><div className="sc-more">Learn more →</div></div>
+    <Link href="/services/search-seo" className="scard"><div className="sc-ico">🔍</div><div className="sc-n">SEO Services</div><div className="sc-d">Rank higher on Google and Bing. On-page, off-page and technical SEO strategies that deliver first-page rankings and sustainable organic traffic growth.</div><div className="sc-more">Learn more →</div></Link>
+    <Link href="/services/ai-marketing" className="scard"><div className="sc-ico">🤖</div><div className="sc-n">GEO / AEO — AI Search</div><div className="sc-d">Get your brand cited in ChatGPT, Gemini and Google AI Overviews. The fastest-growing traffic source in 2026 — most agencies don't offer this yet.</div><div className="sc-more">Learn more →</div></Link>
+    <Link href="/services/paid-ads" className="scard"><div className="sc-ico">📣</div><div className="sc-n">Paid Advertising (PPC)</div><div className="sc-d">Google Ads, Meta, TikTok, YouTube — full-funnel paid campaigns managed by certified specialists with transparent ROI reporting every month.</div><div className="sc-more">Learn more →</div></Link>
+    <Link href="/services/niche-services" className="scard"><div className="sc-ico">🎮</div><div className="sc-n">Game & Course Marketing</div><div className="sc-d">Steam wishlist campaigns, mobile app growth, Udemy instructor marketing — niche expertise that specialist agencies charge 3x more for.</div><div className="sc-more">Learn more →</div></Link>
+    <Link href="/services/africa" className="scard"><div className="sc-ico">🌍</div><div className="sc-n">Africa Market Services</div><div className="sc-d">The only global agency with dedicated African market expertise. Real local data for 15 countries. WhatsApp marketing, Jumia SEO and pan-African campaigns.</div><div className="sc-more">Learn more →</div></Link>
+    <Link href="/services/web-development" className="scard"><div className="sc-ico">💻</div><div className="sc-n">Web & AI Development</div><div className="sc-d">Business websites, e-commerce stores, AI chatbots and mobile apps. Built to convert, load fast and rank well from day one.</div><div className="sc-more">Learn more →</div></Link>
   </div>
   <div style={{"marginTop":"24px","textAlign":"center"}}>
-    <button className="btn-out" onClick={() => router.push('/services')}>View all 70+ services →</button>
+    <Link href="/services" className="btn-out">View all 70+ services →</Link>
+  </div>
+
+  {/* New Q&A block below service routes */}
+  <div className="mt-10 p-6 rounded-xl border border-slate-200 bg-slate-50 max-w-4xl">
+    <h3 className="text-base font-bold text-slate-900 mb-2">{HOME_SERVICE_QA.q}</h3>
+    <p className="text-sm text-slate-600 leading-relaxed mb-3">{HOME_SERVICE_QA.a}</p>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
+      <a href="#faq-website-seo" className="text-[#1A56DB] hover:underline">See website &amp; SEO FAQ ↓</a>
+      <span className="text-slate-300">•</span>
+      <Link href="/services/search-seo" className="text-slate-700 hover:text-[#1A56DB] hover:underline">Search services</Link>
+      <span className="text-slate-300">•</span>
+      <Link href="/services/webdev" className="text-slate-700 hover:text-[#1A56DB] hover:underline">Web development</Link>
+      <span className="text-slate-300">•</span>
+      <Link href="/work/amber" className="text-slate-700 hover:text-[#1A56DB] hover:underline">Amber’s Eternal</Link>
+    </div>
   </div>
 </div>
 
@@ -601,9 +564,9 @@ export default function HomePageClient() {
   {/* 4 Featured Portfolio Case Studies */}
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
     {/* Portfolio Item 1: Amber's Eternal */}
-    <div
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
-      onClick={() => router.push('/work?case=amber')}
+    <Link
+      href="/work/amber"
+      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group no-underline text-inherit"
     >
       <div className="h-44 relative overflow-hidden text-white bg-slate-900">
         <img
@@ -643,12 +606,12 @@ export default function HomePageClient() {
           <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
         </div>
       </div>
-    </div>
+    </Link>
 
     {/* Portfolio Item 2: Printin3D */}
-    <div
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
-      onClick={() => router.push('/work?case=print')}
+    <Link
+      href="/work/print"
+      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group no-underline text-inherit"
     >
       <div className="h-44 relative overflow-hidden text-white bg-slate-900">
         <img
@@ -688,12 +651,12 @@ export default function HomePageClient() {
           <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
         </div>
       </div>
-    </div>
+    </Link>
 
     {/* Portfolio Item 3: Furry Fiesta */}
-    <div
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
-      onClick={() => router.push('/work?case=furry')}
+    <Link
+      href="/work/furry"
+      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group no-underline text-inherit"
     >
       <div className="h-44 relative overflow-hidden text-white bg-slate-900">
         <img
@@ -733,12 +696,12 @@ export default function HomePageClient() {
           <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
         </div>
       </div>
-    </div>
+    </Link>
 
     {/* Portfolio Item 4: Olakunle & Partners */}
-    <div
-      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group"
-      onClick={() => router.push('/work?case=ola')}
+    <Link
+      href="/work/ola"
+      className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col cursor-pointer group no-underline text-inherit"
     >
       <div className="h-44 relative overflow-hidden text-white bg-slate-900">
         <img
@@ -778,7 +741,7 @@ export default function HomePageClient() {
           <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
         </div>
       </div>
-    </div>
+    </Link>
   </div>
 
   {/* Bottom Portfolio CTA */}
@@ -790,12 +753,12 @@ export default function HomePageClient() {
       </p>
     </div>
     <div className="flex items-center gap-3 shrink-0">
-      <button
+      <Link
+        href="/work"
         className="btn-fill cursor-pointer text-xs sm:text-sm font-bold"
-        onClick={() => router.push('/work')}
       >
         View All Case Studies &rarr;
-      </button>
+      </Link>
       <button
         className="btn-out cursor-pointer text-xs sm:text-sm font-bold"
         onClick={() => openModal('rfp')}
@@ -813,18 +776,18 @@ export default function HomePageClient() {
   <div className="aln"></div>
   <p className="sec-sub" style={{"marginBottom":"0"}}>We've driven growth for businesses across every sector — from enterprise SaaS to local service businesses, from gaming studios to healthcare providers.</p>
   <div className="industry-grid">
-    <div className="ind-card" onClick={() => router.push('/industries/saas')} style={{"cursor":"pointer"}}><div className="ind-ico">💻</div><div className="ind-name">SaaS & Technology</div><div className="ind-desc">Demand gen, product-led SEO, developer marketing</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/ecommerce')} style={{"cursor":"pointer"}}><div className="ind-ico">🛒</div><div className="ind-name">E-Commerce & Retail</div><div className="ind-desc">Product SEO, shopping ads, conversion optimization</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/healthcare')} style={{"cursor":"pointer"}}><div className="ind-ico">🏥</div><div className="ind-name">Healthcare & Medical</div><div className="ind-desc">HIPAA-aware marketing, local SEO, patient acquisition</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/law-firms')} style={{"cursor":"pointer"}}><div className="ind-ico">⚖️</div><div className="ind-name">Legal & Professional</div><div className="ind-desc">Attorney marketing, local SEO, lead generation</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/real-estate')} style={{"cursor":"pointer"}}><div className="ind-ico">🏠</div><div className="ind-name">Real Estate</div><div className="ind-desc">Local SEO, PPC, property listing optimization</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/fintech')} style={{"cursor":"pointer"}}><div className="ind-ico">💰</div><div className="ind-name">Finance & Fintech</div><div className="ind-desc">Regulated content, YMYL SEO, paid acquisition</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/education')} style={{"cursor":"pointer"}}><div className="ind-ico">🎓</div><div className="ind-name">Education & Courses</div><div className="ind-desc">Student acquisition, Udemy SEO, YouTube marketing</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/gaming')} style={{"cursor":"pointer"}}><div className="ind-ico">🎮</div><div className="ind-name">Gaming & Entertainment</div><div className="ind-desc">Steam marketing, game launch, influencer seeding</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/restaurants')} style={{"cursor":"pointer"}}><div className="ind-ico">🍽️</div><div className="ind-name">Food & Hospitality</div><div className="ind-desc">Local SEO, reputation management, social media</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/home-services')} style={{"cursor":"pointer"}}><div className="ind-ico">🔧</div><div className="ind-name">Home Services</div><div className="ind-desc">Local SEO, Google Maps, lead generation campaigns</div></div>
-    <div className="ind-card" onClick={() => router.push('/industries/nonprofits')} style={{"cursor":"pointer"}}><div className="ind-ico">🤝</div><div className="ind-name">Non-Profit & NGO</div><div className="ind-desc">Donor acquisition, cause marketing, grants & visibility</div></div>
-    <div className="ind-card" onClick={() => router.push('/services/africa-market')} style={{"cursor":"pointer"}}><div className="ind-ico">🌍</div><div className="ind-name">Africa Market</div><div className="ind-desc">Pan-African SEO, WhatsApp marketing, local data</div></div>
+    <Link href="/industries/saas" className="ind-card"><div className="ind-ico">💻</div><div className="ind-name">SaaS & Technology</div><div className="ind-desc">Demand gen, product-led SEO, developer marketing</div></Link>
+    <Link href="/industries/ecommerce" className="ind-card"><div className="ind-ico">🛒</div><div className="ind-name">E-Commerce & Retail</div><div className="ind-desc">Product SEO, shopping ads, conversion optimization</div></Link>
+    <Link href="/industries/healthcare" className="ind-card"><div className="ind-ico">🏥</div><div className="ind-name">Healthcare & Medical</div><div className="ind-desc">HIPAA-aware marketing, local SEO, patient acquisition</div></Link>
+    <Link href="/industries/law-firms" className="ind-card"><div className="ind-ico">⚖️</div><div className="ind-name">Legal & Professional</div><div className="ind-desc">Attorney marketing, local SEO, lead generation</div></Link>
+    <Link href="/industries/real-estate" className="ind-card"><div className="ind-ico">🏠</div><div className="ind-name">Real Estate</div><div className="ind-desc">Local SEO, PPC, property listing optimization</div></Link>
+    <Link href="/industries/fintech" className="ind-card"><div className="ind-ico">💰</div><div className="ind-name">Finance & Fintech</div><div className="ind-desc">Regulated content, YMYL SEO, paid acquisition</div></Link>
+    <Link href="/industries/education" className="ind-card"><div className="ind-ico">🎓</div><div className="ind-name">Education & Courses</div><div className="ind-desc">Student acquisition, Udemy SEO, YouTube marketing</div></Link>
+    <Link href="/industries/gaming" className="ind-card"><div className="ind-ico">🎮</div><div className="ind-name">Gaming & Entertainment</div><div className="ind-desc">Steam marketing, game launch, influencer seeding</div></Link>
+    <Link href="/industries/restaurants" className="ind-card"><div className="ind-ico">🍽️</div><div className="ind-name">Food & Hospitality</div><div className="ind-desc">Local SEO, reputation management, social media</div></Link>
+    <Link href="/industries/home-services" className="ind-card"><div className="ind-ico">🔧</div><div className="ind-name">Roofing &amp; Home Services</div><div className="ind-desc">Local SEO, Google Maps, lead generation campaigns</div></Link>
+    <Link href="/industries/nonprofits" className="ind-card"><div className="ind-ico">🤝</div><div className="ind-name">Non-Profit & NGO</div><div className="ind-desc">Donor acquisition, cause marketing, grants & visibility</div></Link>
+    <Link href="/services/africa" className="ind-card"><div className="ind-ico">🌍</div><div className="ind-name">Africa Market</div><div className="ind-desc">Pan-African SEO, WhatsApp marketing, local data</div></Link>
   </div>
 </div>
 
@@ -866,25 +829,23 @@ export default function HomePageClient() {
   <p className="sec-sub">Clear answers about Amplipath’s services, pricing, process, SEO, GEO/AEO, web development, AI automation and measurable growth.</p>
 
   <div className="faq-wrap">
-    {faqsList.map((faq, idx) => {
-      const isOpen = openFaq === idx;
+    {dedupedFaqs.map((faq, idx) => {
+      const isWebsiteSeoFaq = faq.q.toLowerCase().includes('build my website or app');
       return (
-        <div className={`faq-item ${isOpen ? 'open' : ''}`} key={idx}>
-          <button
-            className="faq-q"
-            type="button"
-            onClick={() => setOpenFaq(isOpen ? null : idx)}
-            aria-expanded={isOpen}
-          >
+        <details
+          className="faq-item"
+          key={idx}
+          id={isWebsiteSeoFaq ? 'faq-website-seo' : undefined}
+          open={idx === 0 || isWebsiteSeoFaq}
+        >
+          <summary className="faq-q">
             <span>{faq.q}</span>
-            <span className="faq-plus">{isOpen ? '−' : '+'}</span>
-          </button>
-          {isOpen && (
-            <div className="faq-a open">
-              <div className="faq-a-inner">{faq.a}</div>
-            </div>
-          )}
-        </div>
+            <span className="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div className="faq-a">
+            <div className="faq-a-inner">{faq.a}</div>
+          </div>
+        </details>
       );
     })}
   </div>

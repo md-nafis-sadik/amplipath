@@ -149,8 +149,7 @@ export default function NewServicePageTemplate({ service: s }: NewServicePageTem
           <div className="aln"></div>
 
           <p className="sec-sub">
-            Final deliverables depend on your scope, but a typical engagement can
-            combine the strategy, implementation and measurement components below.
+            Your proposal will specify which of these deliverables are included.
           </p>
 
           <div className="deliv-grid">
@@ -267,26 +266,17 @@ export default function NewServicePageTemplate({ service: s }: NewServicePageTem
           <div className="aln"></div>
 
           <div className="faq-wrap">
-            {faqsList.map(([q, a], idx) => {
-              const isOpen = openFaqs.has(idx);
-              return (
-                <div key={idx} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                  <button
-                    className="faq-q"
-                    type="button"
-                    aria-expanded={isOpen ? 'true' : 'false'}
-                    aria-controls={`faq-${idx}`}
-                    onClick={() => toggleFaq(idx)}
-                  >
-                    <span>{q}</span>
-                    <span className="faq-plus">{isOpen ? '−' : '+'}</span>
-                  </button>
-                  <div className="faq-a" id={`faq-${idx}`}>
-                    <div className="faq-a-inner">{a}</div>
-                  </div>
+            {faqsList.map(([q, a], idx) => (
+              <details key={idx} open={idx === 0} className="faq-item">
+                <summary className="faq-q">
+                  <span>{q}</span>
+                  <span className="faq-plus" aria-hidden="true"></span>
+                </summary>
+                <div className="faq-a" id={`faq-${idx}`}>
+                  <div className="faq-a-inner">{a}</div>
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </div>
       </section>

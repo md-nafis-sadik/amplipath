@@ -1,5 +1,8 @@
 import { Metadata } from 'next';
 import AfricaMarketTemplate from '@/components/AfricaMarketTemplate';
+import { AFRICA_FAQS } from '@/data/pageFaqs';
+import JsonLd from '@/components/JsonLd';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildServiceSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'Africa Market Entry & Growth Services | Amplipath',
@@ -32,5 +35,25 @@ export const metadata: Metadata = {
 };
 
 export default function AfricaServicePage() {
-  return <AfricaMarketTemplate />;
+  const serviceSchema = buildServiceSchema({
+    name: 'Africa Market Services',
+    description: 'Grow across African markets with locally informed strategy, digital marketing, WhatsApp campaigns, influencer outreach and market intelligence.',
+    path: '/services/africa',
+    serviceType: 'Africa Market Services',
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: 'Africa Market Services', path: '/services/africa' },
+  ]);
+  const faqSchema = buildFaqPageSchema(AFRICA_FAQS);
+
+  return (
+    <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
+      <AfricaMarketTemplate />
+    </>
+  );
 }

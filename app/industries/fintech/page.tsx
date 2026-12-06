@@ -1,20 +1,25 @@
 import type { Metadata } from 'next';
-import { INDUSTRIES_DATA } from '@/data/industriesData';
-import IndustryPageTemplate from '@/components/IndustryPageTemplate';
+import IndustryPageWithSchema from '@/components/IndustryPageWithSchema';
 import { getPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata('/industries/fintech', {
-    title: "Finance & Fintech Marketing Agency | Amplipath",
-    description: "Amplipath helps finance and fintech companies acquire customers and build trust through SEO, paid media, content, web development and analytics.",
+    title: 'Fintech Marketing for Customer Acquisition and Qualified Applications | Amplipath',
+    description:
+      'Financial services and fintech marketing connecting search content, compliance-reviewed messaging, landing pages and application tracking.',
     canonicalUrl: '/industries/fintech',
     ogImage: '/images/industries-og.jpg',
   });
 }
 
 export default function IndustryPage() {
-  const data = INDUSTRIES_DATA['fintech'] || Object.values(INDUSTRIES_DATA)[0];
-  return <IndustryPageTemplate data={data} industryKey="fintech" />;
+  return (
+    <IndustryPageWithSchema
+      industryKey="fintech"
+      routePath="/industries/fintech"
+      breadcrumbName="Financial Services & Fintech"
+    />
+  );
 }

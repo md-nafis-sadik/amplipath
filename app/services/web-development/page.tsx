@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import { SERVICES_DATA } from '@/data/servicesData';
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServiceCategoryPageWithSchema from '@/components/ServiceCategoryPageWithSchema';
 
 export const metadata: Metadata = {
   title: 'Web & Tech Development Services | AMPLIPATH',
@@ -16,11 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default function ServicePage() {
-  const baseData = SERVICES_DATA['webdev'] || Object.values(SERVICES_DATA)[0];
-  const data = {
-    ...baseData,
-    eye: 'Web & Technology Services',
-    shortTitle: 'Web & Tech',
-  };
-  return <ServicePageTemplate data={data} serviceId="web-development" />;
+  return (
+    <ServiceCategoryPageWithSchema
+      serviceId="web-development"
+      baseServiceKey="webdev"
+      canonicalPath="/services/web-development"
+      eye="Web & Technology Services"
+      shortTitle="Web & Tech"
+      metaDescription="Custom web development, e-commerce stores, web applications, and technical infrastructure by AMPLIPATH."
+      statsOverride={[
+        { n: 'Platforms', l: 'Next.js, WordPress & Shopify' },
+        { n: 'Testing', l: 'Mobile & speed verification' },
+        { n: 'Handover', l: 'CMS training & documentation' },
+        { n: 'Tracking', l: 'Forms, CRM & analytics ready' },
+      ]}
+    />
+  );
 }

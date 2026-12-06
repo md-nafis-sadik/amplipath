@@ -94,10 +94,11 @@ body,
 .h-h1 em{font-style:normal;color:var(--ac)}
 .h-sub{font-size:16px;color:#475569;line-height:1.75;max-width:540px;margin-bottom:32px;font-weight:400}
 .h-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
-.btn-fill{background:var(--ac);color:#fff;font-size:14px;font-weight:700;padding:13px 28px;border-radius:8px;border:none;cursor:pointer;transition:background .15s}
+.btn-fill{background:var(--ac);color:#fff;font-size:14px;font-weight:700;padding:13px 28px;border-radius:8px;border:none;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn-fill:hover{background:var(--ac2)}
-.btn-out{background:#fff;color:#475569;font-size:14px;padding:13px 24px;border-radius:8px;border:1.5px solid #cbd5e1;cursor:pointer;font-weight:600;transition:all .15s}
+.btn-out{background:#fff;color:#475569;font-size:14px;padding:13px 24px;border-radius:8px;border:1.5px solid #cbd5e1;cursor:pointer;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn-out:hover{border-color:var(--ac);color:var(--ac)}
+a.scard,a.ind-card,a.cat-card{text-decoration:none;color:inherit}
 .h-partners{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--border)}
 .p-lbl{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 .p-badge{font-size:11px;color:#64748b;border:1.5px solid #e2e8f0;border-radius:5px;padding:4px 12px;background:#f8fafc;font-weight:600}
@@ -173,7 +174,7 @@ body,
 .sp-sub{font-size:15px;color:#475569;line-height:1.75;max-width:520px;margin-bottom:24px}
 .sp-btn{background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:12px 26px;border-radius:8px;border:none;cursor:pointer}
 .sp-btn2{background:#fff;color:var(--ac);font-size:13px;font-weight:700;padding:12px 26px;border-radius:8px;border:1.5px solid var(--ac);cursor:pointer;margin-left:10px}
-.sp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e2e8f0;margin-top:36px;border-radius:10px;overflow:hidden}
+.sp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#e2e8f0;margin-top:36px;border-radius:10px;overflow:hidden}
 .sp-s{background:#f8fafc;padding:20px;text-align:center}
 .sp-sn{font-size:26px;font-weight:700;color:var(--ac);letter-spacing:-.02em}
 .sp-sl{font-size:11px;color:#64748b;margin-top:4px}
@@ -857,7 +858,7 @@ html {
 }
 .sp-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1px;
   background: #e2e8f0;
   margin-top: 38px;
@@ -1296,9 +1297,38 @@ html {
 }
 
 .faq-item.open .faq-a,
-.faq-a.open {
-  max-height: 1200px;
+.faq-a.open,
+details.faq-item[open] .faq-a {
+  max-height: 2400px;
   display: block;
+}
+
+details.faq-item > summary {
+  list-style: none;
+}
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item .faq-plus::before {
+  content: '+';
+}
+details.faq-item[open] .faq-plus::before {
+  content: '−';
+}
+details.faq-item[open] .faq-q {
+  color: var(--ac);
+}
+details.faq-item[open] .faq-plus,
+details.faq-item[open] .faq-q > span:last-child {
+  background: var(--ac);
+  color: #ffffff;
+  border-color: var(--ac);
+  transform: rotate(180deg);
+}
+details.faq-item[open] {
+  border-color: var(--ac);
+  background: #ffffff;
+  box-shadow: 0 10px 25px -4px rgba(26, 86, 219, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.02);
 }
 
 .faq-a.open:not(:has(.faq-a-inner)) {
@@ -1322,7 +1352,9 @@ html {
 }
 
 .s-dark .faq-item.open,
-.section.dark .faq-item.open {
+.section.dark .faq-item.open,
+.s-dark details.faq-item[open],
+.section.dark details.faq-item[open] {
   background: rgba(255, 255, 255, 0.06);
   border-color: var(--ac);
   box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.4);
@@ -1334,7 +1366,9 @@ html {
 }
 
 .s-dark .faq-item.open .faq-q,
-.section.dark .faq-item.open .faq-q {
+.section.dark .faq-item.open .faq-q,
+.s-dark details.faq-item[open] .faq-q,
+.section.dark details.faq-item[open] .faq-q {
   color: #93c5fd;
 }
 

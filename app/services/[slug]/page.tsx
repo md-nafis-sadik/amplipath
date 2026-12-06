@@ -2,8 +2,11 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SERVICES_DATA, ServiceDetail } from '@/data/servicesData';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
+import JsonLd from '@/components/JsonLd';
 import prisma from '@/lib/prisma';
-import { getLivePageFaqs } from '@/lib/faqs';
+import { dedupeFaqs, getLivePageFaqs } from '@/lib/faqs';
+import { getParentCategoryForChild } from '@/data/parentCategories';
+import { buildBreadcrumbSchema, buildFaqPageSchema, buildServiceSchema } from '@/lib/schema';
 
 const CATEGORY_ALIAS_MAP: Record<string, string> = {
   'search-geo-aeo': 'seo',
@@ -140,12 +143,42 @@ export default async function ServiceDynamicPage({ params }: { params: { slug: s
   }
 
   const canonicalUrl = `/services/${params.slug}`;
-  const liveFaqs = await getLivePageFaqs(canonicalUrl, resolved.data.faqs);
+  const liveFaqs = dedupeFaqs(await getLivePageFaqs(canonicalUrl, resolved.data.faqs));
+  const parentCat = getParentCategoryForChild(resolved.serviceId);
 
   const serviceData = {
     ...resolved.data,
     faqs: liveFaqs,
   };
 
-  return <ServicePageTemplate data={serviceData} serviceId={resolved.serviceId} />;
+  const serviceTitle = serviceData.shortTitle || serviceData.eye || serviceData.h1;
+  const serviceDesc =
+    serviceData.metaDescription ||
+    serviceData.sub ||
+    'Measurable growth delivered through specialized digital marketing and technology solutions from AMPLIPATH.';
+
+  const breadcrumbItems = [
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    ...(parentCat ? [{ name: parentCat.categoryName, path: `/services/${parentCat.id}` }] : []),
+    { name: serviceTitle, path: canonicalUrl },
+  ];
+
+  const serviceSchema = buildServiceSchema({
+    name: serviceTitle,
+    description: serviceDesc,
+    path: canonicalUrl,
+    serviceType: serviceTitle,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+  const faqSchema = buildFaqPageSchema(liveFaqs);
+
+  return (
+    <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
+      <ServicePageTemplate data={serviceData} serviceId={resolved.serviceId} />
+    </>
+  );
 }

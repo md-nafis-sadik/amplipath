@@ -1,10 +1,11 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { ServiceDetail } from '@/data/servicesData';
 import { useModal } from '@/components/ModalContext';
 import { getParentCategory, getParentCategoryForChild, ParentCategoryData } from '@/data/parentCategories';
 import { getCaseStudyForService } from '@/data/serviceCaseStudyMap';
+import { dedupeFaqs } from '@/lib/faqs';
 
 interface ServicePageProps {
   data: ServiceDetail;
@@ -12,26 +13,37 @@ interface ServicePageProps {
   parentCategory?: ParentCategoryData;
 }
 
+function appendServiceParam(href: string, serviceId: string): string {
+  if (!href || href.startsWith('http') || href.startsWith('#') || href.includes('?')) {
+    return href;
+  }
+  if (href === '/contact' || href === '/free-audit') {
+    return `${href}?service=${encodeURIComponent(serviceId)}`;
+  }
+  return href;
+}
+
 export default function ServicePageTemplate({ data, serviceId, parentCategory }: ServicePageProps) {
   const { openModal } = useModal();
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [faqsList, setFaqsList] = useState(data.faqs || []);
+  const [faqsList, setFaqsList] = useState(() => dedupeFaqs(data.faqs || []));
   const matchedCase = getCaseStudyForService(serviceId);
 
   useEffect(() => {
     if (data.faqs) {
-      setFaqsList(data.faqs);
+      setFaqsList(dedupeFaqs(data.faqs));
     }
     const currentPath = window.location.pathname.replace(/\/$/, '') || `/services/${serviceId}`;
     fetch(`/api/faqs?page=${encodeURIComponent(currentPath)}`)
       .then((res) => res.json())
       .then((json) => {
-        if (json.faqs && json.faqs.length > 0) {
-          setFaqsList(json.faqs);
+        if (json.faqs && json.faqs.length > 0 && (!data.faqs || data.faqs.length === 0)) {
+          setFaqsList(dedupeFaqs(json.faqs));
         }
       })
       .catch(() => {});
   }, [serviceId, data.faqs]);
+
+  const dedupedFaqs = useMemo(() => dedupeFaqs(faqsList), [faqsList]);
 
   if (!data) {
     return <div className="p-20 text-center text-slate-600">Service information not found.</div>;
@@ -78,8 +90,50 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
         <h1 className="sp-h1">{data.h1}</h1>
         <p className="sp-sub">{data.sub}</p>
         <div style={{ marginTop: '24px' }} className="hero-actions">
-          <button className="btn-primary" onClick={() => openModal('rfp')}>Request a Custom Proposal</button>
-          <button className="btn-secondary" onClick={() => openModal('lead')}>Speak With a Specialist</button>
+          {data.primaryCta ? (
+            data.primaryCta.external ? (
+              <a
+                href={data.primaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                {data.primaryCta.label}
+              </a>
+            ) : (
+              <Link href={appendServiceParam(data.primaryCta.href, serviceId)} className="btn-primary">
+                {data.primaryCta.label}
+              </Link>
+            )
+          ) : (
+            <button type="button" className="btn-primary" onClick={() => openModal('rfp')}>
+              Request a Custom Proposal
+            </button>
+          )}
+          {data.secondaryCta === null ? null : data.secondaryCta ? (
+            data.secondaryCta.external ? (
+              <a
+                href={data.secondaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                {data.secondaryCta.label}
+              </a>
+            ) : data.secondaryCta.href.startsWith('#') ? (
+              <a href={data.secondaryCta.href} className="btn-secondary">
+                {data.secondaryCta.label}
+              </a>
+            ) : (
+              <Link href={appendServiceParam(data.secondaryCta.href, serviceId)} className="btn-secondary">
+                {data.secondaryCta.label}
+              </Link>
+            )
+          ) : (
+            <button type="button" className="btn-secondary" onClick={() => openModal('lead')}>
+              Speak With a Specialist
+            </button>
+          )}
         </div>
 
         {/* Stats Strip */}
@@ -213,10 +267,10 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
         <section className="section white">
           <div className="container">
             <div className="sec-tag">What We Do</div>
-            <h2 className="sec-h2">Amplipath {data.shortTitle || data.eye} services</h2>
+            <h2 className="sec-h2">{data.whatWeDoH2 || `Amplipath ${data.shortTitle || data.eye} services`}</h2>
             <div className="aln"></div>
             <p className="sec-sub">
-              Your strategy is customized around your market, digital maturity, commercial goals and existing systems rather than being forced into a generic checklist.
+              {data.whatWeDoIntro || 'Your strategy is customized around your market, digital maturity, commercial goals and existing systems rather than being forced into a generic checklist.'}
             </p>
             <div className="pillars">
               {data.pillars.map((p, idx) => (
@@ -239,7 +293,7 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
             <h2 className="sec-h2">What can be included in your engagement</h2>
             <div className="aln"></div>
             <p className="sec-sub">
-              Final deliverables depend on your scope, but a typical engagement can combine the strategy, implementation and measurement components below.
+              Your proposal will specify which of these deliverables are included.
             </p>
             <div className="deliv-grid">
               {data.deliverables.map((item, idx) => (
@@ -365,6 +419,7 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
                 <div className="cs-media-badge">
                   <span className="text-[#38bdf8] font-bold mr-1.5">●</span>
                   {matchedCase.metric}
+                  {matchedCase.metricLabel ? ` — ${matchedCase.metricLabel}` : ''}
                 </div>
               )}
             </div>
@@ -378,14 +433,20 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
               </h3>
               <p className="cs-summary">{matchedCase.headline}</p>
               <div className="cs-actions">
-                <button
-                  type="button"
-                  className="cs-btn-primary"
-                  onClick={() => openModal('rfp')}
-                >
-                  Request Similar Results
-                </button>
-                <Link href={`/work?case=${matchedCase.id}`} className="cs-btn-secondary">
+                {data.featuredWorkCtaHref ? (
+                  <Link href={appendServiceParam(data.featuredWorkCtaHref, serviceId)} className="cs-btn-primary no-underline">
+                    {data.featuredWorkCtaLabel || 'Request Similar Results'}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="cs-btn-primary"
+                    onClick={() => openModal('rfp')}
+                  >
+                    {data.featuredWorkCtaLabel || 'Request Similar Results'}
+                  </button>
+                )}
+                <Link href={`/work/${matchedCase.id}`} className="cs-btn-secondary">
                   <span>View Case Study</span>
                   <span>&rarr;</span>
                 </Link>
@@ -396,33 +457,24 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
       )}
 
       {/* ══ FAQS ACCORDION ══ */}
-      {faqsList && faqsList.length > 0 && (
+      {dedupedFaqs && dedupedFaqs.length > 0 && (
         <section className="section gray" id="faq">
           <div className="container">
             <div className="sec-tag">Frequently Asked Questions</div>
             <h2 className="sec-h2">{data.shortTitle || data.eye} FAQs</h2>
             <div className="aln"></div>
             <div className="faq-wrap">
-              {faqsList.map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <div key={idx} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                    <button
-                      type="button"
-                      className="faq-q"
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    >
-                      <span>{faq.q}</span>
-                      <span className="faq-plus">{isOpen ? '−' : '+'}</span>
-                    </button>
-                    {isOpen && (
-                      <div className="faq-a open">
-                        <div className="faq-a-inner">{faq.a}</div>
-                      </div>
-                    )}
+              {dedupedFaqs.map((faq, idx) => (
+                <details key={idx} open={idx === 0} className="faq-item">
+                  <summary className="faq-q">
+                    <span>{faq.q}</span>
+                    <span className="faq-plus" aria-hidden="true"></span>
+                  </summary>
+                  <div className="faq-a">
+                    <div className="faq-a-inner">{faq.a}</div>
                   </div>
-                );
-              })}
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -460,54 +512,74 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
 
       {/* ══ SIBLING SERVICES IN PARENT CATEGORY (FOR CHILD SERVICE PAGES) ══ */}
       {childParentCat && (
-        <section className="section gray" style={{ borderTop: '1px solid #e2e8f0', background: '#f8fafc', padding: '60px 0' }}>
+        <section className="section gray" style={{ borderTop: '1px solid #e2e8f0', background: '#f8fafc', padding: data.categoryHubOnlyLink ? '36px 0' : '60px 0' }}>
           <div className="container">
-            <div className="sec-tag">{childParentCat.categoryTag}</div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div>
-                <h2 className="sec-h2">Other Services in {childParentCat.categoryName}</h2>
-                <div className="aln"></div>
-                <p className="sec-sub" style={{ margin: 0 }}>
-                  Explore complementary capabilities engineered to compound your growth across the {childParentCat.categoryName.toLowerCase()} ecosystem.
-                </p>
+            {data.categoryHubOnlyLink ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="sec-tag" style={{ marginBottom: '4px' }}>{childParentCat.categoryTag}</div>
+                  <p className="text-sm text-slate-600 m-0">
+                    Looking for e-commerce builds, landing pages, custom web apps or security audits?
+                  </p>
+                </div>
+                <Link
+                  href={`/services/${childParentCat.id}`}
+                  className="text-sm font-bold text-blue-600 hover:text-blue-800 whitespace-nowrap flex items-center gap-1"
+                >
+                  <span>{data.categoryHubLinkText || `Explore all ${childParentCat.categoryName.toLowerCase()} services`}</span>
+                  <span>→</span>
+                </Link>
               </div>
-              <Link
-                href={`/services/${childParentCat.id}`}
-                className="text-sm font-bold text-blue-600 hover:text-blue-800 whitespace-nowrap flex items-center gap-1"
-              >
-                <span>View all {childParentCat.childServices.length} {childParentCat.categoryName} services</span>
-                <span>→</span>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {childParentCat.childServices
-                .filter(s => s.slug !== serviceId && s.href !== `/services/${serviceId}`)
-                .slice(0, 6)
-                .map((sibling, idx) => (
+            ) : (
+              <>
+                <div className="sec-tag">{childParentCat.categoryTag}</div>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                  <div>
+                    <h2 className="sec-h2">Other Services in {childParentCat.categoryName}</h2>
+                    <div className="aln"></div>
+                    <p className="sec-sub" style={{ margin: 0 }}>
+                      Explore complementary capabilities engineered to compound your growth across the {childParentCat.categoryName.toLowerCase()} ecosystem.
+                    </p>
+                  </div>
                   <Link
-                    key={idx}
-                    href={sibling.href}
-                    className="bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex flex-col justify-between no-underline"
-                    style={{ textDecoration: 'none' }}
+                    href={`/services/${childParentCat.id}`}
+                    className="text-sm font-bold text-blue-600 hover:text-blue-800 whitespace-nowrap flex items-center gap-1"
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-2xl">{sibling.icon || '⚡'}</span>
-                        {sibling.badge && (
-                          <span className="badge-new">{sibling.badge}</span>
-                        )}
-                      </div>
-                      <h3 className="font-bold text-slate-900 text-sm mb-1">{sibling.name}</h3>
-                      <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">{sibling.desc}</p>
-                    </div>
-                    <div className="text-xs font-bold text-blue-600 hover:underline mt-3 flex items-center gap-1">
-                      <span>Explore service</span>
-                      <span>→</span>
-                    </div>
+                    <span>View all {childParentCat.childServices.length} {childParentCat.categoryName} services</span>
+                    <span>→</span>
                   </Link>
-                ))}
-            </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {childParentCat.childServices
+                    .filter(s => s.slug !== serviceId && s.href !== `/services/${serviceId}`)
+                    .slice(0, 6)
+                    .map((sibling, idx) => (
+                      <Link
+                        key={idx}
+                        href={sibling.href}
+                        className="bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex flex-col justify-between no-underline"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-2xl">{sibling.icon || '⚡'}</span>
+                            {sibling.badge && (
+                              <span className="badge-new">{sibling.badge}</span>
+                            )}
+                          </div>
+                          <h3 className="font-bold text-slate-900 text-sm mb-1">{sibling.name}</h3>
+                          <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">{sibling.desc}</p>
+                        </div>
+                        <div className="text-xs font-bold text-blue-600 hover:underline mt-3 flex items-center gap-1">
+                          <span>Explore service</span>
+                          <span>→</span>
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </>
+            )}
           </div>
         </section>
       )}
@@ -518,12 +590,36 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
           <h2>{data.ctaTitle || 'Ready to unlock measurable growth?'}</h2>
           <p>{data.ctaText || 'Tell us about your business — we’ll build a custom growth plan within 5 hours.'}</p>
           <div className="cta-buttons">
-            <button className="cta-white cursor-pointer" onClick={() => openModal('rfp')}>
-              Request a Custom Proposal
-            </button>
-            <button className="cta-outline cursor-pointer" onClick={() => openModal('lead')}>
-              Book a Strategy Call
-            </button>
+            {data.bottomPrimaryCta ? (
+              data.bottomPrimaryCta.external ? (
+                <a href={data.bottomPrimaryCta.href} target="_blank" rel="noopener noreferrer" className="cta-white no-underline inline-flex items-center justify-center">
+                  {data.bottomPrimaryCta.label}
+                </a>
+              ) : (
+                <Link href={appendServiceParam(data.bottomPrimaryCta.href, serviceId)} className="cta-white no-underline inline-flex items-center justify-center">
+                  {data.bottomPrimaryCta.label}
+                </Link>
+              )
+            ) : (
+              <button className="cta-white cursor-pointer" onClick={() => openModal('rfp')}>
+                Request a Custom Proposal
+              </button>
+            )}
+            {data.bottomSecondaryCta ? (
+              data.bottomSecondaryCta.external ? (
+                <a href={data.bottomSecondaryCta.href} target="_blank" rel="noopener noreferrer" className="cta-outline no-underline inline-flex items-center justify-center">
+                  {data.bottomSecondaryCta.label}
+                </a>
+              ) : (
+                <Link href={appendServiceParam(data.bottomSecondaryCta.href, serviceId)} className="cta-outline no-underline inline-flex items-center justify-center">
+                  {data.bottomSecondaryCta.label}
+                </Link>
+              )
+            ) : (
+              <button className="cta-outline cursor-pointer" onClick={() => openModal('lead')}>
+                Book a Strategy Call
+              </button>
+            )}
           </div>
         </div>
       </section>

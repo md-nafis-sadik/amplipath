@@ -1,235 +1,37 @@
-'use client';
+import React from 'react';
+import AboutClient from '@/components/AboutClient';
+import { STATIC_ABOUT_FAQS } from '@/data/pageFaqs';
+import JsonLd from '@/components/JsonLd';
+import prisma from '@/lib/prisma';
+import { dedupeFaqs, getLivePageFaqs } from '@/lib/faqs';
+import { buildBreadcrumbSchema, buildFaqPageSchema } from '@/lib/schema';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useModal } from '@/components/ModalContext';
+export const dynamic = 'force-dynamic';
 
-const STATIC_ABOUT_FAQS = [
-  {
-    q: "What makes Amplipath different from other digital marketing agencies?",
-    a: "Amplipath unifies marketing, technology, data and AI under one growth strategy. This means the team attracting traffic can also improve the website or app, connect analytics, automate follow-up and optimize conversion. Clients receive coordinated execution and reporting around business outcomes instead of disconnected campaigns, isolated deliverables or channel metrics that do not show their effect on growth."
-  },
-  {
-    q: "What does “integrated growth” mean at Amplipath?",
-    a: "Integrated growth means connecting marketing, technology, data and AI around the same business objectives. Instead of running advertising, websites, search, analytics and automation as disconnected activities, we design them to work together as one measurable system for attracting customers, improving conversions and supporting business operations."
-  },
-  {
-    q: "Is Amplipath a registered business?",
-    a: "Yes. Amplipath is registered in Nigeria with the Corporate Affairs Commission, or CAC, under registration number 9842325."
-  },
-  {
-    q: "Does Amplipath offer one-time projects and ongoing monthly services?",
-    a: "Yes. Fixed-scope engagements can include audits, strategies, websites, sales funnels, apps and automation systems. Services such as SEO, GEO/AEO, paid media, content, analytics and conversion optimization normally benefit from ongoing engagement because they require testing and refinement. A long-term contract is not automatically assumed; the duration, milestones, renewal conditions and exit terms are explained in the proposal."
-  },
-  {
-    q: "How does Amplipath decide which services our business actually needs?",
-    a: "We begin by understanding your goals, customers, current performance, digital assets, technology, budget and operational challenges. We then identify the most important growth barriers and recommend a prioritised combination of services. We do not assume that every client needs every service we offer."
-  },
-  {
-    q: "Can Amplipath work with our internal team, developers or existing agencies?",
-    a: "Yes. We can work as your primary growth partner or collaborate with your existing marketing, sales, creative, development or technology teams. We define responsibilities, access requirements, approval processes and performance expectations at the beginning so every team understands its role and duplicated work is avoided."
-  },
-  {
-    q: "Will our business own the accounts, data, website, code and digital assets created for us?",
-    a: "We prefer important business assets—including domains, advertising accounts, analytics accounts and approved deliverables—to remain under the client’s ownership or client-controlled access. Any third-party software, licensed assets, reusable frameworks or pre-existing intellectual property will be identified in the proposal or agreement before work begins."
-  },
-  {
-    q: "How does Amplipath use AI while maintaining human oversight and quality?",
-    a: "We use AI to support research, analysis, content workflows, personalization, automation and operational efficiency. Human specialists remain responsible for strategy, quality assurance, brand accuracy, technical decisions and final client-facing outputs. We select AI tools according to the project’s needs rather than using automation where human judgement is more appropriate."
+export default async function AboutPage() {
+  const faqs = dedupeFaqs(await getLivePageFaqs('/about', STATIC_ABOUT_FAQS));
+
+  let team: any[] = [];
+  try {
+    team = await prisma.teamMember.findMany({
+      where: { isDeleted: false, isActive: true },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    });
+  } catch {
+    team = [];
   }
-];
 
-export default function AboutPage() {
-  const router = useRouter();
-  const { openModal } = useModal();
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [faqsList, setFaqsList] = useState(STATIC_ABOUT_FAQS);
-
-  useEffect(() => {
-    fetch('/api/faqs?page=%2Fabout')
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.faqs && json.faqs.length > 0) {
-          setFaqsList(json.faqs);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const [teamList, setTeamList] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetch(`/api/team?t=${Date.now()}`, {
-      cache: 'no-store',
-      headers: {
-        'Cache-Control': 'no-cache',
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.team && Array.isArray(data.team)) {
-          setTeamList(data.team);
-        } else {
-          setTeamList([]);
-        }
-      })
-      .catch(() => {
-        setTeamList([]);
-      });
-  }, []);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ]);
+  const faqSchema = buildFaqPageSchema(faqs);
 
   return (
-    <div className="pg on" id="pg-about">
-      <div className="hero">
-  <div className="hero-bar"></div>
-  <div className="h-tag"><div className="h-dot"></div>ABOUT AMPLIPATH</div>
-  <h1 className="h-h1 about-hero-h1">Built for businesses that demand connected, measurable growth.</h1>
-  <p className="h-sub">Amplipath was created for businesses that need more than isolated services and disconnected providers. We bring marketing, technology, data and AI together around shared objectives—combining global execution standards with the market understanding required to help businesses reach, convert and serve their customers more effectively.</p>
-</div>
-<div className="s-white">
-  <div className="sec-tag">OUR MISSION</div>
-  <h2 className="sec-h2">Unifying marketing, technology and AI to amplify business growth.</h2>
-  <div className="aln"></div>
-  <p className="sec-sub" style={{"maxWidth":"700px"}}>Growth is strongest when strategy, customer acquisition, digital experiences, analytics and business operations support one another. We design integrated growth systems for startups, SMEs and established organizations across Africa and international markets.</p>
-  <p className="sec-sub" style={{"maxWidth":"700px","marginTop":"16px"}}>From marketing campaigns and search visibility to websites, applications, analytics and AI automation, every solution is shaped around clear business priorities and measured against meaningful outcomes.</p>
-  <div className="vals" style={{"marginTop":"36px"}}>
-    <div className="val"><div className="v-icon">💡</div><div className="v-title">Think big</div><div className="v-desc">We go deep on every channel and every market. Surface-level strategies produce surface-level results. We are channel specialists — not generalists who dabble in everything and excel at nothing.</div></div>
-    <div className="val"><div className="v-icon">🎯</div><div className="v-title">Own it</div><div className="v-desc">Full accountability for our clients' results. Every campaign, every report, every recommendation — we own it completely. No excuses, no blaming external factors, no vanishing acts when results are slow.</div></div>
-    <div className="val"><div className="v-icon">🚀</div><div className="v-title">Have fun</div><div className="v-desc">We combine data rigour with genuine creativity. Great marketing requires both. We bring energy and enthusiasm to every project — because we genuinely love building brands that people notice.</div></div>
-  </div>
-</div>
-<div className="s-gray">
-  <div className="sec-tag">BY THE NUMBERS</div>
-  <h2 className="sec-h2">Global reach. Measurable impact.</h2>
-  <div className="aln"></div>
-  <div className="wstats">
-    <div className="ws"><div className="ws-n">🌍</div><div className="ws-l">Global clients — every market</div></div>
-    <div className="ws"><div className="ws-n">70+</div><div className="ws-l">Services delivered worldwide</div></div>
-    <div className="ws"><div className="ws-n">10+</div><div className="ws-l">Years industry experience</div></div>
-    <div className="ws"><div className="ws-n">Month-to-month</div><div className="ws-l">No lock-in contracts</div></div>
-    <div className="ws"><div className="ws-n">Revenue-first</div><div className="ws-l">We measure client revenue impact</div></div>
-    <div className="ws"><div className="ws-n">30+</div><div className="ws-l">Days to first results</div></div>
-  </div>
-</div>
-<div className="s-white">
-  <div className="sec-tag">FOUNDER & STORY</div>
-  <h2 className="sec-h2">Built from a belief that business growth should work as one connected system.</h2>
-  <div className="aln"></div>
-  <div className="about-founder-grid">
-    <div className="about-founder-sidebar">
-      <img
-        src="/images/team/adebayo.png"
-        alt="Adebayo Ogungbemile — Founder & CEO, Amplipath"
-        className="about-founder-avatar"
-      />
-      <div className="about-founder-meta">
-        <div className="about-founder-name">Adebayo Ogungbemile</div>
-        <div className="about-founder-title">Founder &amp; CEO</div>
-        <a
-          href="https://www.linkedin.com/in/adebayo-ogungbemile/"
-          target="_blank"
-          rel="noopener"
-          className="about-founder-linkedin"
-        >
-          <span>in</span> Connect on LinkedIn
-        </a>
-      </div>
-    </div>
-    <div className="about-founder-bio">
-      <p>With 10 years of experience in marketing and business growth, <strong>Adebayo Ogungbemile</strong> founded Amplipath with a singular conviction: that world-class marketing, technology and intelligent systems should not be reserved for large enterprises with enterprise budgets.</p>
-      <p>Throughout his career, Adebayo saw the same pattern repeat—startups and growing businesses forced to work with separate marketers, developers and technology providers, often resulting in disconnected strategies, inconsistent execution and limited accountability. He built Amplipath to bring these essential capabilities together through one integrated growth partner.</p>
-      <p>Today, Amplipath works with businesses globally, bringing strategy and execution together across digital marketing, website and software development, mobile app development, search and analytics, AI automation and intelligent business systems. By integrating these capabilities into one coordinated growth system, we help businesses attract customers, strengthen their digital infrastructure, streamline operations and turn growth opportunities into measurable performance.</p>
-      <div className="about-mv-grid">
-        <div className="about-mv-card mission">
-          <div className="about-mv-tag">Our Mission</div>
-          <div className="about-mv-text">To amplify business growth by unifying marketing, technology and AI into integrated systems that turn potential into measurable performance.</div>
-        </div>
-        <div className="about-mv-card vision">
-          <div className="about-mv-tag">Our Vision</div>
-          <div className="about-mv-text">To become the global standard for integrated growth—where marketing, technology and AI work as one intelligent system.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-{teamList.length > 0 && (
-  <div className="s-dark">
-    <div className="sec-tag wh">LEADERSHIP TEAM</div>
-    <h2 className="sec-h2 wh">The specialists behind your growth.</h2>
-    <div className="aln wh"></div>
-    <p className="sec-sub wh" style={{"marginBottom":"24px"}}>Our leadership team brings together deep expertise across SEO and web development, mobile and AI systems, and automation.</p>
-    
-    <div className="lt-grid">
-      {teamList.map((member, idx) => (
-        <div key={idx} className="lt-card">
-          <div className="lt-photo">
-            <img src={member.photoUrl || '/images/team/adebayo.png'} alt={member.name} />
-          </div>
-          <div className="lt-name">{member.name}</div>
-          <div className="lt-role">{member.role}</div>
-          {member.linkedinUrl && (
-            <a
-              className="lt-linkedin"
-              href={member.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${member.name} on LinkedIn`}
-            >
-              <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-            </a>
-          )}
-        </div>
-      ))}
-    </div>
-  </div>
-)}
-
-<div className="s-white">
-  <div className="sec-tag">GLOBAL OFFICES</div>
-  <h2 className="sec-h2">Where in the world we work.</h2>
-  <div className="aln"></div>
-  <div className="about-office-grid">
-    <div className="about-office-card">
-      <div className="about-office-flag">🇳🇬</div>
-      <div className="about-office-name">Nigeria — Africa Office</div>
-      <div className="about-office-addr">7 Igele Maroko St, Opp Ayadi Junction,<br/>Ondo, Ondo State</div>
-      <a href="https://maps.google.com/?q=7+Igele+Maroko+St+Ondo+Ondo+State+Nigeria" target="_blank" rel="noopener" className="about-office-map">📍 View on map →</a>
-    </div>
-  </div>
-</div>
-
-{/* ══ ABOUT PAGE FAQS ══ */}
-<div className="s-gray" id="faq">
-  <div className="sec-tag">FREQUENTLY ASKED QUESTIONS</div>
-  <h2 className="sec-h2">Frequently asked questions about Amplipath.</h2>
-  <div className="aln"></div>
-  <p className="sec-sub">Learn how Amplipath works, what makes us different and what to expect when working with us.</p>
-
-  <div className="faq-wrap">
-    {faqsList.map((faq, idx) => {
-      const isOpen = openFaq === idx;
-      return (
-        <div className={`faq-item ${isOpen ? 'open' : ''}`} key={idx}>
-          <button
-            className="faq-q"
-            type="button"
-            onClick={() => setOpenFaq(isOpen ? null : idx)}
-            aria-expanded={isOpen}
-          >
-            <span>{faq.q}</span>
-            <span className="faq-plus">{isOpen ? '−' : '+'}</span>
-          </button>
-          {isOpen && (
-            <div className="faq-a open">
-              <div className="faq-a-inner">{faq.a}</div>
-            </div>
-          )}
-        </div>
-      );
-    })}
-  </div>
-</div>
-    </div>
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={faqSchema} />
+      <AboutClient initialFaqs={faqs} initialTeam={team} />
+    </>
   );
 }

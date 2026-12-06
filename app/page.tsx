@@ -1,17 +1,31 @@
 import type { Metadata } from 'next';
 import { getPageMetadata } from '@/lib/seo';
 import HomePageClient from '@/components/HomePageClient';
+import { STATIC_HOMEPAGE_FAQS } from '@/data/pageFaqs';
+import JsonLd from '@/components/JsonLd';
+import { dedupeFaqs, getLivePageFaqs } from '@/lib/faqs';
+import { buildFaqPageSchema, buildOrganizationSchema } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageMetadata('/', {
-    title: 'Amplipath | Digital Marketing, SEO, PPC & AI Agency',
+    title: 'Amplipath | Digital Marketing, Web Development & AI Agency',
     description:
-      'Amplipath is a digital marketing and AI agency offering SEO, PPC, web and mobile app development, AI automation and AI agents for businesses worldwide.',
+      'Amplipath helps businesses attract customers through SEO, AI search visibility and paid advertising, and builds the websites, mobile apps and CRM workflows behind them.',
   });
 }
 
-export default function HomePage() {
-  return <HomePageClient />;
+export default async function HomePage() {
+  const faqs = dedupeFaqs(await getLivePageFaqs('/', STATIC_HOMEPAGE_FAQS));
+  const orgSchema = buildOrganizationSchema();
+  const faqSchema = buildFaqPageSchema(faqs);
+
+  return (
+    <>
+      <JsonLd data={orgSchema} />
+      <JsonLd data={faqSchema} />
+      <HomePageClient initialFaqs={faqs} />
+    </>
+  );
 }
