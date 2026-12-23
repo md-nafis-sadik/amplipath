@@ -479,24 +479,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Game Marketing Agency for Player Growth | Amplipath",
     "metaDescription": "Grow awareness, wishlists, players and community engagement with game marketing across content, paid media, platforms and launch campaigns.",
     "eye": "Game Marketing Services",
-    "h1": "Launch your game to the audience it deserves.",
-    "sub": "From Steam wishlist campaigns to TikTok influencer seeding, console launch PR to mobile app user acquisition — Amplipath specialises in marketing games across every platform, genre and audience worldwide. We have done this for indie developers, mid-size studios and major publishers.",
+    "h1": "Game marketing for PC, console and mobile launches",
+    "sub": "We help studios reach players before launch and bring them back after release. For a PC game, the first goal might be a demo play or wishlist. For a mobile title it might be an install followed by a first session. We choose the storefront, creators and campaigns around that goal.",
+    "whatWeDoH2": "How we plan and promote a game launch",
+    "whatWeDoIntro": "Game marketing helps a studio reach players on the platforms where its title is available and bring them back after release. Give us the genre, release platforms, launch window and a build or trailer. We use them to choose a first audience, prepare campaign assets and agree what a successful launch should look like.",
+    "primaryCta": { "label": "Plan my game launch", "href": "/contact" },
+    "secondaryCta": { "label": "Compare promotion channels", "href": "#channels" },
+    "ctaTitle": "Which platform are you launching on?",
+    "ctaText": "Share the game, target platforms, launch date and a build or trailer so we can scope a launch campaign.",
     "stats": [
       {
-        "n": "50k+",
-        "l": "Average wishlists per launch"
+        "n": "Storefront",
+        "l": "Storefront preparation"
       },
       {
-        "n": "300+",
-        "l": "Game titles marketed"
+        "n": "Creators",
+        "l": "Creator previews"
       },
       {
-        "n": "5x",
-        "l": "Average launch week ROAS"
+        "n": "Launch",
+        "l": "Launch campaigns"
       },
       {
-        "n": "15+",
-        "l": "Platform channels managed"
+        "n": "Retention",
+        "l": "Player retention"
       }
     ],
     "attrs": [
@@ -530,13 +536,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Channels Used",
+        "l": "Game marketing channels",
         "it": [
-          "TikTok",
-          "Reddit",
-          "Discord",
-          "YouTube gaming creators",
-          "Twitch"
+          "Steam or console storefronts, plus YouTube and Twitch creators for PC and console launches",
+          "Discord, genre subreddits and developer updates for community",
+          "App Store and Google Play listings for mobile launches",
+          "TikTok and YouTube Shorts for short-form discovery",
+          "Influencer Marketing",
+          "Google Ads",
+          "Media Outlets"
         ]
       }
     ],
@@ -545,25 +553,25 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "A 12-week pre-launch campaign plan",
       "An influencer/streamer seeding list",
       "A launch week execution playbook",
-      "Weekly wishlist/sales performance report"
+      "A weekly launch report covering wishlists or installs, purchases and available retention data for your platform"
     ],
     "related": [
-      "steam",
-      "appmarketing",
-      "influencer"
+      { "title": "Steam Marketing", "desc": "Prepare a Steam page, playable demo and wishlist campaign.", "link": "/services/steam" },
+      { "title": "Mobile App Marketing", "desc": "Plan store discovery and acquisition for a mobile game.", "link": "/services/appmarketing" },
+      { "title": "Influencer Marketing", "desc": "Shortlist creators and coordinate launch previews.", "link": "/services/influencer" }
     ],
     "pillars": [
       {
-        "n": "Pre-launch momentum building",
-        "d": "Wishlist campaigns, press kit distribution, influencer seeding and community management — all coordinated to build maximum launch-day audience size and day-one sales velocity that platform algorithms reward."
+        "n": "Prepare the game for discovery",
+        "d": "We prepare the store page, press kit and creator preview around the first playable milestone. For a PC title, that might mean asking a streamer to try the demo before a festival."
       },
       {
         "n": "Platform-native content and community",
         "d": "TikTok, YouTube, Reddit, Discord and Twitch each require fundamentally different content and community approaches. We manage all of them simultaneously, with specialists for each platform who understand gaming culture authentically."
       },
       {
-        "n": "Post-launch retention and growth",
-        "d": "Launch day is just the beginning. Review generation strategies, content update marketing, seasonal Steam sale positioning and ongoing influencer partnerships keep your game growing — and your revenue compounding — long after release."
+        "n": "Bring players back after launch",
+        "d": "We plan announcements around patches, new content and community events. Reporting follows purchases or returning players where the storefront or game analytics provides those figures."
       }
     ],
     "phil": [
@@ -635,7 +643,11 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "Which channels do you use to promote games?",
-                "a": "The channel mix may include Steam or app-store optimization, Discord and community development, social media, YouTube and streamer outreach, gaming publications, email marketing, search visibility and paid advertising. We select channels according to where the game’s likely players already discover new titles."
+                "a": "For a PC demo, we might pair a Steam page with YouTube or Twitch previews and outreach to relevant communities. For a mobile launch, store listings and paid install campaigns may take priority. On console, we work around the storefront assets and promotional opportunities available to your publisher."
+          },
+          {
+                "q": "Do creators need a playable build to cover our game?",
+                "a": "A trailer and screenshots can support an announcement. A hands-on preview or stream needs a stable build, access instructions and clear guidance on what the creator may show. We plan outreach around the first date a creator can experience the part of the game you want players to see."
           },
           {
                 "q": "How do you select streamers and gaming creators?",
@@ -655,24 +667,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Africa Market Entry & Growth Services | Amplipath",
     "metaDescription": "Grow across African markets with locally informed strategy, digital marketing, WhatsApp campaigns, influencer outreach and market intelligence.",
     "eye": "Africa Market Growth & Digital Marketing Services",
-    "h1": "Africa is many markets. Build for the one you want to win.",
+    "h1": "Digital marketing and market entry strategy for African markets",
     "sub": "Amplipath connects country-specific research, websites, search, paid media, WhatsApp and intelligent automation into one growth plan. Enter a new African market or strengthen your position in an existing one with work built around your customers and commercial goals.",
+    "whatWeDoH2": "How we build a plan for your target country",
+    "whatWeDoIntro": "Market entry marketing helps a business test local demand, adapt its offer and choose how to reach and serve customers in a specific country. We start with one country, customer group and product. We check demand, language, how buyers get in touch and how they pay. Those findings shape the channels, pages and partnerships in the first campaign.",
+    "primaryCta": { "label": "Discuss my target market", "href": "/contact" },
+    "secondaryCta": { "label": "Explore the eight Africa market services", "href": "#category-services" },
+    "ctaTitle": "Which market are you entering?",
+    "ctaText": "Tell us the country, customer and product. We'll identify the local research, channels and buying journey to prioritise.",
     "stats": [
       {
-        "n": "15",
-        "l": "African countries covered"
+        "n": "Research",
+        "l": "Country-specific research"
       },
       {
-        "n": "+67%",
-        "l": "Africa digital ad spend growth YoY"
+        "n": "Search",
+        "l": "Local search and paid media"
       },
       {
-        "n": "$4.2bn",
-        "l": "Africa digital ad market 2026"
+        "n": "WhatsApp",
+        "l": "WhatsApp enquiries"
       },
       {
-        "n": "600mm+",
-        "l": "African internet users reachable"
+        "n": "Checkout",
+        "l": "Local checkout planning"
       }
     ],
     "attrs": [
@@ -697,12 +715,13 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Channels",
+        "l": "Marketing channels by market",
         "it": [
-          "WhatsApp Business marketing",
-          "Instagram/TikTok",
-          "Jumia/Konga marketplace SEO",
-          "Local influencer networks"
+          "Google Search and Maps for local intent",
+          "Country-specific Meta, TikTok or YouTube campaigns",
+          "Opt-in WhatsApp conversations and follow-up",
+          "Local creator or publisher partnerships",
+          "Jumia or Konga listings where the marketplace serves the target country"
         ]
       },
       {
@@ -722,22 +741,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Monthly local performance report"
     ],
     "related": [
-      "webdev",
-      "influencer",
-      "smm"
+      { "title": "Website Development", "desc": "Build or adapt the local landing page and enquiry journey.", "link": "/services/webdev" },
+      { "title": "Influencer Marketing", "desc": "Shortlist creators by country, language and audience.", "link": "/services/influencer" },
+      { "title": "Social Media Marketing", "desc": "Plan social content for the specific market and customer.", "link": "/services/smm" }
     ],
     "pillars": [
       {
-        "n": "Real local data — not extrapolated guesses",
-        "d": "Amplipath has built proprietary market intelligence for Nigeria, Ghana, Kenya, South Africa, Tanzania, Egypt and 9 more African countries — from local sources and real search data. Not global averages applied to African markets."
+        "n": "Research buyers in the target country",
+        "d": "We compare local searches, competitors, offers and customer language. The brief identifies one audience, a location and a conversion event to test first."
       },
       {
-        "n": "WhatsApp-first marketing strategy",
-        "d": "In Africa, WhatsApp is the primary digital channel for consumer brand interaction. Our WhatsApp Business marketing strategies consistently outperform email, display and even Facebook ads in most African markets — sometimes by a factor of 4x."
+        "n": "Connect discovery to a local enquiry",
+        "d": "For a Nigerian service business, that might mean Google Search leading to a local page and a WhatsApp enquiry. For a Kenyan retailer, we would also test the route from product page to a supported payment method."
       },
       {
-        "n": "Pan-African influencer network",
-        "d": "Vetted, relationship-based access to Africa's most effective digital creators across Instagram, TikTok, YouTube and X — with authentic audience engagement, verified follower metrics and category relevance."
+        "n": "Select creators market by market",
+        "d": "We assess language, audience geography, recent engagement and content fit before recommending a creator. The shortlist explains why each creator is relevant to the country and category."
       }
     ],
     "phil": [
@@ -1195,24 +1214,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Online Course Marketing & Promotion | Amplipath",
     "metaDescription": "Amplipath helps course creators on Udemy, Kajabi and Teachable attract students, increase enrollments, gain authentic reviews and boost conversions through targeted marketing.",
     "eye": "Course Promotion Services",
-    "h1": "Turn your expertise into a thriving, consistently growing course business.",
-    "sub": "Whether you teach on Udemy, Teachable, Kajabi or your own platform — Amplipath builds the marketing systems that fill your courses with students, month after month, without depending on platform algorithm luck or exhausting manual promotion.",
+    "h1": "Online course marketing for Udemy, Teachable, Kajabi and Thinkific instructors",
+    "sub": "We help independent educators attract students who are looking for the skills they teach. For a Udemy course, we work on positioning, the listing and instructor promotion links. If you sell through your own school, we can build the sales page, webinar or email sequence and track the route from first visit to paid enrolment.",
+    "whatWeDoH2": "How we promote an online course",
+    "whatWeDoIntro": "Online course marketing connects people who want to learn a skill with a course they can evaluate and buy. The first decision is where the student pays. A marketplace course needs a listing that wins the click. A course you sell yourself also needs a clear promise, a working checkout and a way to follow up with interested learners.",
+    "primaryCta": { "label": "Plan my course promotion", "href": "/contact" },
+    "secondaryCta": { "label": "See student acquisition channels", "href": "#channels" },
+    "ctaTitle": "Where do students buy your course?",
+    "ctaText": "Send the course topic, a listing or sales page and your next enrolment date. We'll scope a campaign for the platform.",
     "stats": [
       {
-        "n": "10k+",
-        "l": "Students enrolled in 90 days"
+        "n": "Positioning",
+        "l": "Course positioning"
       },
       {
-        "n": "+450%",
-        "l": "Average enrolment increase year 1"
+        "n": "Listing",
+        "l": "Listing or sales page"
       },
       {
-        "n": "50+",
-        "l": "Instructors served"
+        "n": "Launch",
+        "l": "Launch email"
       },
       {
-        "n": "8",
-        "l": "Course platforms covered"
+        "n": "Reporting",
+        "l": "Paid enrolment reporting"
       }
     ],
     "attrs": [
@@ -1222,18 +1247,20 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Udemy",
           "Teachable",
           "Kajabi",
-          "Coursera",
-          "Skillshare",
-          "Self-hosted"
+          "Thinkific",
+          "Your own course website. Other marketplaces can be assessed against your publishing access."
         ]
       },
       {
-        "l": "Acquisition Channels",
+        "l": "Where we reach prospective students",
         "it": [
-          "YouTube SEO & ads",
-          "Facebook/Instagram ads",
-          "Email funnels",
-          "Affiliate partnerships"
+          "Udemy search and instructor referral links",
+          "Google Search and YouTube tutorials",
+          "Facebook and Instagram ads",
+          "Opt-in email, webinars and relevant affiliate partners for schools that control enrolment",
+          "SEO Optimization",
+          "Social media marketing",
+          "Guest posting"
         ]
       },
       {
@@ -1254,22 +1281,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Monthly enrollment & revenue report"
     ],
     "related": [
-      "email",
-      "content",
-      "ytads"
+      { "title": "Email Marketing", "desc": "Follow up with learners after a webinar or course preview.", "link": "/services/email" },
+      { "title": "Content Marketing", "desc": "Publish lessons and guides that demonstrate what you teach.", "link": "/services/content" },
+      { "title": "YouTube Ads", "desc": "Test paid video campaigns for a course or webinar.", "link": "/services/ytads" }
     ],
     "pillars": [
       {
-        "n": "Platform SEO and algorithm optimization",
-        "d": "YouTube SEO, Google SEO and platform-specific algorithm optimization — ensuring your course appears prominently when your ideal student searches for the skill you teach, on every platform where they look."
+        "n": "Give the right learners a reason to enrol",
+        "d": "We sharpen the course title, audience, learning outcomes and preview. On your own site, we carry that same promise from the ad or tutorial to the sales page."
       },
       {
-        "n": "Paid traffic for rapid, predictable enrolments",
-        "d": "YouTube Ads, Facebook Ads and Google Ads campaigns targeting high-intent learners — people actively searching for the skill your course teaches — for immediate enrolment volume while organic momentum builds."
+        "n": "Test acquisition costs before increasing spend",
+        "d": "We start with a defined audience and offer, then compare advertising cost with paid enrolments and course revenue. Discounts and refunds matter when deciding whether to scale."
       },
       {
-        "n": "Email and community for lifetime value",
-        "d": "Full launch funnel development, automated email sequences, student community management and post-launch nurture campaigns — generating consistent enrolments beyond launch windows and reducing dependence on paid traffic over time."
+        "n": "Follow up through your own school",
+        "d": "For an owned school or website, we can build a webinar follow-up or launch email sequence. For a marketplace course, we use the promotion options available to the instructor."
       }
     ],
     "phil": [
@@ -1349,7 +1376,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "How do you measure course-promotion results?",
-                "a": "We measure relevant indicators such as qualified traffic, leads, webinar registrations, email engagement, checkout conversion, enrolments, customer-acquisition cost, revenue and return on advertising spend. Where available, refund rates, course completion and student quality can provide additional insight."
+                "a": "We track paid enrolments, revenue after refunds and the cost to acquire a paying student where the data is available. On Udemy, instructor referral and sales reports help explain campaign results. With your own checkout, we can also follow visitors from a tutorial, ad or webinar through payment."
           }
     ]
   },
@@ -3460,24 +3487,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Brand Strategy & Positioning Services | Amplipath",
     "metaDescription": "Clarify your market position with brand strategy covering audience research, differentiation, messaging, architecture and practical implementation.",
     "eye": "Brand Strategy Services",
-    "h1": "A clear, consistent brand identity that makes every campaign work harder.",
-    "sub": "Most marketing underperforms not because the channels are wrong, but because the brand foundation is unclear. Amplipath builds brand strategy — positioning, messaging, voice and visual direction — that gives every future campaign, ad and piece of content a consistent foundation to build on.",
+    "h1": "Brand strategy, positioning and messaging for growing businesses",
+    "sub": "We help your team explain who the business is for, why customers choose it and how to express that across your website, sales materials and campaigns. You receive a positioning statement, a practical messaging guide and examples written for the channels your team actually uses.",
+    "whatWeDoH2": "What your brand strategy gives your team",
+    "whatWeDoIntro": "Brand strategy defines who a business serves, why buyers choose it and how the team expresses that position consistently. We use customer language, sales conversations and competitor claims to identify a distinction your team can defend. Then we show how to express it on a homepage, in a sales conversation and in a campaign.",
+    "primaryCta": { "label": "Discuss my brand positioning", "href": "/contact" },
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "What should buyers know about your brand?",
+    "ctaText": "Share your current site, priority audience and the buying decision you want to influence. We'll scope the research and messaging work.",
     "stats": [
       {
-        "n": "100%",
-        "l": "Custom to your business"
+        "n": "Positioning",
+        "l": "Positioning statement"
       },
       {
-        "n": "1",
-        "l": "Consistent brand voice across channels"
+        "n": "Audience",
+        "l": "Audience messages"
       },
       {
-        "n": "Faster",
-        "l": "Campaign development once brand is set"
+        "n": "Voice",
+        "l": "Brand voice guide"
       },
       {
-        "n": "Clear",
-        "l": "Differentiation from competitors"
+        "n": "Examples",
+        "l": "Channel examples"
       }
     ],
     "attrs": [
@@ -3500,12 +3533,13 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Application Areas",
+        "l": "Where your brand messaging will be used",
         "it": [
-          "Website messaging",
-          "Sales collateral",
-          "Ad campaign messaging",
-          "Internal team alignment"
+          "Homepage and service pages",
+          "Sales decks and proposals",
+          "Ad copy and creative briefs",
+          "Email campaigns and social profiles",
+          "Internal onboarding and writing guidance"
         ]
       }
     ],
@@ -3513,12 +3547,12 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "A brand positioning & messaging document",
       "A competitive differentiation map",
       "Messaging pillars with example copy by channel",
-      "A brand voice handoff for AI tools and content teams"
+      "A brand voice guide with approved examples for writers, reviewers and AI-assisted drafts"
     ],
     "related": [
-      "copywriting",
-      "content",
-      "aiprompt"
+      { "title": "Conversion Copywriting", "desc": "Apply positioning to finished website and campaign copy.", "link": "/services/copywriting" },
+      { "title": "Content Marketing", "desc": "Turn approved messages into an editorial plan.", "link": "/services/content" },
+      { "title": "Brand Personality Design", "desc": "Develop a recognisable personality and tone for the brand.", "link": "/services/brandai" }
     ],
     "pillars": [
       {
@@ -4409,22 +4443,27 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "sub": "In-app chat assistants, personalized recommendations and image or voice recognition all change the cost and architecture decision depending on whether they run on-device or in the cloud. We make that call deliberately, based on latency and cost needs, then build and test the AI feature inside a native or cross-platform app.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Device",
+        "l": "Device testing"
       },
       {
-        "n": "+74%",
-        "l": "Avg engagement/conversion lift"
+        "n": "Offline",
+        "l": "Offline behaviour"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
+        "n": "Cloud",
+        "l": "Cloud integration"
       },
       {
-        "n": "14-day",
-        "l": "Onboarding turnaround"
+        "n": "Store",
+        "l": "Store submission support"
       }
     ],
+    "whatWeDoH2": "How we build and test AI features on mobile",
+    "whatWeDoIntro": "AI mobile app development puts features such as speech recognition, visual search or personalised recommendations into an iOS or Android app. We test the feature on the phones your users carry. The shortlist of devices, connection conditions and tasks determines what can run locally, what needs a server and what the app should do offline.",
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "What should your app do on a phone?",
+    "ctaText": "Share the feature, target devices and what must work offline. We'll scope a prototype and a test approach.",
     "attrs": [
       {
         "l": "AI Features",
@@ -4444,31 +4483,32 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "AI Integration Methods",
+        "l": "Where mobile AI processing happens",
         "it": [
-          "On-device ML (Core ML/TensorFlow Lite)",
-          "Cloud API calls (OpenAI/Claude/Gemini)"
+          "On-device processing with Core ML on supported Apple devices or LiteRT for suitable mobile models",
+          "Cloud processing through an authorised backend",
+          "Hybrid processing for apps that run selected features locally and larger tasks online"
         ]
       }
     ],
     "deliverables": [
       "AI feature scoping for the mobile context",
       "An app build with integrated AI features",
-      "An on-device vs. cloud AI decision framework applied",
+      "A feature-by-feature decision on offline, on-device and cloud processing, with device test results",
       "App Store/Play Store submission support"
     ],
     "pillars": [
       {
-        "n": "Built around your aI Features",
-        "d": "Rather than a generic starting point, we build aI Mobile App Development strategy directly from your aI Features needs — In-app chat assistants, Personalized recommendations, Image/voice recognition, Predictive text/smart suggestions — so the foundation is right from day one."
+        "n": "Choose one useful mobile task",
+        "d": "A voice assistant, a recommendation and an image classifier have different requirements. We test one priority task against a clear success condition on representative devices."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "We execute using Flutter, React Native, Core ML, TensorFlow Lite, structured around the platforms that actually matters for aI Mobile App Development: iOS (Swift), Android (Kotlin), Cross-platform (Flutter/React Native)."
+        "n": "Decide what must work offline",
+        "d": "We compare model size, response time, battery impact and connection needs. The app explains which features remain available when the user loses connectivity."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including aI feature scoping for the mobile context — is tracked against clear KPIs, with reporting that ties aI Mobile App Development activity directly back to revenue, not vanity metrics."
+        "n": "Prepare the app for release",
+        "d": "We test failure states, monitor cloud usage and keep provider credentials behind a backend. Your team receives device test results and the agreed store submission materials."
       }
     ],
     "strategy": [
@@ -4508,7 +4548,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "Can an AI mobile app function without an internet connection?",
-                "a": "Selected features can work offline when an appropriate model and required data can be stored safely on the device. More demanding generative features may require cloud access, with the app providing limited offline functions when connectivity is unavailable."
+                "a": "Yes, if the required model and data run on the device. A downloaded model might classify an image offline, while a cloud-based assistant may need a connection to answer. We define the offline behaviour for each feature and test it on the devices your users are expected to use."
           },
           {
                 "q": "How do AI features affect battery use, speed and application size?",
@@ -4524,9 +4564,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "mobileapp",
-      "aidev",
-      "appmarketing"
+      { "title": "Mobile App Development", "desc": "Build the core iOS or Android mobile application.", "link": "/services/mobileapp" },
+      { "title": "AI Integrations", "desc": "Connect cloud features to existing business systems.", "link": "/services/aiintegrate" },
+      { "title": "Mobile App Marketing", "desc": "Plan store listings and user acquisition after development.", "link": "/services/appmarketing" }
     ]
   },
   "aiprompt": {
@@ -4682,24 +4722,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "AI Website & Software Development | Amplipath",
     "metaDescription": "We build AI-enabled websites and software with useful automation, intelligent features, secure integrations, scalable architecture and human-centered UX.",
     "eye": "AI Websites & Software Development",
-    "h1": "Web platforms with AI capability built into the core.",
-    "sub": "AI bolted onto an existing site as an afterthought rarely works well. We scope exactly which AI features add genuine user value, then build the platform — search, recommendations, content generation, predictive dashboards — with the model integration architected in from the start.",
+    "h1": "AI website and software development for search, recommendations and internal tools",
+    "sub": "We build AI features into websites and business software. A customer might need to find a product in their own words, or an employee might need an answer from an approved manual. We scope the task, connect the right data and test what happens when the system cannot give a reliable answer.",
+    "whatWeDoH2": "How we design and test AI features",
+    "whatWeDoIntro": "AI software development adds capabilities such as document search, recommendations or language assistance to a website or business application. We choose a task the team can evaluate with real examples. Before launch, we agree which data the feature may use, what a good result looks like and when a person should take over.",
+    "primaryCta": { "label": "Scope my AI feature", "href": "/contact" },
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "Which task should AI help someone complete?",
+    "ctaText": "Tell us who the user is, what information they can access and what a good result looks like.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Testing",
+        "l": "Use-case testing"
       },
       {
-        "n": "+31%",
-        "l": "Avg performance lift in 6 months"
+        "n": "Data",
+        "l": "Approved data access"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Fallback",
+        "l": "Fallback behaviour"
       },
       {
-        "n": "21-day",
-        "l": "Onboarding turnaround"
+        "n": "Usage",
+        "l": "Usage and cost reporting"
       }
     ],
     "attrs": [
@@ -4720,26 +4766,35 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "OpenAI/Claude/Gemini API",
           "Vector databases"
         ]
+      },
+      {
+        "l": "Where the AI feature will run",
+        "it": [
+          "Public website search or product discovery",
+          "Signed-in customer portal",
+          "Internal knowledge or support tool",
+          "API used by an existing application"
+        ]
       }
     ],
     "deliverables": [
       "AI feature scoping & technical design",
-      "A full-stack build with AI capability integrated",
+      "A working AI feature, an agreed set of test cases and a fallback for unsuccessful requests",
       "API cost/usage monitoring setup",
       "Documentation & training"
     ],
     "pillars": [
       {
-        "n": "Built around your aI Features",
-        "d": "Rather than a generic starting point, we build aI Websites & Software Development strategy directly from your aI Features needs — AI search/recommendations, Personalization engines, AI content generation, Predictive analytics dashboards — so the foundation is right from day one."
+        "n": "Choose a task worth automating",
+        "d": "We collect representative questions or searches and evaluate a prototype against an agreed set of expected results. This gives the team a basis for a launch decision."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Next.js, OpenAI API, Anthropic Claude API, Pinecone, with every decision informed by real tech Stack considerations — Next.js/React, Python/Node.js backend, OpenAI/Claude/Gemini API, Vector databases."
+        "n": "Ground responses in approved information",
+        "d": "For a knowledge assistant, we connect designated documents, carry through access permissions and link users to source material. An unclear answer can be referred to a person."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including aI feature scoping & technical design — is tracked against clear KPIs, with reporting that ties aI Websites & Software Development activity directly back to revenue, not vanity metrics."
+        "n": "Monitor quality and operating cost",
+        "d": "We measure response time, failed requests and cost per completed task. Testing includes stale content, missing information and an unavailable model provider."
       }
     ],
     "strategy": [
@@ -4779,7 +4834,11 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "How can an AI website answer questions using our company information?",
-                "a": "Approved website content, documents or database records can be connected to a retrieval system that supplies relevant information when a user asks a question. Access rules and source controls determine what information the system is permitted to use."
+                "a": "We connect the assistant to approved documents or data sources and apply the user's access permissions. When someone asks a question, the system retrieves relevant material and uses it to form an answer. We can show source links and offer a human handoff when the available information is insufficient."
+          },
+          {
+                "q": "How do you test whether an AI feature gives reliable answers?",
+                "a": "We build a test set from questions real users ask and agree with your team what a sound answer should contain. We also test missing documents, restricted material and ambiguous questions. Before launch, you can review examples that passed, examples that failed and how the feature handles uncertainty."
           },
           {
                 "q": "Will AI features significantly increase website operating costs?",
@@ -4795,9 +4854,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "aidev",
-      "aiintegrate",
-      "customweb"
+      { "title": "AI Development", "desc": "Scope a wider AI product or proof of concept.", "link": "/services/aidev" },
+      { "title": "AI Integrations", "desc": "Connect an AI feature to software your team already uses.", "link": "/services/aiintegrate" },
+      { "title": "Custom Website Development", "desc": "Build the portal or dashboard that will host the feature.", "link": "/services/customweb" }
     ]
   },
   "analytics": {
@@ -5089,23 +5148,29 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaDescription": "We help authors and self-published writers promote books and ebooks on Amazon KDP, Goodreads and Apple Books, attract readers, earn genuine reviews and increase book sales.",
     "eye": "Book & eBook Marketing",
     "h1": "Amazon SEO and launch campaigns for authors.",
-    "sub": "Amazon is the world's largest book search engine, and category/keyword selection alone can make or break visibility. We optimize your listing, coordinate a launch-week review push and help build the author platform that keeps selling books long after release week ends.",
+    "sub": "We help authors position a book for its readers, improve its Amazon listing and plan promotion around publication day. Depending on your genre and where the book is sold, the campaign can include advance reader copies, author email, reader newsletters, creator outreach or advertising.",
+    "whatWeDoH2": "How we market a book before and after publication",
+    "whatWeDoIntro": "Book marketing helps readers in a particular genre discover, evaluate and buy a title through retailers and reader communities. A debut novel and a specialist nonfiction title reach readers in different places. We start with the genre, publication date, formats and retailer availability before selecting a launch activity.",
+    "primaryCta": { "label": "Plan my book launch", "href": "/contact" },
+    "secondaryCta": { "label": "See reader promotion channels", "href": "#channels" },
+    "ctaTitle": "Preparing a book launch?",
+    "ctaText": "Share the genre, publication date, formats and available retailers so we can scope a reader outreach plan.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Listings",
+        "l": "Retailer listings"
       },
       {
-        "n": "+31%",
-        "l": "Typical year-1 growth range"
+        "n": "Outreach",
+        "l": "Reader outreach"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Calendar",
+        "l": "Launch calendar"
       },
       {
-        "n": "21-day",
-        "l": "Dedicated specialist support"
+        "n": "Sales",
+        "l": "Sales reporting"
       }
     ],
     "attrs": [
@@ -5126,26 +5191,39 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Author website/brand build",
           "BookBub/email list promotion"
         ]
+      },
+      {
+        "l": "Where we reach readers",
+        "it": [
+          "Amazon book listings and Amazon Ads",
+          "BookBub Ads or an application for a Featured Deal",
+          "Author email and genre newsletters",
+          "Relevant reviewers, podcasts, BookTok and Bookstagram creators",
+          "SEO Optimization",
+          "Social media marketing",
+          "Site submission",
+          "classifieds Ads"
+        ]
       }
     ],
     "deliverables": [
       "Amazon listing optimization (categories, keywords, description)",
-      "A launch week review generation campaign",
+      "Advance reader copy outreach and an optional, neutral invitation to review",
       "Author brand/website setup guidance",
       "Monthly sales rank & review report"
     ],
     "pillars": [
       {
-        "n": "Built around your platforms",
-        "d": "Every book & eBook Marketing engagement is scoped around the exact platforms that fits your business, drawing on real capability across Amazon KDP, Barnes & Noble Press, Apple Books, IngramSpark."
+        "n": "Make the book easier to discover",
+        "d": "We review the Amazon description, keywords and categories against genre and reader expectations. A wide release can also use retailer-specific links on the author's site."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Execution runs through proven, named tools — Amazon KDP, Publisher Rocket, BookBub, Goodreads — combined with a workflow built specifically around campaign Elements like Amazon keyword/category optimization, Launch week review push, Author website/brand build, BookBub/email list promotion."
+        "n": "Organise advance reader outreach",
+        "d": "We prepare a reader list and invitation, agree when advance copies go out and provide publication details. Reviews are voluntary and reviewers choose what they say."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including amazon listing optimization (categories, keywords, description) — is tracked against clear KPIs, with reporting that ties book & eBook Marketing activity directly back to revenue, not vanity metrics."
+        "n": "Check what sold after launch",
+        "d": "We review units and royalties where retailer reports provide them, alongside ad costs and newsletter clicks. Changes in sales rank are supporting context."
       }
     ],
     "strategy": [
@@ -5193,7 +5271,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "Can you help obtain early reviews through advance reader copies?",
-                "a": "We can support a compliant advance-reader-copy strategy. Readers may receive a free or discounted copy, but they must not be required to leave a review or pressured to write a positive one. We do not purchase fake reviews or manipulate retailer ratings."
+                "a": "Yes. We can organise advance copies for interested readers and send a neutral invitation to leave an honest review. Amazon allows authors to give readers free or discounted books under its rules. A review must remain optional, and gifts or payment cannot be offered in exchange for one."
           },
           {
                 "q": "Can you guarantee sales, reviews or bestseller status?",
@@ -5209,9 +5287,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "amazonseo",
-      "content",
-      "digitalpr"
+      { "title": "Amazon SEO & Marketplace Optimisation", "desc": "Improve how a book is presented in Amazon search.", "link": "/services/amazonseo" },
+      { "title": "Content Marketing", "desc": "Create useful author-site content for prospective readers.", "link": "/services/content" },
+      { "title": "Digital PR", "desc": "Pitch an author's expertise to relevant journalists and editors.", "link": "/services/digitalpr" }
     ]
   },
   "brandai": {
@@ -5927,34 +6005,40 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Custom Website Design & Development | Amplipath",
     "metaDescription": "We create a custom website shaped around your brand, users and operations, with tailored design, development, integrations and scalable functionality.",
     "eye": "Custom Website Development",
-    "h1": "Bespoke web applications built on modern frameworks.",
-    "sub": "When WordPress or Shopify can't do what your business actually needs — a booking system, an internal dashboard, a custom marketplace — we build it from the ground up on React, Next.js or your stack of choice, with proper API architecture and authentication from day one.",
+    "h1": "Custom website and web application development for complex workflows",
+    "sub": "We build portals, booking systems, dashboards and marketplaces when a standard website cannot support the way your team works. We map who does what, connect the systems you already use and test the most important workflow before launch.",
+    "whatWeDoH2": "How we build a custom web application",
+    "whatWeDoIntro": "Custom web development builds software around a business process such as bookings, customer or order management. Start with a task that costs staff or customers time. A booking portal, for example, may need different permissions for customers and staff, available time slots and a reliable link to the calendar your team already uses.",
+    "primaryCta": { "label": "Scope my web application", "href": "/contact" },
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "Which workflow should your website handle?",
+    "ctaText": "Describe the task, who uses it and which systems it must connect to. We'll use those details to scope the application.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Workflow",
+        "l": "Workflow design"
       },
       {
-        "n": "+67%",
-        "l": "Median improvement across clients"
+        "n": "Roles",
+        "l": "Roles and permissions"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
+        "n": "Systems",
+        "l": "System integrations"
       },
       {
-        "n": "14-day",
-        "l": "Dedicated specialist support"
+        "n": "Handover",
+        "l": "Deployment and handover"
       }
     ],
     "attrs": [
       {
         "l": "Languages",
         "it": [
-          "JavaScript/TypeScript",
+          "JavaScript",
+          "TypeScript",
           "Python",
-          "PHP",
-          "Node.js"
+          "PHP"
         ]
       },
       {
@@ -5968,12 +6052,12 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Use Cases",
+        "l": "Where the application will be used",
         "it": [
-          "Web applications/portals",
-          "Booking/scheduling systems",
-          "Internal tools/dashboards",
-          "Custom marketplaces"
+          "Customer or partner portal",
+          "Public booking or marketplace website",
+          "Staff dashboard or admin console",
+          "API connection to an existing business system"
         ]
       },
       {
@@ -5995,16 +6079,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     ],
     "pillars": [
       {
-        "n": "Built around your languages",
-        "d": "Every custom Website Development engagement is scoped around the exact languages that fits your business, drawing on real capability across JavaScript/TypeScript, Python, PHP, Node.js."
+        "n": "Map the workflow and permissions",
+        "d": "We document the steps, roles and exceptions. For a booking tool, that includes who can reserve, change or cancel a slot and what staff see when availability changes."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Execution runs through proven, named tools — React, Next.js, Node.js, PostgreSQL — combined with a workflow built specifically around frameworks like React, Next.js, Vue, Django."
+        "n": "Connect the systems that run the business",
+        "d": "We agree the source of truth for each record, define how updates flow and test what the application should do when a connected service is unavailable."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "We report transparently against agreed KPIs, with deliverables like a technical requirements & architecture document reviewed continuously rather than handed over once and forgotten."
+        "n": "Test and hand over the build",
+        "d": "You receive agreed acceptance tests, deployment instructions and an explanation of the admin tasks your team can manage. The proposal sets out ownership, hosting and post-launch support."
       }
     ],
     "strategy": [
@@ -6826,24 +6910,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Email Marketing Strategy & Management | Amplipath",
     "metaDescription": "Build customer relationships with email strategy, campaign production, segmentation, testing and reporting across acquisition and retention journeys.",
     "eye": "Email Marketing Services",
-    "h1": "List building and campaigns that convert subscribers into customers.",
-    "sub": "A healthy list, sent to consistently with genuinely useful content, still outperforms most paid channels on ROI. We build the list-growth mechanics, write and design the campaigns, and test relentlessly — then report on revenue per send, not just open rate.",
+    "h1": "Email marketing services for newsletters, campaigns and subscriber growth",
+    "sub": "We help businesses grow an opt-in list and send emails people have a reason to read. We plan the calendar, write and build campaigns in your email platform, then connect clicks with orders, bookings or qualified replies where the data allows.",
+    "whatWeDoH2": "How we manage email marketing campaigns",
+    "whatWeDoIntro": "Email marketing uses permission-based messages to build a relationship with subscribers and prompt actions such as a reply, booking or order. A launch announcement, a regular newsletter and a re-engagement email have different jobs. We agree who should receive each send, what action matters and how the result will be recorded.",
+    "primaryCta": { "label": "Plan my email campaigns", "href": "/contact" },
+    "secondaryCta": null,
+    "ctaTitle": "What do you want your next email campaign to do?",
+    "ctaText": "Share your email platform, list size and the action you want subscribers to take. We'll scope a sending plan.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "List",
+        "l": "List growth"
       },
       {
-        "n": "+55%",
-        "l": "Avg performance lift in 6 months"
+        "n": "Segments",
+        "l": "Audience segments"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
+        "n": "Production",
+        "l": "Campaign production"
       },
       {
-        "n": "45-day",
-        "l": "Post-launch support window"
+        "n": "Reporting",
+        "l": "Click and revenue reporting"
       }
     ],
     "attrs": [
@@ -6854,7 +6944,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Mailchimp",
           "ActiveCampaign",
           "HubSpot",
-          "ConvertKit"
+          "Kit (formerly ConvertKit)"
         ]
       },
       {
@@ -6867,12 +6957,12 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "List Building Methods",
+        "l": "Where subscribers join your email list",
         "it": [
-          "Lead magnets",
-          "Pop-up/exit-intent forms",
-          "Landing page opt-ins",
-          "Referral incentives"
+          "Website and landing-page sign-ups",
+          "Checkout or account opt-ins where appropriate",
+          "Webinar and event registrations with a clear email choice",
+          "Referral or partner campaigns with a named opt-in form"
         ]
       }
     ],
@@ -6881,7 +6971,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "A list growth strategy & lead magnet design",
       "Monthly campaign calendar & copy",
       "An A/B testing framework",
-      "Monthly open/click/revenue report"
+      "Monthly delivery, click and conversion report with attributable orders, revenue or enquiries where available"
     ],
     "pillars": [
       {
@@ -7225,24 +7315,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Facebook & Instagram Ads Management | Amplipath",
     "metaDescription": "Reach and convert the right audiences with Facebook and Instagram advertising, including creative testing, targeting, tracking and ongoing optimization.",
     "eye": "Facebook & Instagram Ads",
-    "h1": "Full-funnel Meta campaigns managed by certified specialists.",
-    "sub": "From cold prospecting to retargeting warm traffic, we structure Meta campaigns around a complete funnel — not a single objective. Pixel and Conversions API tracking are verified before any spend, so every dollar is attributed correctly from the first impression.",
+    "h1": "Facebook and Instagram ads management for leads and sales",
+    "sub": "We plan, build and manage Meta campaigns for the action your business needs, from an enquiry to a purchase. We test creative across eligible Facebook and Instagram placements, check that key events are recorded and compare ad spend with qualified leads or sales you can confirm.",
+    "whatWeDoH2": "How we manage your Meta campaigns",
+    "whatWeDoIntro": "Meta advertising buys placements on Facebook and Instagram to reach selected audiences and encourage actions such as an enquiry or purchase. We start with your offer, the action a customer should take and what that action is worth. We then choose the campaign objective, creative, placements and reporting that fit your budget.",
+    "primaryCta": { "label": "Plan my Meta campaign", "href": "/contact" },
+    "secondaryCta": null,
+    "ctaTitle": "What should your next Meta campaign achieve?",
+    "ctaText": "Tell us the offer, target market, monthly media budget and what counts as a qualified enquiry or sale.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Setup",
+        "l": "Campaign setup"
       },
       {
-        "n": "+48%",
-        "l": "Median improvement across clients"
+        "n": "Testing",
+        "l": "Creative testing"
       },
       {
-        "n": "4",
-        "l": "Core capability areas covered"
+        "n": "Tracking",
+        "l": "Pixel and Conversions API"
       },
       {
-        "n": "30-day",
-        "l": "Post-launch support window"
+        "n": "Reporting",
+        "l": "Lead and sales reporting"
       }
     ],
     "attrs": [
@@ -7252,21 +7348,26 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Awareness",
           "Traffic",
           "Engagement",
-          "Lead generation",
-          "Conversions",
-          "Catalog sales",
-          "App installs"
+          "Leads",
+          "App promotion",
+          "Sales"
         ]
       },
       {
         "l": "Ad Formats",
         "it": [
-          "Single image",
+          "Image",
+          "Video",
           "Carousel",
-          "Video/Reels ads",
-          "Collection ads",
-          "Stories ads",
-          "Messenger ads"
+          "Collection"
+        ]
+      },
+      {
+        "l": "Where your Meta ads can appear",
+        "it": [
+          "Facebook Feed, Stories and Reels",
+          "Instagram feed, Stories and Reels",
+          "Other eligible Meta placements where they suit your objective, audience and creative"
         ]
       },
       {
@@ -7387,65 +7488,80 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Guest Posting & Link Building Services | Amplipath",
     "metaDescription": "Amplipath builds high-quality backlinks through guest posting and outreach on relevant, authoritative sites, strengthening your site's search authority",
     "eye": "Guest Posting & Link Building",
-    "h1": "Strategic backlink acquisition that builds real domain authority.",
-    "sub": "We pitch, write and place guest content on publications that pass real editorial scrutiny — not link farms. Every target is vetted on domain authority, topical relevance and real traffic before outreach even begins, building authority Google trusts rather than authority Google penalizes.",
+    "h1": "Guest posting and link building through editorial outreach and guest post on high da website",
+    "sub": "We find publications whose readers would benefit from your expertise, pitch a specific story or resource and prepare content that meets the editor's brief. You see the shortlist, pitch status and live references, including how each link is labelled.",
+    "whatWeDoH2": "How we find publications and earn relevant links",
+    "whatWeDoIntro": "Guest posting contributes expert content to another publication. Link building earns relevant references to resources on your own site. A good prospect has readers who would find your contribution useful. We look for subject fit, original reporting or guidance, a clear editorial process and a credible reason for the publication to cite your work.",
+    "primaryCta": { "label": "Discuss an outreach campaign", "href": "/contact" },
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "Which audience should discover your expertise?",
+    "ctaText": "Send the topic, the resource you want cited and an available subject expert so we can assess publication fit.",
     "stats": [
       {
-        "n": "4+",
-        "l": "Platforms & tools mastered"
+        "n": "Research",
+        "l": "Publication research"
       },
       {
-        "n": "+68%",
-        "l": "Avg performance lift in 6 months"
+        "n": "Pitches",
+        "l": "Editorial pitches"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Content",
+        "l": "Expert contributions"
       },
       {
-        "n": "21-day",
-        "l": "Dedicated specialist support"
+        "n": "Reporting",
+        "l": "Live link reporting"
       }
     ],
     "attrs": [
       {
         "l": "Link Building Methods",
         "it": [
-          "Guest posting",
-          "Resource page outreach",
-          "Broken link building",
-          "HARO/journalist requests",
-          "Niche edits"
+          "Expert guest articles",
+          "Resource-page pitches",
+          "Relevant broken-link replacements",
+          "Responses to journalist requests"
         ]
       },
       {
         "l": "Quality Criteria",
         "it": [
-          "Domain authority threshold",
-          "Topical relevance",
-          "Real traffic verification",
-          "Editorial (non-paid-link-farm) placements"
+          "Audience and topic fit",
+          "Editorial review",
+          "Original content",
+          "Evidence of genuine readership"
+        ]
+      },
+      {
+        "l": "Where we pitch contributions",
+        "it": [
+          "Specialist trade publications",
+          "Relevant industry associations and resource libraries",
+          "Professionally edited niche sites",
+          "Journalists seeking named sources",
+          "Publisher newsletters that accept expert contributions"
         ]
       }
     ],
     "deliverables": [
       "A backlink profile audit & competitor gap analysis",
       "A target publication list with DA/relevance scoring",
-      "Guest post content writing & placement",
+      "Guest article writing and submission for editorial review",
       "Monthly backlink acquisition report"
     ],
     "pillars": [
       {
-        "n": "Built around your link Building Methods",
-        "d": "Rather than a generic starting point, we build guest Posting & Link Building strategy directly from your link Building Methods needs — Guest posting, Resource page outreach, Broken link building, HARO/journalist requests — so the foundation is right from day one."
+        "n": "Choose sites your buyers read",
+        "d": "We record the intended audience, editorial contact, relevant recent articles and the proposed angle. Third-party authority scores are secondary indicators."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Ahrefs, Semrush, Pitchbox, Hunter.io, with every decision informed by real quality Criteria considerations — Domain authority threshold, Topical relevance, Real traffic verification, Editorial (non-paid-link-farm) placements."
+        "n": "Give editors something worth citing",
+        "d": "A subject expert, an original finding or a practical guide gives the editor a reason to consider a contribution. Your team approves factual and attributed statements."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for guest Posting & Link Building, with concrete deliverables like a backlink profile audit & competitor gap analysis kept visible throughout the engagement."
+        "n": "Report the link in context",
+        "d": "Each confirmed reference includes the article URL, target page, anchor text, link attribute and publication date. Where measurable, we also report referral visits."
       }
     ],
     "strategy": [
@@ -8199,23 +8315,29 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaDescription": "Grow your music audience on Spotify, Apple Music, YouTube, SoundCloud and TikTok through music promotion, playlist outreach, targeted campaigns and fan engagement.",
     "eye": "Music Promotion Services",
     "h1": "Streaming strategy and release campaigns for artists and labels.",
-    "sub": "A great track still needs a release strategy to find an audience. We optimize your Spotify for Artists profile, pitch to editorial and independent playlist curators, coordinate TikTok seeding ahead of release week and keep momentum going with sustained content and ads after drop day.",
+    "sub": "We help artists and labels plan the release of a single, EP or album. We prepare the artist profile and pitch, brief creators on the song and build a release calendar for clips, email and ads. Reporting connects each campaign to listener activity and saves where the platform provides them.",
+    "whatWeDoH2": "How we promote a music release",
+    "whatWeDoIntro": "Music promotion introduces a release to listeners through streaming platforms, creators, media and the artist's own audience. The release date, genre and strength of your existing audience shape the campaign. We agree which track to lead with, which listeners to reach and what material is ready for a curator or creator.",
+    "primaryCta": { "label": "Plan my music release", "href": "/contact" },
+    "secondaryCta": { "label": "See music promotion channels", "href": "#channels" },
+    "ctaTitle": "What are you releasing next?",
+    "ctaText": "Share a private listening link, genre and planned release date so we can scope the pitch and promotion calendar.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Release",
+        "l": "Release planning"
       },
       {
-        "n": "+39%",
-        "l": "Typical year-1 growth range"
+        "n": "Playlists",
+        "l": "Playlist pitching"
       },
       {
-        "n": "3",
-        "l": "Core capability areas covered"
+        "n": "Creators",
+        "l": "Creator outreach"
       },
       {
-        "n": "30-day",
-        "l": "Dedicated specialist support"
+        "n": "Reporting",
+        "l": "Listener reporting"
       }
     ],
     "attrs": [
@@ -8246,27 +8368,38 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Social content calendar",
           "Sync licensing outreach"
         ]
+      },
+      {
+        "l": "Music promotion channels",
+        "it": [
+          "Spotify for Artists editorial pitch",
+          "Independent curators and relevant music press",
+          "TikTok, Instagram Reels and YouTube Shorts",
+          "Artist email list and release links",
+          "Optional YouTube or Meta ads",
+          "Radio stations"
+        ]
       }
     ],
     "deliverables": [
       "A Spotify for Artists profile optimization",
-      "Editorial playlist pitch & submission",
+      "Pitch preparation and submission of an eligible unreleased track through Spotify for Artists",
       "A pre-save/pre-add campaign setup",
       "A TikTok seeding strategy for release",
       "Monthly streaming/audience growth report"
     ],
     "pillars": [
       {
-        "n": "Built around your platforms",
-        "d": "Every music Promotion Services engagement is scoped around the exact platforms that fits your business, drawing on real capability across Spotify, Apple Music, YouTube Music, TikTok."
+        "n": "Prepare the release",
+        "d": "We organise the bio, artwork, release links and pitch around one track so listeners, creators and editors know what to play and when it comes out."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Execution runs through proven, named tools — Spotify for Artists, TikTok, SubmitHub, Linkfire — combined with a workflow built specifically around campaign Types like Pre-save campaigns, Playlist pitching, Release week coordination, TikTok sound/trend seeding."
+        "n": "Pitch the song and brief creators",
+        "d": "We prepare the Spotify for Artists submission for an eligible unreleased track. For creator outreach, we provide the audio excerpt, release date and a brief suited to the creator's audience."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including a Spotify for Artists profile optimization — is tracked against clear KPIs, with reporting that ties music Promotion Services activity directly back to revenue, not vanity metrics."
+        "n": "See where listeners stayed",
+        "d": "A release report compares listeners, saves, streams per listener and follower changes where available. We review which clips or links generated interest before planning the next release."
       }
     ],
     "strategy": [
@@ -8310,7 +8443,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "Can you guarantee Spotify editorial playlist placement or a specific number of streams?",
-                "a": "Editorial decisions remain with the platform. Amplipath does not use bots, artificial streaming or paid-placement schemes that violate streaming-platform policies."
+                "a": "Spotify's editors choose which tracks to feature. We can pitch an eligible unreleased song through Spotify for Artists. Spotify recommends submitting at least seven days before release for followers' Release Radar. Our proposal covers the pitch, campaign work and reporting. Editorial placements and stream totals remain outside our control."
           },
           {
                 "q": "Which platforms and channels can you use to promote music?",
@@ -8330,9 +8463,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "podcast",
-      "influencer",
-      "smm"
+      { "title": "Public Relations", "desc": "Pitch a release story to relevant music and culture editors.", "link": "/services/pr" },
+      { "title": "Influencer Marketing", "desc": "Reach creators who can introduce a track to new listeners.", "link": "/services/influencer" },
+      { "title": "Social Media Marketing", "desc": "Plan artist content before release day and between releases.", "link": "/services/smm" }
     ]
   },
   "podcast": {
@@ -8340,23 +8473,29 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaDescription": "Grow podcast discovery and loyal listenership with positioning, distribution strategy, content promotion, guest outreach and audience analytics support.",
     "eye": "Podcast Marketing",
     "h1": "Audience growth and guest booking strategy for podcast creators.",
-    "sub": "Most podcasts fail to grow not from poor content but from invisible discovery — titles and descriptions that don't surface in search, and no repurposing strategy. We fix podcast SEO, book guests that expand your reach and turn long episodes into short-form clips that drive new listeners back to the full show.",
+    "sub": "We help podcast teams get episodes in front of people who are likely to listen. We improve show and episode listings, pitch relevant guests or partner shows and turn selected moments into clips that point to the full episode. Reports follow consumption and returning listeners where the platforms provide them.",
+    "whatWeDoH2": "How we help listeners discover your podcast",
+    "whatWeDoIntro": "Podcast marketing helps listeners discover a show, choose an episode and return for another. A guest appearance, a search result and a short clip each introduce the show differently. We give each one a route to the full episode and compare the listening activity that follows.",
+    "primaryCta": { "label": "Plan my podcast campaign", "href": "/contact" },
+    "secondaryCta": { "label": "See listener acquisition channels", "href": "#channels" },
+    "ctaTitle": "Which listeners do you want to reach?",
+    "ctaText": "Send the show link, a representative episode and your publishing schedule so we can plan the first promotion.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Listings",
+        "l": "Show and episode listings"
       },
       {
-        "n": "+45%",
-        "l": "Median improvement across clients"
+        "n": "Guests",
+        "l": "Guest outreach"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Clips",
+        "l": "Clip production planning"
       },
       {
-        "n": "45-day",
-        "l": "Onboarding turnaround"
+        "n": "Reports",
+        "l": "Listening reports"
       }
     ],
     "attrs": [
@@ -8377,26 +8516,36 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Cross-promotion swaps",
           "Clip/short-form repurposing"
         ]
+      },
+      {
+        "l": "Podcast promotion channels",
+        "it": [
+          "Apple Podcasts and Spotify listings",
+          "YouTube full episodes",
+          "YouTube Shorts, Instagram Reels and TikTok clips",
+          "Guest newsletters, feed swaps and cross-promotions",
+          "The show's website and email list"
+        ]
       }
     ],
     "deliverables": [
       "A podcast SEO audit (titles, descriptions, show notes)",
       "A guest booking outreach list & pitch templates",
       "A short-form clip repurposing strategy (TikTok/Reels)",
-      "Monthly download & audience growth report"
+      "Monthly report on comparable episode downloads, available listening or viewing data, and attributed sign-ups or enquiries"
     ],
     "pillars": [
       {
-        "n": "Built around your platforms",
-        "d": "Rather than a generic starting point, we build podcast Marketing strategy directly from your platforms needs — Spotify, Apple Podcasts, YouTube, Podcast directories — so the foundation is right from day one."
+        "n": "Help the right listener find an episode",
+        "d": "We rewrite unclear episode titles, strengthen show notes and give the episode a searchable page with a player or listening links."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Spotify for Podcasters, Apple Podcasts Connect, Buzzsprout, Descript, with every decision informed by real growth Tactics considerations — Podcast SEO (titles/descriptions), Guest booking outreach, Cross-promotion swaps, Clip/short-form repurposing."
+        "n": "Book guests with an audience in common",
+        "d": "We shortlist guests and partner shows around topic overlap, pitch a specific episode idea and provide a link and assets they can share."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for podcast Marketing, with concrete deliverables like a podcast SEO audit (titles, descriptions, show notes) kept visible throughout the engagement."
+        "n": "Measure repeat listeners",
+        "d": "We compare episode downloads over consistent release windows with platform-specific listeners, consumption and returning audience figures. A clip view and a full-episode listen are reported separately."
       }
     ],
     "strategy": [
@@ -8456,37 +8605,47 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "How do you measure podcast-marketing success?",
-                "a": "We can measure listeners, downloads, followers, completion and retention, traffic sources, video views, social engagement, email growth, website actions and qualified leads. Apple Podcasts, Spotify, YouTube and the hosting provider may report different metrics, so results should be interpreted together."
+                "a": "We compare episodes at the same age after publication, using host-reported downloads and the listening data available in Apple Podcasts, Spotify or YouTube. We report clip views separately. If the show supports a business, tagged links and a specific offer can also connect episodes to sign-ups or enquiries."
+          },
+          {
+                "q": "Does guest booking mean finding guests for my show or pitching me to other shows?",
+                "a": "Those are two different bookings. For your own show, we find and pitch guests who can deliver a useful episode for your listeners. For guest appearances, we pitch you or your host to other podcasts with a relevant audience. The proposal identifies the route, outreach volume and follow-up included."
           }
     ],
     "related": [
-      "music",
-      "content",
-      "smm"
+      { "title": "YouTube Ads", "desc": "Promote selected video episodes to a defined YouTube audience.", "link": "/services/ytads" },
+      { "title": "Content Marketing", "desc": "Turn episodes into searchable guides and companion articles.", "link": "/services/content" },
+      { "title": "Social Media Marketing", "desc": "Distribute episode clips and guest highlights across social channels.", "link": "/services/smm" }
     ]
   },
   "pr": {
     "metaTitle": "Public Relations Strategy & Media Outreach | Amplipath",
     "metaDescription": "Amplipath runs PR campaigns that build media relationships, earn press coverage and manage brand reputation across traditional and digital outlets.",
     "eye": "Public Relations",
-    "h1": "Media relations and reputation management that builds credibility.",
-    "sub": "Earned media coverage builds a kind of trust paid advertising can't replicate. We develop the story angle, build a targeted journalist relationship, write and distribute press releases, and stay ready to support if a reputation issue ever needs a fast, coordinated response.",
+    "h1": "Public relations, media outreach and press release distribution",
+    "sub": "We help businesses turn a launch, research finding or company announcement into a press release and a story journalists can use. Your proposal identifies the distribution provider, eligible outlets and journalists or publications we plan to pitch. Your report shows where the release appeared and which pitches led to coverage.",
+    "whatWeDoH2": "How we distribute a release and pitch your story",
+    "whatWeDoIntro": "Public relations helps an organisation explain news, respond to public concerns and build relationships with journalists and the people it serves. A wire can carry the same announcement to several sites. A reporter needs a reason to tell a story for a particular audience. We plan and report those activities separately so your team can see where the news actually travelled.",
+    "primaryCta": { "label": "Plan my press announcement", "href": "/contact" },
+    "secondaryCta": { "label": "See platforms and scope", "href": "#scope" },
+    "ctaTitle": "What are you announcing?",
+    "ctaText": "Share the news, target readers, markets and preferred publication date. We'll scope the distribution options and the editorial pitch.",
     "stats": [
       {
-        "n": "4+",
-        "l": "Platforms & tools mastered"
+        "n": "Story",
+        "l": "Story development"
       },
       {
-        "n": "+78%",
-        "l": "Avg engagement/conversion lift"
+        "n": "Wire",
+        "l": "Wire distribution"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Outreach",
+        "l": "Journalist outreach"
       },
       {
-        "n": "21-day",
-        "l": "Dedicated specialist support"
+        "n": "Coverage",
+        "l": "Coverage reporting"
       }
     ],
     "attrs": [
@@ -8500,12 +8659,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Distribution Channels",
+        "l": "Where can your press release appear?",
         "it": [
-          "Trade publications",
-          "Local/national media",
-          "Industry newsletters",
-          "Podcast guest placements"
+          "Your proposal names the wire, package and eligible outlets before distribution. For example, AB Newswire lists APNews.com, Barchart, StreetInsider and participating ABC, CBS, FOX and NBC affiliate station websites on its single-release offer. USAToday.com is listed as an optional add-on. Your outlet list depends on the package agreed for your release."
         ]
       }
     ],
@@ -8513,20 +8669,20 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "Press release writing & distribution",
       "A targeted media list for your industry",
       "A journalist relationship outreach campaign",
-      "Monthly media coverage report"
+      "Distribution and outreach report with verified release URLs, pitch status and links to earned coverage"
     ],
     "pillars": [
       {
-        "n": "Built around your activities",
-        "d": "Every public Relations engagement is scoped around the exact activities that fits your business, drawing on real capability across Press release writing & distribution, Media list building, Journalist relationship management, Crisis communication support."
+        "n": "Find the news in the announcement",
+        "d": "We build the release around what changed, who is affected and what evidence supports the story. A usable quote, date and media contact give a reporter a way to follow up."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "Hands-on delivery is built on Muck Rack, Cision, HARO, Google Alerts, with every decision informed by real distribution Channels considerations — Trade publications, Local/national media, Industry newsletters, Podcast guest placements."
+        "n": "Approve the outlet list",
+        "d": "We identify the wire package, eligible publisher sites, geographic scope and optional placements. You see the list and any extra distribution charges before submission."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Every deliverable — including press release writing & distribution — is tracked against clear KPIs, with reporting that ties public Relations activity directly back to revenue, not vanity metrics."
+        "n": "Track publication and editorial response",
+        "d": "Your report separates verified release URLs from pitches sent, replies, interviews and independently written stories. It also flags items that remain pending."
       }
     ],
     "strategy": [
@@ -8589,9 +8745,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "digitalpr",
-      "guestpost",
-      "crowdfund"
+      { "title": "Digital PR", "desc": "Use expert commentary and original research for online media outreach.", "link": "/services/digitalpr" },
+      { "title": "Guest Posting & Link Building", "desc": "Pitch an expert contribution to a relevant publication.", "link": "/services/guestpost" },
+      { "title": "Crowdfunding Marketing", "desc": "Coordinate announcement timing with a fundraising campaign.", "link": "/services/crowdfund" }
     ]
   },
   "sem": {
@@ -9380,24 +9536,30 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     "metaTitle": "Steam Game Marketing & Launch Services | Amplipath",
     "metaDescription": "Amplipath helps indie and mid-size studios plan Steam page optimization, wishlist campaigns and launch marketing to drive visibility and sales.",
     "eye": "Steam Marketing",
-    "h1": "Steam page optimization and wishlist campaigns that convert.",
-    "sub": "Steam's algorithm surfaces games based on wishlist velocity, tag relevance and conversion rate — not just ad spend. We optimize your store page copy and key art, run wishlist campaigns across Reddit/TikTok/Meta and build a Steam Next Fest strategy that compounds momentum into launch day.",
+    "h1": "Steam marketing for store pages, demos and wishlist campaigns",
+    "sub": "We help PC studios give players a reason to try a demo or wishlist a game. We review the Steam page, match creators to the genre and plan promotion around a playable build, a festival or release. You can see which tagged campaigns bring visitors and attributable wishlist additions.",
+    "whatWeDoH2": "How we market a game on Steam",
+    "whatWeDoIntro": "Steam marketing helps PC players discover a game, try its demo and add it to their wishlists before launch. A player should understand the game from its capsule, trailer and first screenshots. We start there, then choose communities and creators who already play similar titles.",
+    "primaryCta": { "label": "Plan my Steam campaign", "href": "/contact" },
+    "secondaryCta": { "label": "See Steam marketing channels", "href": "#channels" },
+    "ctaTitle": "Planning a Steam demo or release?",
+    "ctaText": "Send your Steam page, genre, playable date and release window. We'll identify the first store and promotion priorities.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Store",
+        "l": "Store page review"
       },
       {
-        "n": "+79%",
-        "l": "Median improvement across clients"
+        "n": "Demo",
+        "l": "Demo and festival planning"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Creators",
+        "l": "Creator outreach"
       },
       {
-        "n": "14-day",
-        "l": "Onboarding turnaround"
+        "n": "Wishlists",
+        "l": "Wishlist reporting"
       }
     ],
     "attrs": [
@@ -9411,11 +9573,16 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
         ]
       },
       {
-        "l": "Community Channels",
+        "l": "Where we promote your Steam game",
         "it": [
-          "Relevant subreddits",
-          "Steam community hub",
-          "Discord servers"
+          "Steam store and Community Hub",
+          "Steam announcements and eligible festival pages",
+          "YouTube and Twitch creators",
+          "Genre-specific Discord servers and subreddits, where promotion is allowed",
+          "Optional paid tests on Meta, Reddit or TikTok",
+          "store optimization",
+          "Relevant media outlets",
+          "Bookmark submission (IndieDB, Itch.io, etc.)"
         ]
       }
     ],
@@ -9424,20 +9591,20 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       "A key art/screenshot/trailer testing plan",
       "A Steam Next Fest demo strategy",
       "A wishlist campaign across Meta/Reddit/TikTok",
-      "Weekly wishlist conversion tracking"
+      "Weekly Steamworks report on tagged visits, attributable wishlist additions and the overall wishlist trend"
     ],
     "pillars": [
       {
-        "n": "Built around your steam-Specific Tactics",
-        "d": "Rather than a generic starting point, we build steam Marketing strategy directly from your steam-Specific Tactics needs — Store page copy & key art testing, Wishlist ad campaigns, Steam Next Fest strategy, Steam tag/algorithm optimization — so the foundation is right from day one."
+        "n": "Give players a reason to wishlist",
+        "d": "We review the capsule, trailer opening, tags and store description together. Players should be able to tell what they do in the game before they scroll."
       },
       {
-        "n": "Specialist execution, real tools",
-        "d": "We execute using Steamworks, Steam Next Fest, Discord, Reddit, structured around the community Channels that actually matters for steam Marketing: Relevant subreddits, Steam community hub, Discord servers."
+        "n": "Plan a playable demo campaign",
+        "d": "We match a demo build and a clear play or wishlist link to a festival, creator preview or community playtest. The release calendar determines when outreach begins."
       },
       {
-        "n": "Transparent, KPI-tied reporting",
-        "d": "Results are tracked monthly against the metrics that matter for steam Marketing, with concrete deliverables like a Steam store page audit & optimization kept visible throughout the engagement."
+        "n": "Trace visits back to the campaign",
+        "d": "We tag creator, community and paid links. Steamworks reports attributable visits and wishlist additions where available, alongside the game's overall wishlist trend."
       }
     ],
     "strategy": [
@@ -9481,7 +9648,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           },
           {
                 "q": "How important are Steam wishlists, and how many do we need?",
-                "a": "Wishlists are an important indicator of pre-launch interest, but there is no universal number that guarantees a successful release. The required volume depends on genre, price, conversion potential, audience quality and sales objective. We evaluate wishlist growth alongside traffic sources and engagement rather than treating it as an isolated number."
+                "a": "Wishlists give interested players a way to follow a game and receive eligible Steam notifications. There is no universal number a game needs to launch. We compare wishlist additions by source and timing, alongside demo activity. Valve identifies Popular Upcoming as one place where wishlists can affect visibility."
           },
           {
                 "q": "Is participating in Steam Next Fest worthwhile?",
@@ -9501,33 +9668,39 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           }
     ],
     "related": [
-      "game",
-      "appmarketing",
-      "influencer"
+      { "title": "Game Marketing", "desc": "Plan a wider PC, console or mobile launch.", "link": "/services/game" },
+      { "title": "Reddit Marketing & SEO", "desc": "Reach genre communities with relevant posts and playtest invitations.", "link": "/services/redditmarketing" },
+      { "title": "Influencer Marketing", "desc": "Find streamers and video creators whose audiences play similar games.", "link": "/services/influencer" }
     ]
   },
   "strategy": {
     "metaTitle": "Marketing Strategy & Growth Planning | Amplipath",
     "metaDescription": "Amplipath builds marketing strategies and growth plans tailored to your business goals, channels, budget and audience, before any execution begins",
     "eye": "Marketing Strategy & Planning",
-    "h1": "Full-funnel strategy with clear KPIs and a 90-day roadmap.",
-    "sub": "Before any campaign launches, we audit your current marketing, map your funnel and build a 90-day roadmap with specific milestones and KPIs — so every channel decision has a clear reason behind it, not just a recommendation pulled from a generic playbook.",
+    "h1": "Marketing strategy and a 90-day plan for your budget and channels",
+    "sub": "We review where customers come from, where potential sales stall and what your team can deliver. You receive a 90-day plan with channel priorities, a budget recommendation, named owners and a measure for each activity.",
+    "whatWeDoH2": "How we turn a marketing review into a 90-day plan",
+    "whatWeDoIntro": "A marketing strategy identifies the customers to reach, the channels to use and the outcomes that justify the budget. We start with one commercial goal, the customers most likely to act and the cost you can afford. Each channel has a job, a test budget and a date for deciding whether it deserves more investment.",
+    "primaryCta": { "label": "Build my 90-day plan", "href": "/contact" },
+    "secondaryCta": { "label": "See the channels we assess", "href": "#channels" },
+    "ctaTitle": "What should marketing deliver in the next 90 days?",
+    "ctaText": "Share your sales goal, current channels and working budget. We'll scope a plan your team can execute.",
     "stats": [
       {
-        "n": "5+",
-        "l": "Platforms & tools mastered"
+        "n": "Audit",
+        "l": "Channel audit"
       },
       {
-        "n": "+47%",
-        "l": "Avg engagement/conversion lift"
+        "n": "Budget",
+        "l": "Budget scenarios"
       },
       {
-        "n": "2",
-        "l": "Core capability areas covered"
+        "n": "Roadmap",
+        "l": "90-day action plan"
       },
       {
-        "n": "45-day",
-        "l": "Dedicated specialist support"
+        "n": "Reviews",
+        "l": "Review meetings"
       }
     ],
     "attrs": [
@@ -9547,6 +9720,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
           "Written strategy document",
           "90-day roadmap with milestones",
           "Quarterly review framework"
+        ]
+      },
+      {
+        "l": "Marketing channels we assess",
+        "it": [
+          "Google Search and SEO for active demand",
+          "Paid social, creators and PR for discovery",
+          "Email and CRM follow-up for leads and repeat business",
+          "Partnerships, referrals and marketplaces where buyers already compare offers"
         ]
       }
     ],

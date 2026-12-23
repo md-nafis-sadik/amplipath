@@ -215,11 +215,12 @@ export default function BlogListingClient({ initialPosts }: Props) {
 
                     <div className="abl-foot">
                       <img
-                        src={post.authorImage || '/images/team/adebayo-ogungbemile-320.jpg'}
+                        src={post.authorImage || '/images/team/adebayo.png'}
                         alt={post.authorName || 'Adebayo Ogungbemile'}
                         width={42}
                         height={42}
                         loading="lazy"
+                        className="object-cover object-top"
                       />
                       <div className="abl-who">
                         <b>{post.authorName || 'Adebayo Ogungbemile'}</b>

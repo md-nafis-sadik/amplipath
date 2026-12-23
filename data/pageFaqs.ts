@@ -207,7 +207,7 @@ export const AFRICA_FAQS: FaqEntry[] = [
   },
   {
     q: 'Do you run paid advertising, content and influencer campaigns across Africa?',
-    a: 'Yes. We can manage search and social advertising, localized campaign content and relevant creator or influencer partnerships. Before launch, we evaluate platform availability, industry restrictions, audience behaviour and media economics in each target country. Creators are selected using audience relevance, credibility and engagement quality—not follower count alone.',
+    a: 'Yes. We scope paid media, local content and creator partnerships for named countries. For example, a search campaign may work for service people already seek, while a product demonstration may suit a local creator. The plan names the countries, languages, channels and conversion event we will test.',
   },
   {
     q: 'How will we measure whether an African market campaign is working?',

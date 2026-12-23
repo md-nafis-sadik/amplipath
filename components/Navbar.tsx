@@ -157,6 +157,19 @@ export default function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [indOpen, setIndOpen] = useState(false);
   const [resOpen, setResOpen] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = (setter: React.Dispatch<React.SetStateAction<boolean>>) => {
+    cancelClose();
+    closeTimerRef.current = setTimeout(() => setter(false), 220);
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   // Mobile accordion state
@@ -231,7 +244,8 @@ export default function Navbar() {
           
           <div
             className="relative"
-            onMouseEnter={() => { setMegaOpen(true); setIndOpen(false); setResOpen(false); }}
+            onMouseEnter={() => { cancelClose(); setMegaOpen(true); setIndOpen(false); setResOpen(false); }}
+            onMouseLeave={() => scheduleClose(setMegaOpen)}
           >
             <Link href="/services" className="nx-a inline-block">
               Services ▾
@@ -240,8 +254,8 @@ export default function Navbar() {
 
           <div
             className="ind-drop-wrap relative"
-            onMouseEnter={() => { setIndOpen(true); setMegaOpen(false); setResOpen(false); }}
-            onMouseLeave={() => setIndOpen(false)}
+            onMouseEnter={() => { cancelClose(); setIndOpen(true); setMegaOpen(false); setResOpen(false); }}
+            onMouseLeave={() => scheduleClose(setIndOpen)}
           >
             <button
               type="button"
@@ -289,8 +303,8 @@ export default function Navbar() {
 
           <div
             className="res-drop-wrap relative"
-            onMouseEnter={() => { setResOpen(true); setMegaOpen(false); setIndOpen(false); }}
-            onMouseLeave={() => setResOpen(false)}
+            onMouseEnter={() => { cancelClose(); setResOpen(true); setMegaOpen(false); setIndOpen(false); }}
+            onMouseLeave={() => scheduleClose(setResOpen)}
           >
             <button type="button" className="nx-a" onClick={() => setResOpen(!resOpen)}>Resources ▾</button>
             {resOpen && (
@@ -356,7 +370,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
+        <MegaMenu isOpen={megaOpen} onClose={() => scheduleClose(setMegaOpen)} onMouseEnter={cancelClose} />
       </nav>
 
       {/* ══ COMPLETE MOBILE NAVIGATION DRAWER (< 1024px) ══ */}

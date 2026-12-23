@@ -2173,6 +2173,43 @@ iframe.VIpgJd-ZVi9C-x3G2rb-OWXEXe-s2gQvd {
   animation-delay: 0.48s;
 }
 
+/* ── Hero 2-column layout & Video Visual ── */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.hero-copy {
+  min-width: 0;
+}
+.hero-copy .h-h1 {
+  max-width: 100%;
+  font-size: clamp(36px, 3.6vw, 56px);
+}
+.hero-copy .h-sub {
+  max-width: 580px;
+  font-size: 17px;
+}
+.hero-media {
+  width: 100%;
+  justify-self: end;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.01);
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
 /* Subpage & Category Hero Load */
 .sp-hero .sp-breadcrumb, .cat-hero .cat-breadcrumb {
   animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;

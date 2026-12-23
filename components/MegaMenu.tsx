@@ -5,15 +5,17 @@ import Link from 'next/link';
 interface MegaMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  onMouseEnter?: () => void;
 }
 
-export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
+export default function MegaMenu({ isOpen, onClose, onMouseEnter }: MegaMenuProps) {
   if (!isOpen) return null;
 
   return (
     <div
       className="mega open no-scrollbar"
       id="mega"
+      onMouseEnter={onMouseEnter}
       onMouseLeave={onClose}
       style={{
         position: 'absolute',

@@ -292,16 +292,16 @@ export const newServicesData: BuilderServiceItem[] = [
   slug:"google-local-services-ads",
   category:"Local Lead Generation",
   eyebrow:"Google Local Advertising",
-  title:"Google Local Services Ads Management: <em>Turn Local Searches Into Qualified Leads</em>",
+  title:"Google Local Services Ads management for local enquiries and booked jobs",
   shortTitle:"Google Local Services Ads",
   metaTitle:"Google Local Services Ads Management | Amplipath",
   metaDescription:"Generate qualified local leads with Google Local Services Ads setup, profile optimization, budget planning, tracking and ongoing campaign management.",
   intro:"Google Local Services Ads help eligible local businesses connect with people actively searching for nearby services. Amplipath helps you navigate eligibility and verification, configure service areas, manage budgets and lead flow, strengthen your profile, and measure which enquiries are actually becoming customers.",
   stats:[
-    ["Pay-per-lead","Model"],
-    ["Local","Intent"],
-    ["Verified","Eligibility"],
-    ["Lead-level","Reporting"]
+    ["Pay per eligible lead","Model"],
+    ["Category and area checks","Eligibility"],
+    ["Lead quality review","Quality"],
+    ["Booked-job reporting","Reporting"]
   ],
   problems:[
     ["Verification becomes a bottleneck","Business information, licensing, insurance or other screening requirements can delay activation when the setup is incomplete."],
@@ -325,7 +325,7 @@ export const newServicesData: BuilderServiceItem[] = [
     "Lead tracking and quality review",
     "Review-generation workflow recommendations",
     "Google Business Profile alignment",
-    "Recurring lead, spend and booking reports"
+    "A report on charged leads, credits where applicable, booked jobs and cost per booking"
   ],
   process:[
     ["Assess","Confirm market, category, eligibility considerations, service areas and current local search presence."],
@@ -631,73 +631,98 @@ export const newServicesData: BuilderServiceItem[] = [
   slug:"mlm-network-marketing",
   category:"Niche & Growth Marketing",
   eyebrow:"Network Marketing Growth",
-  title:"MLM & Network Marketing Services: <em>Build a Smarter, Compliance-Aware Growth System</em>",
+  title:"MLM & Network Marketing Services for Distributors and Companies",
   shortTitle:"MLM & Network Marketing",
   metaTitle:"MLM & Network Marketing Services | Amplipath",
   metaDescription:"We help MLM and network marketing businesses generate qualified leads, recruit distributors, build downlines and grow their teams through targeted digital marketing.",
-  intro:"Network marketing businesses need more than motivational social posts. Amplipath builds structured digital systems for legitimate product-led MLM and direct-selling companies — covering customer acquisition, distributor lead generation, landing pages, content, CRM follow-up, automation and performance tracking while keeping compliance at the center of the strategy.",
+  intro:"Generate qualified leads, attract new prospects and increase product sales. Whether you're an independent distributor looking to promote your referral link or an MLM company looking to grow your customer base and distributor network, Amplipath helps you reach the right audience through targeted digital marketing, search optimisation, social media and high-converting sales funnels.",
   stats:[
-    ["Product-led","Strategy"],
-    ["Multi-channel","Funnels"],
-    ["CRM","Follow-up"],
-    ["Compliance","Aware"]
+    ["Lead Generation","Qualified prospects"],
+    ["Referral Promotion","Targeted traffic"],
+    ["Product Sales","Customer acquisition"],
+    ["Network Expansion","Distributor acquisition"]
   ],
   problems:[
-    ["Your distributors rely only on personal contacts","A business cannot build a dependable acquisition engine when every distributor is expected to market only through friends and family."],
-    ["Recruitment messages create compliance risk","Unsubstantiated income, lifestyle or product claims can expose both the company and individual distributors to significant problems."],
-    ["Leads disappear after the first conversation","Without CRM, automation, education and follow-up, interested prospects often receive inconsistent communication."],
-    ["Every distributor invents their own marketing","When field teams create unapproved messaging and assets, the brand becomes inconsistent and difficult to govern."]
+    ["Limited access to new prospects","Relying heavily on friends, family and existing contacts makes it difficult to reach new customers and potential distributors consistently."],
+    ["Referral links receive clicks but few conversions","Visitors may leave your referral page before understanding your products, pricing, benefits or the opportunity you offer."],
+    ["Difficulty reaching the right audience","Promoting products or business opportunities to people with little interest in them wastes time and marketing resources."],
+    ["Poor lead follow-up","Potential customers and interested prospects can lose interest when enquiries go unanswered or follow-up is inconsistent."]
   ],
   pillars:[
-    ["Network Marketing Strategy","We map products, customer segments, distributor profiles, acquisition channels, compliance boundaries and the complete lead journey before campaigns launch."],
-    ["Recruitment Funnels","We create educational landing pages and lead-generation journeys for prospective distributors without relying on deceptive earnings or lifestyle promises."],
-    ["Product Customer Acquisition","Campaigns can prioritize real retail demand for the underlying products or services through content, search, social and paid media."],
-    ["Distributor Content Systems","We develop reusable social, educational and campaign content that makes it easier for field teams to communicate consistently."],
-    ["Email, SMS & WhatsApp Follow-Up","Lead nurturing can include automated education, reminders, webinar follow-up, product sequences and distributor onboarding where consent and platform rules allow."],
-    ["CRM & Lead Routing","We help organize enquiries, assign leads, track follow-up activity and create visibility into which channels are actually producing customers or qualified distributor prospects."]
+    ["MLM lead generation","We research and target people interested in your product category, services or distributor programme, helping you generate enquiries from relevant prospects."],
+    ["Referral link promotion","We promote your approved referral links through relevant marketing channels and supporting landing pages that explain your offer before directing visitors to your referral website."],
+    ["Product marketing and customer acquisition","We create campaigns that introduce your products, communicate their benefits, answer customer questions and encourage purchases."],
+    ["Distributor acquisition","We help you reach people interested in becoming independent distributors through educational content, opportunity presentations, enquiry forms and follow-up campaigns."],
+    ["Sales funnel and landing page development","We build dedicated landing pages and sales funnels that guide visitors towards purchasing a product, requesting information, booking a call or registering their interest."],
+    ["Lead nurturing and marketing automation","We connect lead capture forms with email, WhatsApp and customer relationship management systems to help you follow up with interested prospects and track their progress."]
   ],
   deliverables:[
-    "Network marketing digital growth strategy",
-    "Customer and distributor audience mapping",
-    "Recruitment and product landing pages",
-    "Lead magnets, webinar or presentation funnels",
-    "Social media content and distributor asset kits",
-    "Email, SMS or WhatsApp nurture workflows",
-    "CRM setup and lead-routing recommendations",
-    "Campaign reporting and conversion optimization"
+    "Target audience and market research",
+    "Competitor and keyword research",
+    "Custom MLM marketing strategy",
+    "Referral link promotion campaign",
+    "Sales funnel and landing page development",
+    "Lead capture forms and prospect qualification",
+    "Social media content and promotion",
+    "Meta advertising setup and management, where permitted",
+    "SEO and AI search optimisation",
+    "Forum marketing and community engagement",
+    "Guest blogging and publisher outreach",
+    "Website and directory submissions",
+    "Email and WhatsApp follow-up sequences",
+    "CRM setup and lead tracking",
+    "Campaign performance and conversion reporting"
   ],
   process:[
-    ["Audit","Review the compensation communication, products, audiences, existing funnels, distributor journey and marketing policies."],
-    ["Build","Create compliant messaging, landing pages, lead capture, CRM workflows, approved content and campaign infrastructure."],
-    ["Activate","Launch suitable organic and paid channels, education campaigns, webinars, product offers and follow-up sequences."],
-    ["Scale Carefully","Improve conversion and distributor enablement while monitoring claim quality, lead quality and platform-policy requirements."]
+    ["01. Research and strategy","We review your MLM company, products, referral website, target market, competitors and marketing objectives to identify the right audience and promotional approach."],
+    ["02. Build your sales funnel","We prepare your landing pages, promotional content, referral links, enquiry forms and follow-up systems."],
+    ["03. Launch and promote","We launch campaigns across the agreed marketing channels to attract potential customers and prospective distributors."],
+    ["04. Track and optimise","We monitor traffic, enquiries, qualified prospects, distributor applications and product sales where tracking is available. We use these results to improve your campaigns."]
   ],
   capabilityGroups:[
     {
-      name:"Growth Channels",
-      items:["SEO","Social media","Content marketing","Email","WhatsApp","Webinars","Influencer campaigns","Paid ads where permitted"]
+      name:"Marketing Channels",
+      items:["Sales Funnels","Social Media Marketing","Meta Ads where permitted","SEO","AI Search Optimisation","Forum Marketing","Guest Blogging","Website Submission"]
     },
     {
-      name:"Funnel Assets",
-      items:["Recruitment pages","Product pages","Lead magnets","Webinar funnels","Application forms","Thank-you pages","Training portals"]
+      name:"Social Media & Community Platforms",
+      items:["Facebook","Instagram","TikTok","LinkedIn","YouTube","Reddit","Quora","Relevant Online Forums"]
     },
     {
-      name:"Systems",
-      items:["CRM","Lead routing","Marketing automation","Distributor onboarding","Analytics","Conversion tracking","Dashboards"]
+      name:"Sales Funnel Components",
+      items:["Landing Pages","Referral Pages","Lead Magnets","Product Pages","Enquiry Forms","Webinar Registration Pages","Booking Pages"]
     },
     {
-      name:"Governance",
-      items:["Approved messaging","Claim review","Content templates","Brand consistency","Disclosure placement","Distributor guidelines"]
+      name:"Lead Management & Automation",
+      items:["CRM Integration","Email Marketing","WhatsApp Follow-Up","Lead Qualification","Automated Responses","Conversion Tracking"]
+    },
+    {
+      name:"Campaign Objectives",
+      items:["Lead Generation","Referral Promotion","Product Sales","Customer Acquisition","Distributor Acquisition","Brand Awareness","Market Expansion"]
+    },
+    {
+      name:"Performance Metrics",
+      items:["Website Traffic","Referral Link Clicks","Qualified Leads","Cost Per Lead","Conversion Rate","Product Orders","Distributor Applications","Customer Acquisition Cost"]
     }
   ],
   audiences:[
-    ["📦","Product-led MLM Companies","Legitimate direct-selling brands that want stronger retail customer acquisition and digital infrastructure."],
-    ["👥","Network Marketing Teams","Established field organizations that need repeatable lead generation, follow-up and content systems."],
-    ["🌍","International Direct Selling","Companies localizing funnels, messaging and acquisition strategies for different regional markets."],
-    ["🚀","Growing Distributor Leaders","High-performing teams that have outgrown manual prospecting and need organized marketing operations."]
+    ["👤","Independent MLM Distributors","Already a distributor with a network marketing company? We help you promote your products and approved referral links to potential customers and people interested in joining your team."],
+    ["🏢","MLM & Network Marketing Companies","We help established and emerging MLM companies increase brand visibility, attract retail customers, generate qualified distributor enquiries and expand into new markets."]
   ],
   compliance:"Amplipath does not promote illegal pyramid schemes, deceptive investment opportunities or unsupported income, health, lifestyle or product claims. MLM and direct-selling marketing must comply with applicable laws, platform advertising policies and the company's own approved claims. Paid advertising availability also varies by platform and market, and ad approval cannot be guaranteed.",
   faqs:[
+      [
+          "What does an MLM marketing agency do?",
+          "An MLM marketing agency helps independent distributors and network marketing companies promote their products, generate qualified leads, attract prospective distributors and increase sales through digital marketing, advertising, search optimisation and sales funnels."
+      ],
+      [
+          "Can Amplipath promote my MLM referral link?",
+          "Yes. We help existing distributors promote their approved referral links through social media, sales funnels, SEO, forum marketing, guest blogging and other relevant channels. We review your company's promotional guidelines before launching your campaign."
+      ],
+      [
+          "How much does MLM marketing cost?",
+          "MLM marketing costs depend on your target countries, campaign objectives, promotional channels, advertising budget and whether you need a website, sales funnel or marketing automation. We provide a customised proposal based on your requirements but we do recommend a marketing budget from $1,000 above"
+      ],
       [
           "What is MLM or network marketing digital marketing?",
           "MLM (Multi-Level Marketing) is a business model in which participants earn income through direct sales of products or services and, in some cases, commissions based on sales made by people they recruit into their network. Network marketing is another term commonly used to describe this model. MLM digital marketing uses websites, search engines, content marketing, social media, email, WhatsApp, advertising, and CRM systems to promote legitimate products, reach potential customers, and attract distributors. It does not replace the company's responsibility to maintain a lawful compensation structure, provide accurate disclosures, and follow applicable marketing regulations."
@@ -724,12 +749,12 @@ export const newServicesData: BuilderServiceItem[] = [
       ]
   ],
   related:[
-    ["Social Media Marketing","Create structured brand and campaign content across priority social channels."],
-    ["Marketing Automation","Turn enquiries into organized follow-up, nurturing and CRM workflows."],
-    ["Africa Market Services","Localize mobile-first acquisition and WhatsApp-led campaigns across African markets."]
+    ["Social Media Marketing","Reach potential customers and prospects through strategic content creation, audience engagement and social media promotion."],
+    ["CRM Setup & Marketing Automation","Capture enquiries, organise prospects and automate follow-up across your marketing channels."],
+    ["Search Engine Optimisation","Improve your online visibility and attract people actively searching for your products and services."]
   ],
-  ctaTitle:"Build a network marketing system that does more than post motivational content.",
-  ctaText:"Amplipath can map your customer journey, distributor funnel, content, follow-up and CRM into one measurable digital growth system."
+  ctaTitle:"Ready to generate more leads and grow your network marketing business?",
+  ctaText:"Whether you're an independent distributor promoting your referral link or an MLM company expanding your customer base and distributor network, our team can develop a marketing strategy tailored to your goals. Share your company name, website or referral link, target countries and marketing objectives to get started."
 }
 
 ];

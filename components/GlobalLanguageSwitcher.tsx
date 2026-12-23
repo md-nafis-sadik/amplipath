@@ -301,11 +301,10 @@ export default function GlobalLanguageSwitcher({ isMobile = false, onSelectMobil
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="nx-globe inline-flex items-center gap-1.5 bg-transparent border-none cursor-pointer py-1 px-2 rounded-md hover:text-blue-600 transition-colors"
+        className="inline-flex items-center gap-1 bg-transparent border-none cursor-pointer py-1 pl-0 pr-1.5 rounded-md text-[13px] text-[#1A56DB] font-semibold hover:opacity-80 transition-opacity"
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        <span className="text-[12px]">{currentFlag}</span>
         <span>/ {currentLabel} ▾</span>
       </button>
 

@@ -30,12 +30,27 @@ export default function HomePageClient({ initialFaqs }: { initialFaqs?: FaqEntry
       {/*  HERO — High commercial intent, CRO-optimized  */}
 <div className="hero">
   <div className="hero-bar"></div>
-  <div className="h-tag"><div className="h-dot"></div>Marketing, technology and AI</div>
-  <h1 className="h-h1">Digital marketing, web development and AI agency — 70+ services, one team.</h1>
-  <p className="h-sub">Amplipath helps businesses attract customers through SEO, AI search visibility and paid advertising. We also build the websites and mobile apps where those customers book, buy or enquire. When a new lead needs follow-up, we can connect the form to your CRM and route the enquiry to the right person. Our work spans ecommerce, SaaS, legal, healthcare and seven other sectors.</p>
-  <div className="h-btns">
-    <button className="btn-fill" onClick={() => openModal('rfp')}>Work With Us</button>
-    <Link href="/work" className="btn-out">See client case studies</Link>
+  <div className="hero-grid">
+    <div className="hero-copy">
+      <div className="h-tag"><div className="h-dot"></div>Marketing, technology and AI</div>
+      <h1 className="h-h1">Digital marketing, web development and AI agency <em>70+ services</em> one team.</h1>
+      <p className="h-sub">Amplipath helps businesses attract customers through SEO, AI search visibility and paid advertising. We also build the websites and mobile apps where those customers book, buy or enquire. When a new lead needs follow-up, we can connect the form to your CRM and route the enquiry to the right person. Our work spans ecommerce, SaaS, legal, healthcare and seven other sectors.</p>
+      <div className="h-btns">
+        <button className="btn-fill" onClick={() => openModal('rfp')}>Work With Us</button>
+        <Link href="/work" className="btn-out">See client case studies</Link>
+      </div>
+    </div>
+    <div className="hero-media">
+      <video
+        className="hero-video"
+        src="/amplipath-homepage-animation.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-label="Amplipath homepage animation"
+      />
+    </div>
   </div>
   <div className="p-logo-strip">
     <span className="p-logo-lbl">Certified Partner</span>

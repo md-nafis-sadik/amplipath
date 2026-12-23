@@ -384,9 +384,10 @@ export default function ServicePageTemplate({ data, serviceId, parentCategory }:
 
       {/* ══ LEGACY ATTRS (IF ANY) ══ */}
       {data.attrs && data.attrs.length > 0 && !data.capabilityGroups && (
-        <div className="s-white">
+        <div className="s-white" id="channels">
+          <span id="scope" />
           <div className="sec-tag">SPECIFICATIONS & DELIVERABLES</div>
-          <h2 className="sec-h2">What Is Included</h2>
+          <h2 className="sec-h2">Platforms and scope</h2>
           <div className="aln"></div>
           <div className="attr-wrap">
             {data.attrs.map((attr, idx) => (
