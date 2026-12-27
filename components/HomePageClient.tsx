@@ -48,6 +48,8 @@ export default function HomePageClient({ initialFaqs }: { initialFaqs?: FaqEntry
         loop
         muted
         playsInline
+        disablePictureInPicture
+        style={{ pointerEvents: 'none' }}
         aria-label="Amplipath homepage animation"
       />
     </div>
